@@ -16,15 +16,15 @@ related:
   - docs/frontend/sandicts-localization.md
   - docs/frontend/sandicts-local-ui-state.md
   - docs/frontend/sandicts-page-functional-spec.md
-  - fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md
-  - fradelli/sandicts-docs:docs/decisions/api-contract-governance.md
-  - fradelli/sandicts-docs:docs/decisions/shared-documentation-strategy.md
+  - fradelli/playbook:docs/product/sandicts-mvp-scope.md
+  - fradelli/playbook:docs/decisions/api-contract-governance.md
+  - fradelli/playbook:docs/decisions/shared-documentation-strategy.md
   - fradelli/nodejs-sandicts-api:docs/ai/api/semantic-api-contracts.md
 scope: frontend, architecture, stack, mvp, delivery
 read-when:
   - creating the Sandicts frontend app
   - choosing frontend libraries or architecture
-  - creating frontend foundation Jira issues
+  - creating frontend foundation tasks
   - deciding frontend data fetching, forms, state, tests, or API clients
   - reviewing whether a frontend change follows the agreed stack
 do-not-read-when:
@@ -153,7 +153,7 @@ Rules:
 
 - use App Router layouts for public, Player, Organization, Academy, and Admin App
   areas
-- keep product and business rules in `fradelli/sandicts-docs`
+- keep product and business rules in `fradelli/playbook`
 - do not treat Next.js as a second business backend
 - use server-side capabilities only when they improve routing, auth, metadata,
   initial reads, or user experience
@@ -810,8 +810,7 @@ Rules:
 
 - pull requests targeting `developer`, `staging`, or `master` run validation
   automatically
-- temporary branches must follow the backend naming pattern:
-  `(feature|fix|hotfix|docs|refactor|test|ci|chore|rc|codex)/KAN-123-short-description`
+- task branches use `(claude|codex)/SU-E00-T00-short-description`
 - install dependencies with `npm ci`
 - fail the workflow on lint, typecheck, tests, generated-contract drift, build,
   or dependency audit failures
@@ -1291,7 +1290,7 @@ spec describes intent; the prototype decides the first shippable shape.
 Frontend documentation work is real delivery work and should be tracked.
 
 Follow
-`fradelli/sandicts-docs:docs/decisions/shared-documentation-strategy.md`: keep
+`fradelli/playbook:docs/decisions/shared-documentation-strategy.md`: keep
 small and stable rules in their overview document, and give a complex rule a
 dedicated canonical document when it has interacting states, lifecycle
 behavior, edge cases, or independent evolution. The overview must keep only the
@@ -1313,7 +1312,7 @@ Suggested task titles:
 - `[Docs] Align MVP frontend planning documents`
 - `[Docs] Capture approved auth prototype decisions`
 - `[Docs] Update page spec after reservation prototype`
-- `[Docs] Reconcile frontend roadmap with Jira`
+- `[Docs] Reconcile frontend roadmap with the playbook`
 
 ## Open Technical Decisions
 
@@ -1342,4 +1341,4 @@ This document does not decide:
 - exact Figma layouts
 - exact route map
 - final API endpoint names
-- business rules already owned by `fradelli/sandicts-docs`
+- business rules already owned by `fradelli/playbook`

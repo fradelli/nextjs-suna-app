@@ -26,15 +26,15 @@ do-not-read-when:
 This repository owns the Sandicts frontend application and its frontend
 documentation.
 
-The shared documentation repository is the source of truth for product scope,
-entity names, MVP boundaries, business rules, and shared Jira planning.
+The playbook (`fradelli/playbook`) is the source of truth for product scope,
+entity names, MVP boundaries, business rules, and the roadmap.
 
 The backend API repository remains the source of truth for backend
 architecture, API contracts, validation, errors, and implementation details.
 
 ## Repository Role
 
-- Repository: `fradelli/reactjs-sandicts-web`
+- Repository: `fradelli/nextjs-suna-app`
 - App: Sandicts Web
 - Framework: Next.js App Router with TypeScript
 - Runtime: Node.js 24 LTS and npm 11
@@ -48,15 +48,15 @@ This repository owns:
 
 - frontend planning and implementation docs in `docs/frontend`
 - frontend AI routing and workflow docs in `docs/ai`
-- frontend-specific Codex skills in `.codex/skills`
+- frontend-specific Codex skills in `.agents/skills`
 - frontend README setup and run instructions
 
-The shared documentation repository owns:
+The playbook owns:
 
 - product and MVP scope
-- Sandicts business rules
+- Suna business rules
 - entity glossary and naming
-- shared Jira planning workflow details that are not frontend-specific
+- the roadmap, in `projects/suna/`, and the shared standards
 
 The backend repository owns:
 
@@ -69,7 +69,7 @@ backend-owned API rules.
 Example:
 
 ```text
-fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md
+fradelli/playbook:docs/product/sandicts-mvp-scope.md
 ```
 
 ## Local Commands
@@ -120,7 +120,7 @@ Follow the decided frontend direction:
 - Vitest with Testing Library for unit, component, and hook behavior
 - Playwright with a local Chromium baseline for E2E flows
 
-Open stack details should be tracked in Jira or frontend docs instead of being
+Open stack details should be tracked in playbook tasks or frontend docs instead of being
 assumed silently. Current known architecture decision status:
 
 - `KAN-113`: API/OpenAPI integration architecture before generated client

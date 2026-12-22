@@ -47,8 +47,8 @@ jobs:
           echo "Target branch: $BASE"
           echo "Pull request title: $TITLE"
 
-          TEMP_BRANCH_REGEX='^(feature|fix|hotfix|docs|refactor|test|ci|chore|rc|codex)/KAN-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
-          PR_TITLE_REGEX='^\[KAN-[0-9]+\] (feat|fix|hotfix|docs|refactor|test|ci|chore|build|perf|style|revert)\([a-z0-9-]+\): .+$'
+          TEMP_BRANCH_REGEX='^(claude|codex)/SU-E[0-9]{2}-T[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$'
+          PR_TITLE_REGEX='^\[SU-E[0-9]{2}-T[0-9]{2}\] (feat|fix|docs|refactor|test|ci|chore|build|perf|style)\([a-z0-9-]+\): .+$'
 
           is_valid_temp_branch=false
           is_valid_protected_branch=false
@@ -79,10 +79,10 @@ jobs:
 
           if [[ "$is_valid_pr_title" == "false" ]]; then
             echo "Invalid pull request title: $TITLE"
-            echo "Expected format: [KAN-123] type(scope): short summary"
-            echo "Allowed types: feat, fix, hotfix, docs, refactor, test, ci, chore, build, perf, style, revert"
+            echo "Expected format: [SU-E00-T01] type(scope): short summary"
+            echo "Allowed types: feat, fix, docs, refactor, test, ci, chore, build, perf, style"
             echo "Allowed scope format: lowercase letters, numbers, and hyphens"
-            echo "Example: [KAN-132] refactor(app-shell): Split PublicShell styles"
+            echo "Example: [SU-E00-T01] refactor(app-shell): Split PublicShell styles"
             exit 1
           fi
 
@@ -150,11 +150,11 @@ jobs:
             fi
           done
 
-          TITLE_JIRA="$(sed -E 's/^\[(KAN-[0-9]+)\].*/\1/' <<< "$TITLE")"
-          PRIMARY_JIRA_REGEX='^[[:space:]]*-?[[:space:]]*Primary Jira:[[:space:]]+`?'"$TITLE_JIRA"'`?[[:space:]]*$'
-          if ! grep -Eq "$PRIMARY_JIRA_REGEX" <<< "$BODY"; then
-            echo "Invalid pull request description: Notes must include Primary Jira matching the PR title"
-            echo "Expected: Primary Jira: \`$TITLE_JIRA\`"
+          TITLE_TASK="$(sed -E 's/^\[(SU-E[0-9]{2}-T[0-9]{2})\].*/\1/' <<< "$TITLE")"
+          TASK_LINE_REGEX='^[[:space:]]*-?[[:space:]]*Task:[[:space:]]+`?'"$TITLE_TASK"'`?[[:space:]]*$'
+          if ! grep -Eq "$TASK_LINE_REGEX" <<< "$BODY"; then
+            echo "Invalid pull request description: Notes must include a Task line matching the PR title"
+            echo "Expected: Task: \`$TITLE_TASK\`"
             exit 1
           fi
 
@@ -180,9 +180,9 @@ jobs:
 
           if [[ "$BASE" == "staging" || "$BASE" == "master" ]]; then
             if [[ "$BASE" == "staging" ]]; then
-              EXPECTED_PROMOTION_TITLE="[$TITLE_JIRA] chore(release): Promote developer to staging"
+              EXPECTED_PROMOTION_TITLE="[$TITLE_TASK] chore(release): Promote developer to staging"
             else
-              EXPECTED_PROMOTION_TITLE="[$TITLE_JIRA] chore(release): Promote staging to master"
+              EXPECTED_PROMOTION_TITLE="[$TITLE_TASK] chore(release): Promote staging to master"
             fi
 
             if [[ "$TITLE" != "$EXPECTED_PROMOTION_TITLE" ]]; then
@@ -242,16 +242,8 @@ jobs:
           if [[ "$is_valid_temp_branch" == "false" && "$is_valid_protected_branch" == "false" ]]; then
             echo "Invalid source branch name: $HEAD"
             echo "Allowed examples:"
-            echo "  feature/KAN-123-create-login-flow"
-            echo "  fix/KAN-456-correct-timeout"
-            echo "  hotfix/KAN-789-fix-production-crash"
-            echo "  docs/KAN-234-update-docs"
-            echo "  refactor/KAN-345-reorganize-auth-module"
-            echo "  test/KAN-567-add-auth-coverage"
-            echo "  ci/KAN-678-update-pr-checks"
-            echo "  chore/KAN-321-update-ci"
-            echo "  rc/KAN-654-release-candidate"
-            echo "  codex/KAN-111-frontend-pr-validation"
+            echo "  claude/SU-E00-T01-connect-playbook"
+            echo "  codex/SU-E00-T01-connect-playbook"
             echo "  developer"
             echo "  staging"
             echo "  master"

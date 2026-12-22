@@ -1,7 +1,7 @@
 <!--
 Required title:
-- [KAN-123] chore(release): Promote developer to staging
-- [KAN-123] chore(release): Promote staging to master
+- [SU-E00-T00] chore(release): Promote developer to staging
+- [SU-E00-T00] chore(release): Promote staging to master
 
 Replace every REPLACE_WITH_ value. Governance rejects unresolved placeholders.
 -->
@@ -27,7 +27,7 @@ target branch does not contain that release yet.
 - Promotion path: `REPLACE_WITH_developer_to_staging_or_staging_to_master`
 - Source commit: `REPLACE_WITH_FULL_GIT_SHA`
 - Target environment: `REPLACE_WITH_preview_or_production`
-- Included Jira issues: `REPLACE_WITH_JIRA_KEYS_OR_RELEASE_TASK`
+- Included tasks: `REPLACE_WITH_TASK_IDS`
 
 ## Files added or updated
 
@@ -60,9 +60,8 @@ target branch does not contain that release yet.
 
 ## Notes
 
-- Primary Jira: `KAN-123`
-- Related Jira: `REPLACE_WITH_RELATED_JIRA_KEYS_OR_NONE`
-- Jira status: keep release task `In Review` until post-deployment validation
+- Task: `SU-E00-T00`
+- Related tasks: `REPLACE_WITH_RELATED_TASK_IDS_OR_NONE`
 - Tracking exception: none
 - Rollback: `REPLACE_WITH_LAST_HEALTHY_DEPLOYMENT_OR_REVERT_PLAN`
 - Preview deployment: `REPLACE_WITH_URL_OR_NOT_APPLICABLE_FOR_STAGING`

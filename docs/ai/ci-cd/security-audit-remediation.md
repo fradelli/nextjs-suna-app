@@ -6,9 +6,9 @@ priority: high
 canonical: docs/ai/ci-cd/security-audit-remediation.md
 related:
   - docs/ai/task-finalization-workflow.md
-  - fradelli/sandicts-docs:docs/ai/dependency-security-remediation.md
-  - fradelli/nodejs-sandicts-api:docs/ai/ci-cd/security-audit-remediation.md
-scope: frontend, npm-audit, dependency-security, dependency-overrides, pull-requests, jira
+  - fradelli/playbook:standards/general/dependency-security-remediation.md
+  - fradelli/nestjs-suna-api:docs/ai/ci-cd/security-audit-remediation.md
+scope: frontend, npm-audit, dependency-security, dependency-overrides, pull-requests
 read-when:
   - fixing a frontend npm audit failure
   - updating frontend dependencies or overrides for security
@@ -27,7 +27,7 @@ hiding risk, weakening CI, or mixing pre-existing vulnerabilities into an
 unrelated delivery.
 
 The cross-repository policy lives in
-`fradelli/sandicts-docs:docs/ai/dependency-security-remediation.md`. Backend
+`fradelli/playbook:standards/general/dependency-security-remediation.md`. Backend
 repository commands and dependency paths remain backend-owned.
 
 ## Isolation Rule
@@ -37,8 +37,9 @@ exists on its base branch:
 
 1. Confirm that the unrelated pull request does not change `package.json` or
    `package-lock.json`.
-2. Create or reuse a dedicated security Jira task.
-3. Create a `chore/KAN-*-...` branch from `developer`.
+2. Create or reuse a dedicated security task in the playbook.
+3. Create a `claude/<task ID>-...` or `codex/<task ID>-...` branch from
+   `developer`.
 4. Remediate dependencies in a separate `chore(security)` commit and pull
    request.
 5. Keep the audit job and its `moderate` threshold blocking.
@@ -62,7 +63,7 @@ When `npm audit --audit-level=moderate` fails:
 6. Validate the lockfile from a clean install.
 7. Run the complete frontend validation matrix.
 8. Record the dependency paths, fix selection, validation, and residual risk in
-   the pull request and Jira task.
+   the pull request.
 
 ## Fix Selection
 
@@ -104,7 +105,7 @@ Overrides must:
 - select a published patched version
 - document the upstream package that still pins the vulnerable version
 - pass the tool or runtime validation affected by the override
-- remain visible in the PR description and Jira record
+- remain visible in the PR description
 - be removed after upstream dependency ranges make them unnecessary
 
 ## Delivery Record

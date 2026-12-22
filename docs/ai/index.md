@@ -20,32 +20,30 @@ repository.
 
 ## Reading Rules
 
-- Start here or with `.codex/skills/sandicts-frontend-project-context/SKILL.md`.
+- Start here or with `.agents/skills/sandicts-frontend-project-context/SKILL.md`.
 - Prefer focused docs before long page, screen, or roadmap specs.
 - Treat `docs/frontend/discovery/` as historical input only.
-- Keep shared product scope, entity glossary, business rules, and Jira planning
-  in `fradelli/sandicts-docs`.
+- Keep shared product scope, entity glossary, business rules, and the roadmap
+  in `fradelli/playbook`.
 - Keep backend API contracts and backend architecture in
-  `fradelli/nodejs-sandicts-api`.
+  `fradelli/nestjs-suna-api`.
 - Use cross-repo references in `repository:path/to/file.md` format.
 
 ## Local Operating Docs
 
 | Document | Role |
 | --- | --- |
-| `fradelli/sandicts-docs:docs/engineering/code-semantics.md` | Shared naming criteria and prototype/API vocabulary boundaries |
+| `fradelli/playbook:docs/engineering/code-semantics.md` | Shared naming criteria and prototype/API vocabulary boundaries |
 | `docs/ai/project-context.md` | Frontend repository setup, ownership, and boundaries |
-| `docs/ai/jira-operating-workflow.md` | Direct Jira workflow for known `KAN-*` work |
 | `docs/ai/ci-cd/security-audit-remediation.md` | Isolated frontend dependency-security remediation workflow |
-| `docs/ai/task-finalization-workflow.md` | Commit, PR, validation, and Jira review workflow |
-| `fradelli/sandicts-docs:docs/ai/pull-request-standard.md` | Shared PR title, body, validation, and no-blank-body standard |
+| `docs/ai/task-finalization-workflow.md` | Commit, PR, and validation workflow |
+| `fradelli/playbook:standards/general/pull-requests.md` | Shared PR title, body, validation, and no-blank-body standard |
 
 ## Local Codex Skills
 
 | Skill | Role |
 | --- | --- |
-| `.codex/skills/sandicts-frontend-project-context/SKILL.md` | Routes Codex to frontend repository context |
-| `.codex/skills/jira-pr-commit-writer/SKILL.md` | Writes Jira comments, PR text, commit messages, and delivery summaries |
+| `.agents/skills/sandicts-frontend-project-context/SKILL.md` | Routes Codex to frontend repository context |
 
 ## Frontend Product And Planning Docs
 
@@ -67,21 +65,21 @@ repository.
 
 ## Shared And Backend References
 
-Read shared docs from `fradelli/sandicts-docs` when a frontend task depends on
-product scope, business rules, entity names, or shared Jira planning:
+Read shared docs from `fradelli/playbook` when a frontend task depends on
+product scope, business rules, entity names, or the roadmap:
 
-1. `fradelli/sandicts-docs:docs/product/sandicts-product-context.md`
-2. `fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md`
-3. `fradelli/sandicts-docs:docs/business-rules/sandicts-business-rules.md`
-4. `fradelli/sandicts-docs:docs/product/sandicts-jira-planning-workflow.md`
+1. `fradelli/playbook:docs/product/sandicts-product-context.md`
+2. `fradelli/playbook:docs/product/sandicts-mvp-scope.md`
+3. `fradelli/playbook:projects/suna/business-rules/README.md`
+4. `fradelli/playbook:projects/suna/README.md`
 
-Read backend docs from `fradelli/nodejs-sandicts-api` only when API contracts,
+Read backend docs from `fradelli/nestjs-suna-api` only when API contracts,
 backend architecture, validation, errors, or implementation behavior matter.
 
 For API contract integration, also read:
 
-1. `fradelli/sandicts-docs:docs/decisions/api-contract-governance.md`
-2. `fradelli/nodejs-sandicts-api:docs/ai/api/semantic-api-contracts.md`
+1. `fradelli/playbook:docs/decisions/api-contract-governance.md`
+2. `fradelli/nestjs-suna-api:docs/ai/api/semantic-api-contracts.md`
 3. `docs/frontend/sandicts-frontend-tech-decisions.md`
 
 ## Common Reading Paths
@@ -96,7 +94,7 @@ For deployment, environment, CORS, or cookie work, read:
 
 1. `docs/frontend/sandicts-deployment-environments.md`
 2. `docs/frontend/sandicts-frontend-tech-decisions.md`
-3. `fradelli/sandicts-docs:docs/decisions/frontend-deployment-target.md`
+3. `fradelli/playbook:docs/decisions/frontend-deployment-target.md`
 
 For local UI state or Zustand work, read:
 
@@ -124,20 +122,17 @@ For visual tokens, shared UI components, or common UI states, read:
 2. `docs/frontend/sandicts-mvp-visual-system.md`
 3. `docs/frontend/sandicts-frontend-tech-decisions.md` for ownership boundaries
 
-For Jira work, read:
+For a roadmap task, read:
 
-1. `docs/ai/jira-operating-workflow.md`
+1. `fradelli/playbook:projects/suna/ACTIVE.md`, then the selected task
 2. `docs/frontend/sandicts-mvp-delivery-roadmap.md` when sequencing matters
 3. `docs/frontend/sandicts-page-functional-spec.md` only when page behavior matters
 
-For finishing a Jira task, read:
-
-1. `docs/ai/task-finalization-workflow.md`
-2. `.codex/skills/jira-pr-commit-writer/SKILL.md`
+For finishing a task, read `docs/ai/task-finalization-workflow.md`.
 
 For a dependency audit failure, read:
 
-1. `fradelli/sandicts-docs:docs/ai/dependency-security-remediation.md`
+1. `fradelli/playbook:standards/general/dependency-security-remediation.md`
 2. `docs/ai/ci-cd/security-audit-remediation.md`
 3. `docs/ai/task-finalization-workflow.md`
 

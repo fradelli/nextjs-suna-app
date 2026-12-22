@@ -1,14 +1,16 @@
 <!--
 PR title format required by CI Governance:
-[KAN-123] type(scope): short summary
+[SU-E00-T00] type(scope): short summary
 
 Example:
-[KAN-132] refactor(app-shell): Split PublicShell styles
+[SU-E00-T00] refactor(app-shell): Split PublicShell styles
 
 PR description required by CI Governance:
 - Keep the template headings and order unchanged.
 - Replace raw placeholders before opening or updating the PR.
-- Set Primary Jira to the same Jira key used in the PR title.
+- Set Task to the same task ID used in the PR title.
+
+Standard: https://github.com/fradelli/playbook/blob/main/standards/general/pull-requests.md
 
 Specialized templates:
 - Environment promotion: .github/PULL_REQUEST_TEMPLATE/release-promotion.md
@@ -64,8 +66,7 @@ For docs-only or setup work, describe why the repository needed this change.
 
 ## Notes
 
-- Primary Jira: `KAN-123`
-- Related Jira: none
-- Jira status: move delivered issue(s) to `In Review` after opening this PR
+- Task: `SU-E00-T00`
+- Related tasks: none
 - Branch cleanup: delete branch after merge enabled
 - Known gaps or skipped validation: none

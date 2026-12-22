@@ -17,5 +17,5 @@ src/lib/api/generated/
 
 # Keep canonical prose and repository automation out of broad formatting.
 docs/
-.codex/
+.agents/
 .github/
