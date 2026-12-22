@@ -24,13 +24,11 @@ This repository is the canonical home for Sandicts frontend documentation.
 
 - `docs/ai/index.md`: AI routing and reading paths
 - `docs/ai/project-context.md`: frontend repository setup, ownership, and boundaries
-- `docs/ai/jira-operating-workflow.md`: Jira fast path and status workflow
-- `docs/ai/task-finalization-workflow.md`: commit, PR, validation, and Jira review workflow
+- `docs/ai/task-finalization-workflow.md`: commit, PR, and validation workflow
 
 ## Codex Skills
 
-- `.codex/skills/sandicts-frontend-project-context/SKILL.md`: frontend project routing
-- `.codex/skills/jira-pr-commit-writer/SKILL.md`: Jira, PR, commit, and delivery text
+- `.agents/skills/sandicts-frontend-project-context/SKILL.md`: frontend project routing
 
 ## GitHub Workflow
 
@@ -39,13 +37,13 @@ This repository is the canonical home for Sandicts frontend documentation.
 
 ## Cross-Repo Sources
 
-The shared documentation repository `fradelli/sandicts-docs` is the source of
+The playbook `fradelli/playbook` is the source of
 truth for:
 
 - product scope and MVP boundaries
-- Sandicts business rules
+- Suna business rules
 - entity glossary and naming
-- shared Jira planning workflow details
+- the roadmap, in `projects/suna/`, and the shared standards
 - cross-app API compatibility and delivery rules
 
 The backend API repository remains the source of truth for:
@@ -67,5 +65,5 @@ repository:path/to/file.md
 Example:
 
 ```text
-fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md
+fradelli/playbook:docs/product/sandicts-mvp-scope.md
 ```

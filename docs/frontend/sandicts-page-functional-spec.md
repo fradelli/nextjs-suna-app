@@ -13,14 +13,14 @@ related:
   - docs/frontend/sandicts-mobile-navigation.md
   - docs/frontend/sandicts-mvp-delivery-roadmap.md
   - docs/frontend/sandicts-frontend-planning.md
-  - fradelli/sandicts-docs:docs/product/sandicts-product-context.md
-  - fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md
-  - fradelli/sandicts-docs:docs/product/sandicts-v2-backlog.md
-  - fradelli/sandicts-docs:docs/business-rules/sandicts-business-rules.md
+  - fradelli/playbook:docs/product/sandicts-product-context.md
+  - fradelli/playbook:docs/product/sandicts-mvp-scope.md
+  - fradelli/playbook:docs/product/sandicts-v2-backlog.md
+  - fradelli/playbook:projects/suna/business-rules/README.md
 scope: frontend, pages, product-rules, user-flows, mvp, v2, backlog
 read-when:
   - defining Sandicts pages or routes
-  - planning frontend Jira issues
+  - planning frontend tasks
   - planning fullstack product slices
   - deciding MVP versus V2 page scope
   - mapping frontend behavior to backend business rules
@@ -56,7 +56,7 @@ prototype tasks, documentation tasks, and implementation gates live in
 
 ## How To Use This Document
 
-Use this document before creating Jira Epics, Stories, Tasks, or Subtasks for
+Use this document before creating playbook epics or tasks for
 frontend and fullstack work.
 
 Planning order:
@@ -66,10 +66,10 @@ Planning order:
 3. classify each page as MVP, V2, future, or open decision
 4. define the route and user flow
 5. define the backend contract needed by the page
-6. create Jira issues only after the user approves the batch
+6. create tasks only after the user approves the batch
 
 This document is a working draft. When a rule becomes a backend invariant, copy
-or reconcile it into `fradelli/sandicts-docs:docs/business-rules/sandicts-business-rules.md` or the MVP
+or reconcile it into `fradelli/playbook:projects/suna/business-rules/README.md` or the MVP
 scope docs as appropriate.
 
 ## Scope Classification
@@ -2434,12 +2434,12 @@ Billing:
 - Do Organizations and Academies pay fixed subscriptions, a commission or
   percentage, or a hybrid model?
 
-## Next Step Before Jira
+## Next Step Before Creating Tasks
 
-Before creating Jira issues, use this document to produce a page inventory batch:
+Before creating tasks, use this document to produce a page inventory batch:
 
 1. confirm MVP pages
 2. confirm V2 pages
 3. resolve the most important open decisions
 4. define the first fullstack route/API slices
-5. only then create Epics, Stories, Tasks, and Subtasks in Jira
+5. only then create epics and tasks in the playbook

@@ -8,7 +8,7 @@ related:
   - docs/frontend/sandicts-frontend-tech-decisions.md
   - docs/frontend/sandicts-google-one-tap-experience.md
   - docs/frontend/sandicts-post-login-routing.md
-  - fradelli/sandicts-docs:docs/decisions/frontend-deployment-target.md
+  - fradelli/playbook:docs/decisions/frontend-deployment-target.md
   - fradelli/nodejs-sandicts-api:docs/ai/config/configuration-foundation.md
 scope: deployment, environments, vercel, cors, cookies, authentication, seo
 read-when:
@@ -84,7 +84,7 @@ Protected branches accept only this forward path:
 temporary task branch -> developer -> staging -> master
 ```
 
-- feature, fix, security, and recovery code enters through a Jira-scoped
+- feature, fix, security, and recovery code enters through a task-scoped
   temporary branch targeting `developer`
 - `staging` accepts only a PR whose source is `developer`
 - `master` accepts only a PR whose source is `staging`
@@ -93,7 +93,7 @@ temporary task branch -> developer -> staging -> master
   merge base and do not repeat already promoted changes
 - promotion PRs use
   `.github/PULL_REQUEST_TEMPLATE/release-promotion.md` and record the release
-  type, exact source SHA, target environment, Jira scope, and rollback plan
+  type, exact source SHA, target environment, task scope, and rollback plan
 - every promotion runs the complete PR CI; the target deployment starts only
   after merge, when the reusable CI validates the exact post-merge SHA
 - Production promotion also records the stable Preview deployment and its
@@ -105,7 +105,7 @@ on a task branch targeting `developer` and promoted forward again; never patch
 `staging` or `master` directly.
 
 For an active production incident, restore service by promoting the last
-healthy Vercel Production deployment. Then create the Jira-tracked revert or
+healthy Vercel Production deployment. Then create the task-tracked revert or
 fix against `developer` and run the normal Preview and Production promotion
 path so repository history and deployed state converge. DNS is rolled back only
 when the failed change modified the provider or custom-domain target.

@@ -1,6 +1,6 @@
 ---
 name: sandicts-frontend-project-context
-description: Use when working in the Sandicts Web repository and needing project-specific context for frontend architecture, code organization, setup, docs, validation, Jira, pull requests, routes, UX planning, or changes to docs/ai or .codex/skills.
+description: Use when working in the Sandicts Web repository and needing project-specific context for frontend architecture, code organization, setup, docs, validation, pull requests, routes, UX planning, or changes to docs/ai or .agents/skills.
 ---
 
 # Sandicts Frontend Project Context
@@ -16,7 +16,7 @@ documents linked from it.
 ## Workflow
 
 1. Start with `docs/ai/index.md` when the task touches frontend setup,
-   architecture, validation, docs, Jira, PRs, routes, UX planning, or local
+   architecture, validation, docs, PRs, routes, UX planning, or local
    project conventions.
 2. Read only the docs whose frontmatter `read-when` entries match the current
    task.
@@ -25,13 +25,13 @@ documents linked from it.
 4. Treat `docs/ai/` documents as the frontend repository operating baseline.
 5. Treat `docs/frontend/` documents as the frontend planning and implementation
    baseline.
-6. When product scope, entity names, business rules, or shared Jira planning are
-   needed, read the referenced docs in `fradelli/sandicts-docs`.
+6. When product scope, entity names, business rules, or the roadmap are
+   needed, read the referenced docs in `fradelli/playbook`.
 7. When backend contracts, API behavior, validation, or backend architecture are
-   needed, read the referenced docs in `fradelli/nodejs-sandicts-api`.
+   needed, read the referenced docs in `fradelli/nestjs-suna-api`.
 8. For cross-app API compatibility work, follow
-   `fradelli/sandicts-docs:docs/decisions/api-contract-governance.md`.
-9. Keep `.codex/skills/` for Codex operating instructions and `docs/ai/` for
+   `fradelli/playbook:docs/decisions/api-contract-governance.md`.
+9. Keep `.agents/skills/` for Codex operating instructions and `docs/ai/` for
    durable frontend project context.
 10. When changing repository skills, validate the edited skill folder with a
    skill validation script when available.
@@ -39,8 +39,8 @@ documents linked from it.
 ## Code Semantics Contract
 
 Before adding or renaming functions, hooks, files, or domain contracts, read
-`fradelli/sandicts-docs:docs/engineering/code-semantics.md` (in the multi-repo
-workspace: `../sandicts-docs/docs/engineering/code-semantics.md`). Apply its
+`fradelli/playbook:docs/engineering/code-semantics.md` (in the multi-repo
+workspace: `../../pb/playbook/docs/engineering/code-semantics.md`). Apply its
 criteria to changed code and update callers and existing tests. In particular,
 keep simulated prototype operations and fixture IDs distinct from real API
 commands and contract values. Retain generic names for reusable technical UI.
@@ -72,22 +72,10 @@ Before adding or moving implementation files:
 Use `docs/frontend/sandicts-frontend-tech-decisions.md` as the canonical source
 for detailed file and directory organization rules.
 
-## Jira Fast Path
+## Tasks
 
-When the user provides a concrete Jira key such as `KAN-110`, avoid broad Rovo
-Search as the first step.
-
-Use the direct Jira path instead:
-
-1. get accessible Atlassian resources and use the `sandicts.atlassian.net`
-   cloud id
-2. call the direct Jira issue tool for the known key
-3. use JQL only when a Jira list, parent issue set, or filtered backlog is
-   needed
-4. use direct transition/comment tools for approved status or comment updates
-
-Use Rovo Search only for open-ended Jira/Confluence discovery where the target
-issue, page, or JQL filter is not already known.
+The roadmap lives in the playbook. Follow the Playbook section of `CLAUDE.md` to
+find the selected task, and `docs/ai/task-finalization-workflow.md` to finish it.
 
 ## Boundaries
 
@@ -108,11 +96,11 @@ Use `docs/ai/index.md` as the canonical catalog and reading router.
 
 Main roots:
 
-- `docs/ai/`: frontend repository operating context, Jira workflow, and
-  task-finalization workflow.
+- `docs/ai/`: frontend repository operating context and task-finalization
+  workflow.
 - `docs/frontend/`: frontend planning, stack, page, screen, delivery, and
   discovery docs.
-- `fradelli/sandicts-docs:docs/`: shared product, entity, business-rule,
-  scope, and Jira planning docs.
-- `fradelli/nodejs-sandicts-api:docs/ai/`: backend API, architecture,
+- `fradelli/playbook`: product scope, entity names, business rules, roadmap,
+  and shared standards.
+- `fradelli/nestjs-suna-api:docs/ai/`: backend API, architecture,
   validation, error, and implementation docs.

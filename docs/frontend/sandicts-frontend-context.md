@@ -15,7 +15,7 @@ read-when:
   - starting frontend planning or implementation
   - deciding frontend product feel, brand direction, or UX principles
   - checking the approved frontend stack at a high level
-  - creating frontend Jira issues that need product or UX context
+  - creating frontend tasks that need product or UX context
 do-not-read-when:
   - changing backend-only implementation details
   - reviewing CI, logging, database, or API internals with no frontend impact
@@ -24,10 +24,10 @@ do-not-read-when:
 # Suna Frontend Context
 
 This file is canonical for frontend UX direction only. Shared product scope,
-entity names, and business rules remain in `fradelli/sandicts-docs`; backend
+entity names, and business rules remain in `fradelli/playbook`; backend
 API contracts remain in `fradelli/nodejs-sandicts-api`.
 
-For delivery timing, Jira structure, frontend start criteria, and fullstack
+For delivery timing, task structure, frontend start criteria, and fullstack
 integration planning, also read `docs/frontend/sandicts-frontend-planning.md`.
 For the page inventory, permissions, page rules, and route draft, read
 `docs/frontend/sandicts-page-functional-spec.md`.
@@ -80,7 +80,7 @@ Decided stack:
 - Vitest with Testing Library for components and hooks
 
 The Nest backend remains the API owner for the frontend. Shared product and
-business-rule decisions remain in `fradelli/sandicts-docs`.
+business-rule decisions remain in `fradelli/playbook`.
 
 For detailed frontend architecture decisions, read
 `docs/frontend/sandicts-frontend-tech-decisions.md`.

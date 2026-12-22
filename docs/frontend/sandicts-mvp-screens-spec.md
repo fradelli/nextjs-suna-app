@@ -5,8 +5,8 @@ role: working-draft
 priority: high
 canonical: docs/frontend/sandicts-mvp-screens-spec.md
 related:
-  - fradelli/sandicts-docs:docs/product/sandicts-mvp-functional-spec.md
-  - fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md
+  - fradelli/playbook:docs/product/sandicts-mvp-functional-spec.md
+  - fradelli/playbook:docs/product/sandicts-mvp-scope.md
   - docs/frontend/sandicts-frontend-context.md
   - docs/frontend/sandicts-frontend-planning.md
   - docs/frontend/sandicts-expired-session-experience.md
@@ -16,7 +16,7 @@ scope: frontend, figma, ux, mvp, screens, flows
 read-when:
   - desenhar telas do MVP no Figma
   - definir UX dos fluxos do MVP
-  - criar tarefas frontend no Jira
+  - criar tarefas frontend no playbook
   - validar se uma tela cobre as regras do MVP
 do-not-read-when:
   - implementar regra de backend sem impacto visual
@@ -31,11 +31,11 @@ Este documento descreve as telas do MVP Sandicts em portugues para orientar:
 
 - criacao de telas no Figma
 - definicao de fluxos frontend
-- criacao de tarefas no Jira
+- criacao de tarefas no playbook
 - validacao das dependencias com backend
 - conversa de produto antes da implementacao
 
-Ele se baseia em `fradelli/sandicts-docs:docs/product/sandicts-mvp-functional-spec.md`.
+Ele se baseia em `fradelli/playbook:docs/product/sandicts-mvp-functional-spec.md`.
 
 ## Como Usar Este Documento
 
@@ -1703,4 +1703,4 @@ Usar este documento para desenhar primeiro:
 9. lista/criacao de quadras
 
 Depois disso, revisar as decisoes abertas e transformar os fluxos aprovados em
-issues detalhadas de frontend, backend e integracao no Jira.
+issues detalhadas de frontend, backend e integracao no playbook.

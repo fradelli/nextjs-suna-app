@@ -44,20 +44,20 @@ The expected local baseline is:
 - npm `11.x`
 - package manager `npm`
 
-## Sandicts Development Workstation
+## Suna Development Workstation
 
-This repository is one part of the Sandicts multi-repository development
-workspace. Codex, GitHub, Jira, backend, frontend, local environments, and
+This repository is one part of the Fradelli multi-repository development
+workspace. Codex, GitHub, backend, frontend, local environments, and
 optional Vercel operator access are documented once in the shared guide:
 
 ```text
-../sandicts-docs/docs/engineering/development-workstation-onboarding.md
+../../pb/playbook/docs/engineering/development-workstation-onboarding.md
 ```
 
 The canonical GitHub location is:
 
 ```text
-https://github.com/fradelli/sandicts-docs/blob/main/docs/engineering/development-workstation-onboarding.md
+https://github.com/fradelli/playbook/blob/main/docs/engineering/development-workstation-onboarding.md
 ```
 
 Vercel is not required for frontend development or for CD to run after a merge.
@@ -227,7 +227,7 @@ The default schema sources are tried in order:
 
 ```text
 ../nodejs-sandicts-api/openapi/suna-api.json
-https://raw.githubusercontent.com/fradelli/nodejs-sandicts-api/developer/openapi/suna-api.json
+https://raw.githubusercontent.com/fradelli/nestjs-suna-api/developer/openapi/suna-api.json
 ```
 
 Generate the client with:
@@ -286,11 +286,15 @@ npm run build
 npm audit --audit-level=moderate
 ```
 
-Temporary branches must follow the same pattern used by the backend repository:
+Task branches start with the agent that creates them and carry the playbook
+task ID:
 
 ```text
-(feature|fix|hotfix|docs|refactor|test|ci|chore|rc|codex)/KAN-123-short-description
+(claude|codex)/SU-E00-T00-short-description
 ```
+
+Pull request titles use `[SU-E00-T00] type(scope): summary`, and the `Task` line
+of the body repeats the ID.
 
 Pull requests use:
 
@@ -350,6 +354,10 @@ versioned provider-specific file.
 
 ## Documentation
 
+Agents start with `CLAUDE.md` or `AGENTS.md`. The roadmap, the business rules,
+and the shared standards live in
+[`fradelli/playbook`](https://github.com/fradelli/playbook).
+
 Frontend AI routing and task workflow docs live in:
 
 ```text
@@ -366,10 +374,10 @@ Start with `docs/README.md` when deciding which frontend document to read.
 
 ## Repository Decision
 
-The frontend lives in `fradelli/reactjs-sandicts-web`, separate from
-`fradelli/nodejs-sandicts-api`.
+The frontend lives in `fradelli/nextjs-suna-app`, separate from
+`fradelli/nestjs-suna-api`.
 
 This keeps frontend CI, deployment, package management, and preview environments
 independent. Shared product and business rules live in
-`fradelli/sandicts-docs`; backend API contracts live in
-`fradelli/nodejs-sandicts-api`.
+`fradelli/playbook`; backend API contracts live in
+`fradelli/nestjs-suna-api`.

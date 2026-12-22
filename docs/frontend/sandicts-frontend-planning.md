@@ -13,14 +13,14 @@ related:
   - docs/frontend/sandicts-mobile-navigation.md
   - docs/frontend/sandicts-mvp-delivery-roadmap.md
   - docs/frontend/sandicts-page-functional-spec.md
-  - fradelli/sandicts-docs:docs/product/sandicts-product-context.md
-  - fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md
-  - fradelli/sandicts-docs:docs/product/sandicts-jira-planning-workflow.md
-scope: frontend, ux, fullstack, mvp, jira, integration
+  - fradelli/playbook:docs/product/sandicts-product-context.md
+  - fradelli/playbook:docs/product/sandicts-mvp-scope.md
+  - fradelli/playbook:projects/suna/README.md
+scope: frontend, ux, fullstack, mvp, integration
 read-when:
   - planning the Sandicts frontend
   - deciding when frontend work should start
-  - creating frontend Jira issues
+  - creating frontend tasks
   - defining frontend rules, routes, UX flows, or integration milestones
   - validating backend and frontend together
 do-not-read-when:
@@ -39,8 +39,8 @@ It complements:
 - `docs/frontend/sandicts-frontend-tech-decisions.md`
 - `docs/frontend/sandicts-mvp-delivery-roadmap.md`
 - `docs/frontend/sandicts-page-functional-spec.md`
-- `fradelli/sandicts-docs:docs/product/sandicts-mvp-scope.md`
-- `fradelli/sandicts-docs:docs/product/sandicts-jira-planning-workflow.md`
+- `fradelli/playbook:docs/product/sandicts-mvp-scope.md`
+- `fradelli/playbook:projects/suna/README.md`
 
 The frontend should not wait until the entire backend MVP is done. It should
 start early enough to validate real flows, but late enough that it is not built
@@ -99,7 +99,7 @@ Allowed now:
 - define routing conventions
 - define API integration conventions
 - define form, error, loading, and empty-state behavior
-- create Jira Epics and high-level Stories for frontend work
+- create epics and tasks for frontend work in the playbook
 - create wireflow-level task descriptions
 
 ### Frontend Implementation Should Start When
@@ -138,7 +138,7 @@ A vertical slice means:
 3. frontend UI
 4. frontend API integration
 5. integrated validation
-6. Jira issue status reflects the whole slice
+6. the playbook status reflects the whole slice
 
 For each feature module, avoid finishing a large backend surface before any UI
 touches it. Frontend integration should test whether the backend API feels right
@@ -160,7 +160,7 @@ Decided stack:
 
 Rules:
 
-- keep `fradelli/sandicts-docs` as the product and business-rule owner
+- keep `fradelli/playbook` as the product and business-rule owner
 - keep the Nest backend as the API contract and implementation owner
 - do not store API data in Zustand
 - use TanStack Query for server state and cache behavior
@@ -504,7 +504,7 @@ Purpose:
 - make documentation, research, and decision work visible in the roadmap
 - require a prototype or wireflow before implementing major MVP pages
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Docs] Document frontend technology decisions`
 - `[Docs] Align MVP frontend roadmap`
@@ -529,7 +529,7 @@ Purpose:
 
 - create the app shell that future MVP screens use
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Create Next.js app foundation`
 - `[Frontend] Configure environment and API client foundation`
@@ -551,7 +551,7 @@ Purpose:
 
 - prove real backend and frontend integration with Google sign-in
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Implement Google sign-in screen`
 - `[Frontend] Implement Google One Tap entry`
@@ -573,7 +573,7 @@ Purpose:
 
 - create the first post-auth player experience
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build player profile form`
 - `[Frontend] Build main sport selection`
@@ -592,7 +592,7 @@ Purpose:
 
 - create organization-facing navigation and onboarding
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build organization dashboard shell`
 - `[Frontend] Build organization profile form`
@@ -611,7 +611,7 @@ Purpose:
 
 - let organizations manage the supply side of the marketplace
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build court list and detail screens`
 - `[Frontend] Build court creation form`
@@ -632,7 +632,7 @@ Purpose:
 
 - make court availability obvious and editable
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build organization availability calendar`
 - `[Frontend] Build availability slot editor`
@@ -652,7 +652,7 @@ Purpose:
 
 - let players find courts by MVP filters
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build player discovery screen`
 - `[Frontend] Build sport filter`
@@ -673,7 +673,7 @@ Purpose:
 
 - let players request reservations and organizations manage them
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build reservation request flow`
 - `[Frontend] Build player reservation history`
@@ -696,7 +696,7 @@ Purpose:
 
 - expose manual payment tracking without a gateway
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build pending payments view`
 - `[Frontend] Build manual payment status control`
@@ -715,7 +715,7 @@ Purpose:
 
 - make the community loop playable
 
-Suggested Jira issues:
+Suggested tasks:
 
 - `[Frontend] Build open match list`
 - `[Frontend] Build open match detail`
@@ -734,50 +734,26 @@ Exit criteria:
 
 Use this rhythm for each module:
 
-1. Product rule is confirmed in `fradelli/sandicts-docs:docs/product`
-   or `fradelli/sandicts-docs:docs/business-rules`
+1. Product rule is confirmed in `fradelli/playbook:docs/product`
+   or `fradelli/playbook:projects/suna/business-rules/`
 2. Backend drafts the API contract and business-rule behavior
 3. Frontend drafts the user flow and required states
 4. Backend implements the first usable endpoint set
 5. Frontend integrates against the real endpoint set
 6. E2E or manual integrated validation proves the slice
-7. Jira moves to review or done only after the integrated criteria are met
+7. The task is done only after the integrated criteria are met
 
 This prevents backend-only completion from hiding product or UX gaps.
 
-## Frontend Jira Rules
+## Frontend Task Rules
 
-Use the same product Epics as the backend whenever possible.
+Epics and tasks live in `fradelli/playbook:projects/suna/README.md`. Use the same
+product epic for backend and frontend work, with one task per repository linked
+by its dependencies.
 
-Recommended pattern:
-
-```text
-Epic: [MVP] Reservations
-  Story: [Reservations] Player requests a court reservation
-    Subtask: [Backend] Implement reservation request endpoint
-    Subtask: [Frontend] Build reservation request flow
-    Subtask: [E2E] Validate reservation request happy path
-```
-
-For foundation work, create frontend-specific Tasks:
-
-```text
-Epic: [MVP] Authentication and Account Access
-  Task: [Frontend] Create Next.js app foundation
-  Task: [Frontend] Implement auth session state
-```
-
-Avoid separate frontend Epics for every feature if the product Epic already
-exists. Separate frontend Epics are useful only for cross-cutting frontend
-foundation, design system, or app-shell work.
-
-Treat non-feature frontend work as real roadmap work:
-
-- use `[Spike]` or `[UX]` tasks for unresolved decisions
-- use `[UX] Prototype ...` tasks before implementing unclear pages or flows
-- use `[Docs]` tasks for stack decisions, page decisions, and roadmap docs
-- use `[Frontend]` tasks for app foundation, architecture, and implementation
-- use `[E2E]` tasks for integration gates
+Treat non-feature frontend work as real roadmap work: create tasks for open
+decisions, for prototypes of unclear pages or flows, for documentation, and for
+end-to-end integration gates.
 
 No MVP page should be implemented from the page inventory alone. The page spec
 describes intent; the prototype or wireflow decides the first shippable shape.
@@ -862,7 +838,7 @@ Still open:
 
 ## Next Planning Step
 
-Before creating frontend Jira issues, prepare a batch proposal that includes:
+Before creating frontend tasks, prepare a batch proposal that includes:
 
 - documentation tasks for the current decisions and uncommitted docs
 - bounded decision/spike tasks for unresolved choices

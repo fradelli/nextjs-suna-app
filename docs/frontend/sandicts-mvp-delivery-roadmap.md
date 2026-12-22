@@ -13,12 +13,12 @@ related:
   - docs/frontend/sandicts-mobile-navigation.md
   - docs/frontend/sandicts-page-functional-spec.md
   - docs/frontend/sandicts-mvp-screens-spec.md
-  - fradelli/sandicts-docs:docs/product/sandicts-mvp-functional-spec.md
-  - fradelli/sandicts-docs:docs/product/sandicts-jira-planning-workflow.md
-scope: roadmap, frontend, fullstack, docs, ux, figma, mvp, jira
+  - fradelli/playbook:docs/product/sandicts-mvp-functional-spec.md
+  - fradelli/playbook:projects/suna/README.md
+scope: roadmap, frontend, fullstack, docs, ux, figma, mvp
 read-when:
   - planning the final Sandicts MVP delivery roadmap
-  - creating frontend or fullstack Jira batches
+  - creating frontend or fullstack task batches
   - deciding what needs a prototype before implementation
   - deciding documentation tasks for MVP delivery
   - choosing the next frontend or fullstack implementation slice
@@ -29,6 +29,10 @@ do-not-read-when:
 # Sandicts MVP Delivery Roadmap
 
 ## Purpose
+
+The current epics, tasks, and status live in
+`fradelli/playbook:projects/suna/README.md`. This draft keeps the frontend
+reasoning behind them.
 
 This document starts the delivery roadmap for the final Sandicts MVP.
 
@@ -54,7 +58,7 @@ The key rule:
 
 ## Work Types
 
-Use these work types in Jira and roadmap planning.
+Use these work types in roadmap planning.
 
 ### Decision Task
 
@@ -186,15 +190,15 @@ Suggested tasks:
 - `[Docs] Align MVP frontend roadmap`
 - `[Docs] Reconcile uncommitted MVP documentation`
 - `[Docs] Update AI index with frontend roadmap docs`
-- `[Jira] Create MVP roadmap anchor epics`
-- `[Jira] Add decision, prototype, docs, and integration task conventions`
+- `[Docs] Create MVP roadmap anchor epics`
+- `[Docs] Add decision, prototype, docs, and integration task conventions`
 
 Exit criteria:
 
 - frontend stack decisions are documented
 - roadmap includes decision/prototype/docs tasks
 - docs list the main open decisions
-- Jira workflow can represent non-feature work clearly
+- the roadmap can represent non-feature work clearly
 
 ## Phase 1: Frontend App Foundation
 
@@ -708,11 +712,11 @@ Recurring docs tasks:
 - update page spec after each approved prototype
 - update business rules when a product rule becomes a backend invariant
 - update frontend planning when app architecture changes
-- update Jira workflow when delivery conventions change
+- update the playbook when delivery conventions change
 - update README only when setup, commands, environment, or behavior described
   there changes
 
-## First Jira Batch Recommendation
+## First Task Batch Recommendation
 
 Do not create every MVP issue at once.
 
