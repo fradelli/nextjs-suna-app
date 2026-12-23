@@ -66,12 +66,14 @@ repository.
 ## Shared And Backend References
 
 Read shared docs from `fradelli/playbook` when a frontend task depends on
-product scope, business rules, entity names, or the roadmap:
+product scope, entity names, or the roadmap:
 
 1. `fradelli/playbook:docs/product/sandicts-product-context.md`
 2. `fradelli/playbook:docs/product/sandicts-mvp-scope.md`
-3. `fradelli/playbook:projects/suna/business-rules/README.md`
-4. `fradelli/playbook:projects/suna/README.md`
+3. `fradelli/playbook:projects/suna/README.md`
+
+For business rules, follow [Business Rules](../../README.md#business-rules) in the
+root README.
 
 Read backend docs from `fradelli/nestjs-suna-api` only when API contracts,
 backend architecture, validation, errors, or implementation behavior matter.
