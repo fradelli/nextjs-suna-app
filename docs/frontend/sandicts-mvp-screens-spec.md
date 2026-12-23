@@ -1,5 +1,5 @@
 ---
-title: Especificacao De Telas Do MVP Sandicts
+title: Sandicts MVP Screens Specification
 doc-type: frontend-screens-spec
 role: working-draft
 priority: high
@@ -14,146 +14,146 @@ related:
   - docs/frontend/sandicts-google-one-tap-experience.md
 scope: frontend, figma, ux, mvp, screens, flows
 read-when:
-  - desenhar telas do MVP no Figma
-  - definir UX dos fluxos do MVP
-  - criar tarefas frontend no playbook
-  - validar se uma tela cobre as regras do MVP
+  - designing MVP screens in Figma
+  - defining the UX of the MVP flows
+  - creating frontend tasks in the playbook
+  - checking whether a screen covers the MVP rules
 do-not-read-when:
-  - implementar regra de backend sem impacto visual
-  - alterar infraestrutura, CI ou logger
+  - implementing a backend rule without visual impact
+  - changing infrastructure, CI, or the logger
 ---
 
-# Especificacao De Telas Do MVP Sandicts
+# Sandicts MVP Screens Specification
 
-## Proposito
+## Purpose
 
-Este documento descreve as telas do MVP Sandicts em portugues para orientar:
+This document describes the Sandicts MVP screens to guide:
 
-- criacao de telas no Figma
-- definicao de fluxos frontend
-- criacao de tarefas no playbook
-- validacao das dependencias com backend
-- conversa de produto antes da implementacao
+- creation of screens in Figma
+- definition of frontend flows
+- creation of tasks in the playbook
+- validation of backend dependencies
+- product conversations before implementation
 
-Ele se baseia em `fradelli/playbook:docs/product/sandicts-mvp-functional-spec.md`.
+It is based on `fradelli/playbook:docs/product/sandicts-mvp-functional-spec.md`.
 
-## Como Usar Este Documento
+## How To Use This Document
 
-Para cada tela, validar:
+For each screen, validate:
 
-- quem usa
-- qual problema a tela resolve
-- quais dados aparecem
-- quais acoes existem
-- quais estados precisam ser desenhados
-- quais regras de negocio aparecem na experiencia
-- quais APIs ou modulos de backend a tela depende
+- who uses it
+- which problem the screen solves
+- which data appears
+- which actions exist
+- which states need to be designed
+- which business rules appear in the experience
+- which backend APIs or modules the screen depends on
 
-Este documento ainda e um rascunho. Ele deve ser incrementado conforme as telas
-forem sendo desenhadas no Figma.
+This document is still a draft. It must be extended as the screens are designed
+in Figma.
 
-## Principios De UX Do MVP
+## MVP UX Principles
 
-### Produto
+### Product
 
-- Sandicts deve parecer uma comunidade e marketplace de esportes de areia.
-- O MVP deve priorizar encontrar quadras, reservar horarios e jogar com outras
-  pessoas.
-- Progressao esportiva e identidade visual de atleta podem inspirar a UI, mas
-  nao devem virar fluxo complexo no MVP.
-- A Organization precisa de uma experiencia operacional clara, simples e rapida.
+- Sandicts must feel like a sand sports community and marketplace.
+- The MVP must prioritize finding courts, booking time slots, and playing with
+  other people.
+- Sports progression and an athlete visual identity may inspire the UI, but
+  they must not become a complex flow in the MVP.
+- The Organization needs a clear, simple, and fast operational experience.
 
 ### Interface
 
-- Estados de disponibilidade, reserva, pagamento e partida devem ser visiveis.
-- O usuario deve entender o proximo passo sem depender de texto longo.
-- Fluxos de reserva e entrada em partida devem ser curtos.
-- Telas da Organization devem ser mais densas e operacionais.
-- Telas de jogador podem ter mais energia de marca, mas sem atrapalhar a tarefa.
+- Availability, reservation, payment, and match states must be visible.
+- The user must understand the next step without depending on long text.
+- Reservation and match-joining flows must be short.
+- Organization screens must be denser and more operational.
+- Player screens may carry more brand energy, but without getting in the way of
+  the task.
 
-### Erros E Estados
+### Errors And States
 
-Toda area do app deve prever:
+Every area of the app must account for:
 
-- carregando
-- vazio
-- erro generico
-- erro de validacao
-- regra de negocio bloqueando acao
-- sessao expirada
-- acesso proibido
-- recurso nao encontrado
+- loading
+- empty
+- generic error
+- validation error
+- business rule blocking an action
+- expired session
+- forbidden access
+- resource not found
 
-## Areas Do App
+## App Areas
 
-### Area Publica
+### Public Area
 
-Objetivo:
+Objective:
 
-- permitir entrada rapida no Sandicts
-- explicar o minimo necessario para o usuario acessar
-- nao bloquear o usuario com cadastro longo
+- allow quick entry into Sandicts
+- explain the minimum the user needs to get access
+- not block the user with a long registration
 
-Telas:
+Screens:
 
-- Entrada / Login
-- Sessao expirada
-- Erro de autenticacao
+- Entry / Sign-in
+- Expired session
+- Authentication error
 
-### Area Do Jogador
+### Player Area
 
-Objetivo:
+Objective:
 
-- ajudar o jogador a encontrar quadras
-- solicitar reservas
-- participar de partidas abertas
-- manter um perfil minimo para filtros e matching
+- help the player find courts
+- request reservations
+- take part in open matches
+- keep a minimal profile for filters and matching
 
-Telas:
+Screens:
 
-- Home do jogador
-- Onboarding de perfil
-- Editar perfil
-- Descoberta de quadras
-- Detalhe da quadra
-- Solicitar reserva
-- Status/detalhe da reserva
-- Historico de reservas
-- Lista de partidas abertas
-- Detalhe da partida aberta
-- Criar partida aberta
+- Player home
+- Profile onboarding
+- Edit profile
+- Court discovery
+- Court details
+- Request reservation
+- Reservation status/details
+- Reservation history
+- Open match list
+- Open match details
+- Create open match
 
-### Area Da Organization
+### Organization Area
 
-Objetivo:
+Objective:
 
-- ajudar a Organization a cadastrar oferta
-- gerenciar quadras e disponibilidade
-- acompanhar reservas e pagamentos
+- help the Organization register its offer
+- manage courts and availability
+- follow reservations and payments
 
-Telas:
+Screens:
 
-- Setup da Organization
-- Dashboard da Organization
-- Lista de quadras
-- Criar/editar quadra
-- Calendario de disponibilidade
-- Agenda por dia
-- Agenda por semana
-- Detalhe da reserva
-- Pagamentos pendentes
-- Atualizar pagamento manual
+- Organization setup
+- Organization dashboard
+- Court list
+- Create/edit court
+- Availability calendar
+- Schedule by day
+- Schedule by week
+- Reservation details
+- Pending payments
+- Update manual payment
 
-## Mapa De Rotas Inicial
+## Initial Route Map
 
-As rotas ainda podem mudar depois do Figma e da decisao de arquitetura do
-frontend.
+The routes may still change after Figma and the frontend architecture decision.
 
-Rotas publicas:
+Public routes:
 
 - `/sign-in`
 
-Rotas do jogador:
+Player routes:
 
 - `/app`
 - `/app/onboarding`
@@ -166,7 +166,7 @@ Rotas do jogador:
 - `/app/open-matches/[matchId]`
 - `/app/open-matches/new`
 
-Rotas da Organization:
+Organization routes:
 
 - `/organizations/:organizationSlug`
 - `/organizations/:organizationSlug/profile`
@@ -178,1529 +178,1530 @@ Rotas da Organization:
 - `/organizations/:organizationSlug/reservations/[reservationId]`
 - `/organizations/:organizationSlug/payments`
 
-## Telas Publicas
+## Public Screens
 
-### Tela: Entrada / Login
+### Screen: Entry / Sign-In
 
-Rota sugerida:
+Suggested route:
 
 - `/sign-in`
 
-Usuarios:
+Users:
 
-- visitante
-- usuario com sessao expirada
-- usuario deslogado
+- visitor
+- user with an expired session
+- signed-out user
 
-Objetivo:
+Objective:
 
-- permitir entrada com Google Sign-In ou Google One Tap
-- criar ou recuperar a sessao interna do Sandicts
-- evitar friccao de cadastro
-- recuperar uma sessao expirada sem perder um destino interno autorizado
+- allow entry with Google Sign-In or Google One Tap
+- create or recover the internal Sandicts session
+- avoid registration friction
+- recover an expired session without losing an authorized internal destination
 
-Conteudo principal:
+Main content:
 
-- marca Sandicts
-- chamada curta de entrada
-- botao oficial do Google representado pelo espaco de integracao do provider
-- aviso contextual persistente quando a sessao expirou ou o login falhou
-- caminho seguro de volta para a descoberta
+- Sandicts brand
+- short entry headline
+- official Google button represented by the provider integration slot
+- persistent contextual notice when the session expired or sign-in failed
+- safe way back to discovery
 
-Direcao de layout:
+Layout direction:
 
-- usar uma pagina dedicada em `/sign-in` dentro do shell Public
-- usar uma coluna em mobile e composicao de duas colunas no desktop expandido
-- restringir o card de autenticacao a uma largura de leitura e controle
-- nao reproduzir visualmente o prompt do One Tap dentro do layout
-- manter o fallback explicito disponivel independentemente do prompt
+- use a dedicated page at `/sign-in` inside the Public shell
+- use one column on mobile and a two-column composition on expanded desktop
+- restrict the authentication card to a reading and control width
+- do not visually reproduce the One Tap prompt inside the layout
+- keep the explicit fallback available regardless of the prompt
 
-Acoes:
+Actions:
 
-- iniciar login com Google
-- aceitar Google One Tap
-- reiniciar o login quando a recuperacao exigir uma nova interacao
-- repetir somente a verificacao de sessao quando essa leitura falhar
-- voltar para uma area publica segura
+- start sign-in with Google
+- accept Google One Tap
+- restart sign-in when recovery requires a new interaction
+- retry only the session check when that read fails
+- return to a safe public area
 
-Estados:
+States:
 
-- verificando sessao
-- carregando script do Google
-- botao disponivel
-- One Tap solicitado
-- fallback do One Tap
-- One Tap nao suportado
-- webview nao suportada
-- login em andamento
-- login cancelado
-- credencial Google invalida
-- provider indisponivel
-- servico de acesso indisponivel
-- conflito de identidade externa
-- limite de tentativas
-- forbidden de autenticacao
-- sessao expirada
-- falha temporaria ao verificar a sessao
-- usuario ja autenticado
-- destino interno nao autorizado
-- handoff para onboarding Player
-- seletor de contexto
-- nenhum contexto disponivel
+- checking session
+- loading the Google script
+- button available
+- One Tap requested
+- One Tap fallback
+- One Tap not supported
+- webview not supported
+- sign-in in progress
+- sign-in canceled
+- invalid Google credential
+- provider unavailable
+- access service unavailable
+- external identity conflict
+- attempt limit
+- authentication forbidden
+- expired session
+- temporary failure while checking the session
+- user already authenticated
+- unauthorized internal destination
+- handoff to Player onboarding
+- context selector
+- no context available
 
-Regras:
+Rules:
 
-- nao mostrar formulario de senha como caminho padrao do MVP
-- nao pedir escopos de Google Calendar
-- nao expor detalhes tecnicos do provider
-- manter o botao Google explicito disponivel em `/sign-in`
-- permitir One Tap somente em `/`, `/discovery` e `/sign-in`, na primeira rota
-  elegivel visitada por aba
-- nao montar One Tap dentro de layouts protegidos
-- usar o fallback explicito em iOS, Safari/ITP, Firefox e webviews
-- tratar skip ou dismiss do One Tap como fallback silencioso, nao como erro
-- mostrar feedback neutro quando o usuario cancelar o login Google explicito
-- seguir supressao, persistencia, privacidade e restricoes de navegador de
+- do not show a password form as the default MVP path
+- do not request Google Calendar scopes
+- do not expose technical details of the provider
+- keep the explicit Google button available at `/sign-in`
+- allow One Tap only on `/`, `/discovery`, and `/sign-in`, on the first eligible
+  route visited per tab
+- do not mount One Tap inside protected layouts
+- use the explicit fallback on iOS, Safari/ITP, Firefox, and webviews
+- treat a One Tap skip or dismiss as a silent fallback, not as an error
+- show neutral feedback when the user cancels the explicit Google sign-in
+- follow the suppression, persistence, privacy, and browser restrictions in
   `docs/frontend/sandicts-google-one-tap-experience.md`
-- Google Sign-In, One Tap e o consumo de magic link devem hidratar a
-  mesma sessao e usar o mesmo resolvedor pos-login
-- refresh passivo mantem uma rota publica regular, verifica a propria rota
-  protegida e executa o resolvedor quando a rota atual e `/sign-in`
-- seguir precedencia, `returnTo`, contextos e gate de perfil de
+- Google Sign-In, One Tap, and magic link consumption must hydrate the same
+  session and use the same post-login resolver
+- passive refresh keeps a regular public route, checks the protected route
+  itself, and runs the resolver when the current route is `/sign-in`
+- follow the precedence, `returnTo`, contexts, and profile gate in
   `docs/frontend/sandicts-post-login-routing.md`
-- mapear `validation_error`, `invalid_google_credential`,
+- map `validation_error`, `invalid_google_credential`,
   `account_auth_forbidden`, `external_identity_conflict`, `rate_limited`,
-  falhas de rede e `internal_error` para estados semanticamente distintos
-- nunca repetir automaticamente um comando cujo resultado e desconhecido
-- seguir layout, copy, acoes e estados de
+  network failures, and `internal_error` to semantically distinct states
+- never automatically repeat a command whose result is unknown
+- follow the layout, copy, actions, and states in
   `docs/frontend/prototypes/auth-sign-in/README.md`
-- seguir entrada, envio, reenvio, verificacao e recuperacao de magic link de
+- follow the magic link entry, sending, resending, verification, and recovery in
   `docs/frontend/prototypes/auth-magic-link/README.md`
 
-Dependencias de backend:
+Backend dependencies:
 
 - `POST /auth/google/sign-in`
 - `POST /auth/magic-link/request`
 - `POST /auth/magic-link/consume`
-- endpoint de sessao atual
-- politica de CORS/cookies
+- current session endpoint
+- CORS/cookies policy
 
-Referencia de prototipo:
+Prototype reference:
 
 - `docs/frontend/prototypes/auth-sign-in/index.html`
 - `docs/frontend/prototypes/auth-sign-in/README.md`
 - `docs/frontend/prototypes/auth-magic-link/index.html`
 - `docs/frontend/prototypes/auth-magic-link/README.md`
 
-### Tela: Magic Link
+### Screen: Magic Link
 
-Rotas:
+Routes:
 
-- solicitacao e confirmacao dentro de `/sign-in`
-- consumo em `/sign-in/magic-link`
+- request and confirmation inside `/sign-in`
+- consumption at `/sign-in/magic-link`
 
-Usuarios:
+Users:
 
-- visitante
-- usuario recuperando uma sessao expirada
-- pessoa que abriu um link valido, invalido, expirado, usado ou substituido
+- visitor
+- user recovering an expired session
+- person who opened a valid, invalid, expired, used, or superseded link
 
-Objetivo:
+Objective:
 
-- permitir entrada por e-mail sem senha
-- confirmar solicitacao sem revelar existencia ou estado de conta
-- orientar reenvio e recuperacao
-- consumir o token uma vez e delegar o destino ao resolvedor pos-login
+- allow entry by email without a password
+- confirm the request without revealing the existence or state of an account
+- guide resending and recovery
+- consume the token once and delegate the destination to the post-login resolver
 
-Conteudo principal:
+Main content:
 
-- Google primeiro como metodo explicito ja selecionado
-- divisor neutro `ou continue por e-mail`
-- campo `E-mail`
-- acao `Enviar link`
-- confirmacao generica sem repetir o endereco
-- boundaries especificas para falhas de solicitacao e consumo
+- Google first as the explicit method already selected
+- neutral divider `ou continue por e-mail`
+- field `E-mail`
+- action `Enviar link`
+- generic confirmation without repeating the address
+- specific boundaries for request and consumption failures
 
-Acoes:
+Actions:
 
-- enviar link
-- corrigir ou trocar e-mail
-- reenviar depois do cooldown local
-- usar Google quando seguro
-- solicitar novo link
-- repetir manualmente uma operacao recuperavel
-- voltar para uma area publica
+- send link
+- correct or change the email
+- resend after the local cooldown
+- use Google when safe
+- request a new link
+- manually retry a recoverable operation
+- return to a public area
 
-Estados de solicitacao:
+Request states:
 
-- entrada comum
-- entrada com aviso de sessao expirada
-- e-mail invalido
-- envio em andamento
-- confirmacao e cooldown local
-- reenvio disponivel
-- reenvio em andamento
+- regular entry
+- entry with an expired session notice
+- invalid email
+- sending in progress
+- confirmation and local cooldown
+- resend available
+- resend in progress
 - `rate_limited`
 - `email_delivery_unavailable`
-- falha de rede, timeout ou `internal_error`
+- network failure, timeout, or `internal_error`
 
-Estados de consumo:
+Consumption states:
 
-- verificacao em andamento
+- verification in progress
 - `invalid_magic_link_token`
 - `magic_link_expired`
 - `magic_link_already_used`
 - `magic_link_superseded`
 - `rate_limited`
 - `account_auth_forbidden`
-- falha de rede, timeout ou `internal_error`
-- sessao criada e handoff pos-login
+- network failure, timeout, or `internal_error`
+- session created and post-login handoff
 
-Mapeamento da API:
+API mapping:
 
-| Endpoint | Resultado | Estado |
+| Endpoint | Result | State |
 | --- | --- | --- |
-| request | `202` | confirmacao e cooldown |
-| request | `400 validation_error` | e-mail invalido |
-| request | `429 rate_limited` | limite de solicitacoes |
-| request | `503 email_delivery_unavailable` | envio indisponivel |
-| request | `500 internal_error` ou falha de rede | envio nao confirmado |
-| consume | `200` | sessao comum e resolvedor pos-login |
-| consume | `400 validation_error` ou `401 invalid_magic_link_token` | link invalido |
-| consume | `403 account_auth_forbidden` | boundary de autenticacao proibida |
-| consume | `409 magic_link_already_used` | link ja utilizado |
-| consume | `409 magic_link_superseded` | link substituido |
-| consume | `410 magic_link_expired` | link expirado |
-| consume | `429 rate_limited` | limite de verificacoes |
-| consume | `500 internal_error` ou falha de rede | verificacao interrompida |
+| request | `202` | confirmation and cooldown |
+| request | `400 validation_error` | invalid email |
+| request | `429 rate_limited` | request limit |
+| request | `503 email_delivery_unavailable` | delivery unavailable |
+| request | `500 internal_error` or network failure | delivery not confirmed |
+| consume | `200` | regular session and post-login resolver |
+| consume | `400 validation_error` or `401 invalid_magic_link_token` | invalid link |
+| consume | `403 account_auth_forbidden` | authentication forbidden boundary |
+| consume | `409 magic_link_already_used` | link already used |
+| consume | `409 magic_link_superseded` | superseded link |
+| consume | `410 magic_link_expired` | expired link |
+| consume | `429 rate_limited` | verification limit |
+| consume | `500 internal_error` or network failure | verification interrupted |
 
-Regras:
+Rules:
 
-- nao repetir o e-mail na confirmacao, URL, storage, analytics ou logs
-- nao revelar se uma conta existe, foi criada, esta bloqueada ou tem acesso
-- manter apenas um cooldown local de 60 segundos para reenvio acidental
-- nao exibir countdown autoritativo para `429` sem sinal contratual
-- orientar que uma nova solicitacao substitui links ativos anteriores
-- remover o token da URL com replace antes do consume e mante-lo somente em
-  memoria transitoria
-- nunca montar One Tap na rota de consumo
-- nao repetir automaticamente request ou consume com resultado desconhecido
-- nao chamar link expirado de sessao expirada
-- nao expor provider, payload, mensagem bruta, request ID, account ID ou
+- do not repeat the email in the confirmation, URL, storage, analytics, or logs
+- do not reveal whether an account exists, was created, is blocked, or has access
+- keep only a local 60-second cooldown against accidental resending
+- do not show an authoritative countdown for `429` without a contractual signal
+- explain that a new request replaces earlier active links
+- remove the token from the URL with replace before the consume and keep it only
+  in transient memory
+- never mount One Tap on the consumption route
+- do not automatically repeat a request or consume with an unknown result
+- do not call an expired link an expired session
+- do not expose the provider, payload, raw message, request ID, account ID, or
   session ID
-- hidratar a mesma sessao usada por Google e delegar o destino a
+- hydrate the same session used by Google and delegate the destination to
   `docs/frontend/sandicts-post-login-routing.md`
-- seguir `docs/frontend/prototypes/auth-magic-link/README.md`
+- follow `docs/frontend/prototypes/auth-magic-link/README.md`
 
-Referencias de prototipo:
+Prototype references:
 
 - `docs/frontend/prototypes/auth-magic-link/index.html?state=email-entry`
 - `docs/frontend/prototypes/auth-magic-link/index.html?state=sent-cooldown`
 - `docs/frontend/prototypes/auth-magic-link/index.html?state=expired-link`
 - `docs/frontend/prototypes/auth-magic-link/index.html?state=routing`
 
-### Tela: Sessao Expirada
+### Screen: Expired Session
 
-Rota:
+Route:
 
-- estado persistente dentro de `/sign-in`
+- persistent state inside `/sign-in`
 
-Usuarios:
+Users:
 
-- usuario autenticado anteriormente
-- usuario cuja sessao estabelecida teve refresh definitivamente rejeitado
+- previously authenticated user
+- user whose established session had its refresh definitively rejected
 
-Objetivo:
+Objective:
 
-- explicar que a sessao terminou
-- permitir reautenticacao e retorno somente a um destino autorizado
+- explain that the session ended
+- allow reauthentication and return only to an authorized destination
 
-Conteudo principal:
+Main content:
 
-- titulo `Sua sessão expirou`
-- descricao
+- title `Sua sessão expirou`
+- description
   `Entre novamente para continuar. Alterações não salvas não foram mantidas.`
-- botao oficial do Google como acao de reautenticacao
-- acao segura `Ir para o início`
+- official Google button as the reauthentication action
+- safe action `Ir para o início`
 
-Acoes:
+Actions:
 
-- iniciar login com Google
-- voltar para o inicio
+- start sign-in with Google
+- return to the home page
 
-Estados:
+States:
 
-- sessao expirada detectada em rota protegida
-- reautenticacao em andamento
-- handoff para o resolvedor pos-login
+- expired session detected on a protected route
+- reauthentication in progress
+- handoff to the post-login resolver
 
-Regras:
+Rules:
 
-- usar replace navigation para chegar a `/sign-in`
-- aceitar apenas `returnTo` interno, validado e novamente autorizado
-- nao persistir ou restaurar rascunho de formulario no MVP
-- nao usar toast, modal global ou rota dedicada como tratamento principal
-- nao chamar falha de rede, timeout ou `5xx` de sessao expirada
-- seguir `docs/frontend/sandicts-expired-session-experience.md`
+- use replace navigation to reach `/sign-in`
+- accept only an internal `returnTo` that is validated and authorized again
+- do not persist or restore a form draft in the MVP
+- do not use a toast, global modal, or dedicated route as the main treatment
+- do not call a network failure, timeout, or `5xx` an expired session
+- follow `docs/frontend/sandicts-expired-session-experience.md`
 
-Dependencias de backend:
+Backend dependencies:
 
-- endpoint de refresh/sessao
-- rejeicoes terminais de refresh documentadas
+- refresh/session endpoint
+- documented terminal refresh rejections
 
-Referencia de prototipo:
+Prototype reference:
 
 - `docs/frontend/prototypes/auth-sign-in/index.html?state=session-expired`
 
-### Tela: Erro De Autenticacao
+### Screen: Authentication Error
 
-Rota:
+Route:
 
-- estado dentro de `/sign-in`
+- state inside `/sign-in`
 
-Usuarios:
+Users:
 
-- visitante
-- usuario tentando entrar
+- visitor
+- user trying to sign in
 
-Objetivo:
+Objective:
 
-- mostrar falha de login de forma segura
-- oferecer a recuperacao correta para cada semantica
+- show a sign-in failure safely
+- offer the right recovery for each meaning
 
-Conteudo principal:
+Main content:
 
-- titulo curto que descreve o resultado
-- uma frase de contexto sem detalhes tecnicos
-- uma acao primaria somente quando a recuperacao e segura
-- uma rota publica de escape quando util
+- short title that describes the result
+- one sentence of context without technical details
+- one primary action only when recovery is safe
+- a public escape route when useful
 
-Acoes:
+Actions:
 
-- abrir uma nova interacao Google
-- repetir o carregamento do provider
-- aguardar antes de nova tentativa quando houver rate limit
-- usar outra conta quando a autenticacao estiver forbidden
-- voltar para uma area publica
+- open a new Google interaction
+- retry loading the provider
+- wait before a new attempt when there is a rate limit
+- use another account when authentication is forbidden
+- return to a public area
 
-Estados:
+States:
 
-- login explicito cancelado
+- explicit sign-in canceled
 - `validation_error`
 - `invalid_google_credential`
 - `account_auth_forbidden`
 - `external_identity_conflict`
 - `rate_limited`
-- falha de rede ou timeout
+- network failure or timeout
 - `internal_error`
 
-Regras:
+Rules:
 
-- nao expor token, assinatura, issuer, audience, payload do provider,
-  vinculacao interna de identidade ou mensagem bruta da API
-- nao tratar `403` como expiracao, retry ou refresh
-- iniciar uma nova interacao em vez de reapresentar automaticamente uma
-  credencial anterior
-- manter erro de Google separado dos futuros estados de magic link
-- seguir `docs/frontend/prototypes/auth-sign-in/README.md`
+- do not expose the token, signature, issuer, audience, provider payload,
+  internal identity linking, or raw API message
+- do not treat `403` as expiration, retry, or refresh
+- start a new interaction instead of automatically resubmitting an earlier
+  credential
+- keep the Google error separate from the future magic link states
+- follow `docs/frontend/prototypes/auth-sign-in/README.md`
 
-Referencia de prototipo:
+Prototype reference:
 
 - `docs/frontend/prototypes/auth-sign-in/index.html?state=invalid-credential`
 - `docs/frontend/prototypes/auth-sign-in/index.html?state=service-unavailable`
 - `docs/frontend/prototypes/auth-sign-in/index.html?state=auth-forbidden`
 
-## Telas Do Jogador
+## Player Screens
 
-### Tela: Home Do Jogador
+### Screen: Player Home
 
-Rota sugerida:
+Suggested route:
 
 - `/app`
 
-Usuarios:
+Users:
 
-- jogador autenticado com perfil completo
+- authenticated player with a complete profile
 
-Objetivo:
+Objective:
 
-- ser a primeira tela util depois do login
-- direcionar para descoberta, reservas e partidas abertas
+- be the first useful screen after sign-in
+- lead to discovery, reservations, and open matches
 
-Conteudo principal:
+Main content:
 
-- saudacao
-- CTA para encontrar quadra
-- resumo das proximas reservas
-- CTA para criar ou ver partidas abertas
-- esporte principal e nivel simples
+- greeting
+- CTA to find a court
+- summary of upcoming reservations
+- CTA to create or view open matches
+- main sport and simple level
 
-Acoes:
+Actions:
 
-- ir para descoberta
-- ver reservas
-- ver partidas abertas
-- criar partida aberta
-- editar perfil
+- go to discovery
+- view reservations
+- view open matches
+- create open match
+- edit profile
 
-Estados:
+States:
 
-- carregando home
-- sem reservas futuras
-- sem partidas sugeridas
-- redirecionamento para onboarding antes de renderizar a home quando o perfil
-  estiver `missing` ou `incomplete`
-- erro ao carregar dados
+- loading home
+- no upcoming reservations
+- no suggested matches
+- redirect to onboarding before rendering the home when the profile is `missing`
+  or `incomplete`
+- error loading data
 
-Dependencias de backend:
+Backend dependencies:
 
-- sessao atual
-- perfil do jogador
-- reservas do jogador
-- partidas abertas/resumo, se disponivel
+- current session
+- player profile
+- player reservations
+- open matches/summary, if available
 
-Notas para Figma:
+Notes for Figma:
 
-- pode aproveitar inspiracao do dashboard antigo, mas sem focar em overall/card
-- priorizar acoes de marketplace e comunidade
+- may take inspiration from the old dashboard, but without focusing on
+  overall/card
+- prioritize marketplace and community actions
 
-### Tela: Onboarding De Perfil
+### Screen: Profile Onboarding
 
-Rota sugerida:
+Suggested route:
 
 - `/app/onboarding`
 
-Usuarios:
+Users:
 
-- jogador autenticado com perfil incompleto
+- authenticated player with an incomplete profile
 
-Objetivo:
+Objective:
 
-- coletar apenas o minimo para usar o MVP
+- collect only the minimum needed to use the MVP
 
-Conteudo principal:
+Main content:
 
-- nome de exibicao
-- esporte principal
-- nivel simples por esporte
-- indicacao de progresso do onboarding se for multi-step
+- display name
+- main sport
+- simple level per sport
+- onboarding progress indication if it is multi-step
 
-Acoes:
+Actions:
 
-- escolher esporte
-- escolher nivel
-- salvar perfil
+- choose sport
+- choose level
+- save profile
 
-Estados:
+States:
 
-- carregando dados iniciais
-- salvando
-- erro de validacao
-- erro ao salvar
-- sucesso
+- loading initial data
+- saving
+- validation error
+- error saving
+- success
 
-Regras:
+Rules:
 
-- esporte deve ser um dos esportes do MVP
-- nivel e autodeclarado
-- nao exigir localizacao, foto, bio ou atributos avancados
-- `GET /players/me` define `missing`, `incomplete` ou `complete`; a tela nao
-  duplica a lista de campos obrigatorios
-- apos salvar, revalidar o perfil e qualquer continuacao Player segura e
-  autorizada antes de navegar
+- the sport must be one of the MVP sports
+- the level is self-declared
+- do not require location, photo, bio, or advanced attributes
+- `GET /players/me` defines `missing`, `incomplete`, or `complete`; the screen
+  does not duplicate the list of required fields
+- after saving, revalidate the profile and any safe and authorized Player
+  continuation before navigating
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /sports`
 - `GET /players/me`
 - `PATCH /players/me`
 
-Notas para Figma:
+Notes for Figma:
 
-- desenhar como fluxo rapido
-- evitar parecer cadastro burocratico
-- deixar claro que nivel pode ser ajustado depois
+- design it as a quick flow
+- avoid making it look like a bureaucratic registration
+- make it clear that the level can be adjusted later
 
-### Tela: Editar Perfil
+### Screen: Edit Profile
 
-Rota sugerida:
+Suggested route:
 
 - `/app/profile`
 
-Usuarios:
+Users:
 
-- jogador autenticado
+- authenticated player
 
-Objetivo:
+Objective:
 
-- permitir ajuste dos dados basicos do MVP
+- allow adjustment of the basic MVP data
 
-Conteudo principal:
+Main content:
 
-- nome de exibicao
-- esporte principal
-- nivel por esporte
+- display name
+- main sport
+- level per sport
 
-Acoes:
+Actions:
 
-- salvar alteracoes
-- cancelar/voltar
+- save changes
+- cancel/go back
 
-Estados:
+States:
 
-- carregando perfil
-- alteracoes pendentes
-- salvando
-- salvo
-- erro de validacao
-- erro ao carregar
+- loading profile
+- pending changes
+- saving
+- saved
+- validation error
+- error loading
 
-Regras:
+Rules:
 
-- nao incluir campos V2 como bio, foto, nacionalidade, lado de jogo, overall ou
-  fundamentos
+- do not include V2 fields such as bio, photo, nationality, playing side,
+  overall, or fundamentals
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /players/me`
 - `PATCH /players/me`
 - `GET /sports`
 
-Notas para Figma:
+Notes for Figma:
 
-- pode compartilhar componentes com onboarding
+- may share components with onboarding
 
-### Tela: Descoberta De Quadras
+### Screen: Court Discovery
 
-Rota sugerida:
+Suggested route:
 
 - `/app/discovery`
 
-Usuarios:
+Users:
 
-- jogador autenticado
-- visitante, somente se descoberta publica for aprovada
+- authenticated player
+- visitor, only if public discovery is approved
 
-Objetivo:
+Objective:
 
-- permitir encontrar quadras disponiveis por filtros simples
+- allow finding available courts through simple filters
 
-Conteudo principal:
+Main content:
 
-- filtro de esporte
-- filtro de data/horario
-- filtro de preco
-- lista de resultados
-- cards de quadra/Organization
+- sport filter
+- date/time filter
+- price filter
+- result list
+- court/Organization cards
 
-Acoes:
+Actions:
 
-- alterar filtros
-- abrir detalhe da quadra
-- limpar filtros
+- change filters
+- open court details
+- clear filters
 
-Estados:
+States:
 
-- estado inicial
-- carregando resultados
-- sem resultados
-- erro ao buscar
-- filtros aplicados
+- initial state
+- loading results
+- no results
+- error searching
+- filters applied
 
-Regras:
+Rules:
 
-- nao usar geolocalizacao no MVP
-- mostrar apenas quadras ativas e reservaveis
-- disponibilidade deve refletir reservas confirmadas
+- do not use geolocation in the MVP
+- show only active and bookable courts
+- availability must reflect confirmed reservations
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /discovery/courts`
 
-Notas para Figma:
+Notes for Figma:
 
-- mobile deve ser prioridade
-- filtros precisam ser rapidos e visiveis
-- card deve mostrar esporte, preco, disponibilidade e Organization
+- mobile must be the priority
+- filters need to be quick and visible
+- the card must show sport, price, availability, and Organization
 
-### Tela: Detalhe Da Quadra
+### Screen: Court Details
 
-Rota sugerida:
+Suggested route:
 
 - `/app/courts/[courtId]`
 
-Usuarios:
+Users:
 
-- jogador autenticado
-- visitante se detalhe publico for aprovado
+- authenticated player
+- visitor if public details are approved
 
-Objetivo:
+Objective:
 
-- mostrar informacoes suficientes para decidir reservar
+- show enough information to decide to book
 
-Conteudo principal:
+Main content:
 
-- nome da quadra
+- court name
 - Organization
-- esportes suportados
-- preco
-- regras simples
-- horarios disponiveis
-- CTA para solicitar reserva
+- supported sports
+- price
+- simple rules
+- available times
+- CTA to request a reservation
 
-Acoes:
+Actions:
 
-- escolher horario
-- solicitar reserva
-- voltar para resultados
+- choose a time
+- request reservation
+- return to results
 
-Estados:
+States:
 
-- carregando detalhe
-- quadra nao encontrada
-- quadra indisponivel
-- sem horarios disponiveis
-- slot selecionado
+- loading details
+- court not found
+- court unavailable
+- no available times
+- slot selected
 
-Regras:
+Rules:
 
-- quadra inativa nao deve aparecer como reservavel
-- preco e regras devem aparecer antes da reserva
+- an inactive court must not appear as bookable
+- price and rules must appear before the reservation
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /discovery/courts/:courtId`
 - `GET /discovery/courts/:courtId/availability`
 
-Notas para Figma:
+Notes for Figma:
 
-- detalhe deve reduzir duvida antes da reserva
-- horarios precisam ser faceis de tocar no mobile
+- the details must reduce doubt before the reservation
+- times need to be easy to tap on mobile
 
-### Tela: Solicitar Reserva
+### Screen: Request Reservation
 
-Rota sugerida:
+Suggested route:
 
-- pode ser `/app/courts/[courtId]` com step/modal ou rota propria
+- may be `/app/courts/[courtId]` with a step/modal or its own route
 
-Usuarios:
+Users:
 
-- jogador autenticado
+- authenticated player
 
-Objetivo:
+Objective:
 
-- revisar dados e confirmar solicitacao de reserva
+- review the data and confirm the reservation request
 
-Conteudo principal:
+Main content:
 
 - Organization
-- quadra
-- esporte
-- data
-- horario inicial/final
-- preco
-- regras da quadra
-- status esperado apos solicitacao
+- court
+- sport
+- date
+- start/end time
+- price
+- court rules
+- expected status after the request
 
-Acoes:
+Actions:
 
-- confirmar solicitacao
-- voltar/alterar horario
+- confirm request
+- go back/change time
 
-Estados:
+States:
 
-- revisando
-- enviando solicitacao
-- sucesso
-- slot indisponivel
-- erro de regra de negocio
-- erro generico
+- reviewing
+- sending request
+- success
+- slot unavailable
+- business rule error
+- generic error
 
-Regras:
+Rules:
 
-- nao criar reserva para slot indisponivel
-- nao criar reserva para quadra inativa
-- mostrar erro amigavel se alguem reservou antes
+- do not create a reservation for an unavailable slot
+- do not create a reservation for an inactive court
+- show a friendly error if someone booked first
 
-Dependencias de backend:
+Backend dependencies:
 
 - `POST /reservations`
 
-Notas para Figma:
+Notes for Figma:
 
-- desenhar confirmacao clara antes do submit
-- o jogador precisa entender que Organization ainda pode confirmar
+- design a clear confirmation before the submit
+- the player needs to understand that the Organization may still confirm
 
-### Tela: Status / Detalhe Da Reserva Do Jogador
+### Screen: Player Reservation Status / Details
 
-Rota sugerida:
+Suggested route:
 
 - `/app/reservations/[reservationId]`
 
-Usuarios:
+Users:
 
-- jogador dono da reserva
+- player who owns the reservation
 
-Objetivo:
+Objective:
 
-- mostrar status e proximas acoes da reserva
+- show the status and next actions of the reservation
 
-Conteudo principal:
+Main content:
 
-- status da reserva
-- status do pagamento
-- dados da quadra
-- data/hora
-- preco
-- regras ou instrucoes
-- acoes permitidas
+- reservation status
+- payment status
+- court data
+- date/time
+- price
+- rules or instructions
+- allowed actions
 
-Acoes:
+Actions:
 
-- cancelar reserva, se permitido
-- voltar para historico
-- ver quadra
+- cancel reservation, if allowed
+- return to history
+- view court
 
-Estados:
+States:
 
 - pending_payment
 - confirmed
 - canceled
 - expired
 - completed
-- cancelamento indisponivel
-- carregando
-- nao encontrada
+- cancellation unavailable
+- loading
+- not found
 
-Regras:
+Rules:
 
-- jogador ve apenas suas reservas
-- cancelamento depende da janela de cancelamento ainda a decidir
+- a player sees only their own reservations
+- cancellation depends on the cancellation window, still to be decided
 
-Dependencias de backend:
+Backend dependencies:
 
-- endpoint de detalhe/historico de reservas do jogador
-- endpoint de cancelamento
+- player reservation details/history endpoint
+- cancellation endpoint
 
-Notas para Figma:
+Notes for Figma:
 
-- status precisa ser o elemento mais claro da tela
+- the status needs to be the clearest element on the screen
 
-### Tela: Historico De Reservas
+### Screen: Reservation History
 
-Rota sugerida:
+Suggested route:
 
 - `/app/reservations`
 
-Usuarios:
+Users:
 
-- jogador autenticado
+- authenticated player
 
-Objetivo:
+Objective:
 
-- listar reservas passadas e futuras do jogador
+- list the player's past and upcoming reservations
 
-Conteudo principal:
+Main content:
 
-- lista de reservas
-- filtros simples por status ou periodo, se necessario
-- status de reserva e pagamento
+- reservation list
+- simple filters by status or period, if needed
+- reservation and payment status
 
-Acoes:
+Actions:
 
-- abrir detalhe da reserva
-- ir para descoberta para nova reserva
+- open reservation details
+- go to discovery for a new reservation
 
-Estados:
+States:
 
-- carregando
-- sem reservas
-- erro ao carregar
-- lista com futuras/passadas
+- loading
+- no reservations
+- error loading
+- list with upcoming/past reservations
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /players/me/reservations`
 
-Notas para Figma:
+Notes for Figma:
 
-- MVP pode comecar sem filtros complexos
+- the MVP may start without complex filters
 
-### Tela: Lista De Partidas Abertas
+### Screen: Open Match List
 
-Rota sugerida:
+Suggested route:
 
 - `/app/open-matches`
 
-Usuarios:
+Users:
 
-- jogador autenticado
+- authenticated player
 
-Objetivo:
+Objective:
 
-- permitir encontrar partidas abertas para entrar
+- allow finding open matches to join
 
-Conteudo principal:
+Main content:
 
-- lista de partidas
-- filtro de esporte
-- filtro de nivel, se disponivel
-- status de vagas
-- data/hora/local
+- match list
+- sport filter
+- level filter, if available
+- spots status
+- date/time/place
 
-Acoes:
+Actions:
 
-- abrir detalhe
-- criar partida
-- filtrar
+- open details
+- create match
+- filter
 
-Estados:
+States:
 
-- carregando
-- sem partidas abertas
-- erro ao carregar
-- filtros sem resultado
+- loading
+- no open matches
+- error loading
+- filters without results
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /open-matches`
 
-Notas para Figma:
+Notes for Figma:
 
-- card deve mostrar vagas restantes com clareza
+- the card must show the remaining spots clearly
 
-### Tela: Detalhe Da Partida Aberta
+### Screen: Open Match Details
 
-Rota sugerida:
+Suggested route:
 
 - `/app/open-matches/[matchId]`
 
-Usuarios:
+Users:
 
-- jogador autenticado
+- authenticated player
 
-Objetivo:
+Objective:
 
-- mostrar dados da partida e permitir entrar/sair/cancelar
+- show the match data and allow joining/leaving/canceling
 
-Conteudo principal:
+Main content:
 
-- esporte
-- local
-- data/hora
-- nivel esperado
-- participantes
-- vagas restantes
-- status da partida
+- sport
+- place
+- date/time
+- expected level
+- participants
+- remaining spots
+- match status
 
-Acoes:
+Actions:
 
-- entrar
-- sair
-- cancelar, se for criador
-- voltar para lista
+- join
+- leave
+- cancel, if the creator
+- return to the list
 
-Estados:
+States:
 
 - open
 - full
 - canceled
 - completed
-- ja participa
-- entrada bloqueada
-- partida nao encontrada
+- already participating
+- joining blocked
+- match not found
 
-Regras:
+Rules:
 
-- jogador nao entra duas vezes
-- jogador nao entra se cheia, cancelada ou concluida
-- criador pode cancelar
+- a player does not join twice
+- a player does not join if the match is full, canceled, or completed
+- the creator can cancel
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /open-matches/:matchId`
 - `POST /open-matches/:matchId/participants`
 - `DELETE /open-matches/:matchId/participants/me`
 - `PATCH /open-matches/:matchId/cancel`
 
-Notas para Figma:
+Notes for Figma:
 
-- o botao principal muda conforme estado: entrar, sair, cheia, cancelada
+- the main button changes with the state: join, leave, full, canceled
 
-### Tela: Criar Partida Aberta
+### Screen: Create Open Match
 
-Rota sugerida:
+Suggested route:
 
 - `/app/open-matches/new`
 
-Usuarios:
+Users:
 
-- jogador autenticado
+- authenticated player
 
-Objetivo:
+Objective:
 
-- permitir que jogador organize uma partida simples
+- allow a player to organize a simple match
 
-Conteudo principal:
+Main content:
 
-- esporte
-- local
-- data
-- horario
-- limite de participantes
-- nivel esperado
+- sport
+- place
+- date
+- time
+- participant limit
+- expected level
 
-Acoes:
+Actions:
 
-- criar partida
-- cancelar/voltar
+- create match
+- cancel/go back
 
-Estados:
+States:
 
-- formulario vazio
-- validacao
-- criando
-- sucesso
-- erro ao criar
+- empty form
+- validation
+- creating
+- success
+- error creating
 
-Regras:
+Rules:
 
-- esporte deve ser do MVP
-- limite de participantes deve ser valido
-- nivel esperado e apenas expectativa
+- the sport must be an MVP sport
+- the participant limit must be valid
+- the expected level is only an expectation
 
-Dependencias de backend:
+Backend dependencies:
 
 - `POST /open-matches`
 - `GET /sports`
 
-Notas para Figma:
+Notes for Figma:
 
-- local da partida esta em decisao aberta: quadra/Organization, texto livre ou ambos
+- the match place is an open decision: court/Organization, free text, or both
 
-## Telas da Organization
+## Organization Screens
 
-### Tela: Setup da Organization
+### Screen: Organization Setup
 
-Rota sugerida:
+Suggested route:
 
 - `/organizations/:organizationSlug/profile`
 
-Usuarios:
+Users:
 
-- usuario autenticado sem perfil de Organization
+- authenticated user without an Organization profile
 
-Objetivo:
+Objective:
 
-- criar perfil minimo de Organization para comecar a cadastrar quadras
+- create a minimal Organization profile to start registering courts
 
-Conteudo principal:
+Main content:
 
-- nome da Organization
-- tipo/categoria, se aprovado
-- informacoes de listagem
-- contato operacional
-- localizacao textual/endereco, se aprovado
+- Organization name
+- type/category, if approved
+- listing information
+- operational contact
+- textual location/address, if approved
 
-Acoes:
+Actions:
 
-- salvar perfil
-- voltar para area do jogador
+- save profile
+- return to the player area
 
-Estados:
+States:
 
-- formulario inicial
-- salvando
-- erro de validacao
-- salvo
-- acesso proibido
+- initial form
+- saving
+- validation error
+- saved
+- forbidden access
 
-Regras:
+Rules:
 
-- perfil de Organization deve existir antes de criar quadras
-- dados da Organization pertencem ao usuario/Organization autenticado
+- an Organization profile must exist before courts are created
+- Organization data belongs to the authenticated user/Organization
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /Organizations/me`
 - `POST /Organizations`
 - `PATCH /Organizations/me`
 
-Notas para Figma:
+Notes for Figma:
 
-- precisa ser simples o bastante para Organization nao abandonar o setup
+- it needs to be simple enough that the Organization does not abandon the setup
 
-### Tela: Dashboard da Organization
+### Screen: Organization Dashboard
 
-Rota sugerida:
+Suggested route:
 
 - `/organizations/:organizationSlug`
 
-Usuarios:
+Users:
 
-- Organization autenticado com perfil criado
+- authenticated Organization with a created profile
 
-Objetivo:
+Objective:
 
-- dar visao operacional inicial da Organization
+- give an initial operational view of the Organization
 
-Conteudo principal:
+Main content:
 
-- resumo da agenda do dia
-- quantidade de quadras
-- reservas pendentes/confirmadas
-- pagamentos pendentes
-- atalhos para quadras, disponibilidade, agenda e pagamentos
+- summary of the day's schedule
+- number of courts
+- pending/confirmed reservations
+- pending payments
+- shortcuts to courts, availability, schedule, and payments
 
-Acoes:
+Actions:
 
-- criar quadra
-- abrir agenda
-- abrir pagamentos
-- editar perfil
+- create court
+- open schedule
+- open payments
+- edit profile
 
-Estados:
+States:
 
-- sem quadras
-- sem disponibilidade
-- sem reservas hoje
-- carregando
-- erro ao carregar
+- no courts
+- no availability
+- no reservations today
+- loading
+- error loading
 
-Dependencias de backend:
+Backend dependencies:
 
-- perfil da Organization
-- resumo de quadras
-- resumo de agenda
-- resumo de pagamentos
+- Organization profile
+- court summary
+- schedule summary
+- payment summary
 
-Notas para Figma:
+Notes for Figma:
 
-- tela operacional, mais densa e escaneavel
-- evitar visual muito promocional
+- operational screen, denser and easy to scan
+- avoid a very promotional look
 
-### Tela: Lista De Quadras
+### Screen: Court List
 
-Rota sugerida:
+Suggested route:
 
 - `/organizations/:organizationSlug/courts`
 
-Usuarios:
+Users:
 
-- Organization autenticado
+- authenticated Organization
 
-Objetivo:
+Objective:
 
-- gerenciar quadras da Organization
+- manage the Organization's courts
 
-Conteudo principal:
+Main content:
 
-- lista de quadras
-- status ativo/inativo
-- esportes suportados
-- preco resumido
+- court list
+- active/inactive status
+- supported sports
+- summarized price
 
-Acoes:
+Actions:
 
-- criar nova quadra
-- abrir/editar quadra
-- ativar/desativar
+- create new court
+- open/edit court
+- activate/deactivate
 
-Estados:
+States:
 
-- sem quadras
-- carregando
-- erro ao carregar
-- lista com quadras ativas/inativas
+- no courts
+- loading
+- error loading
+- list with active/inactive courts
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /organizations/:organizationSlug/courts`
-- endpoint de status da quadra
+- court status endpoint
 
-Notas para Figma:
+Notes for Figma:
 
-- estado vazio deve orientar criar primeira quadra
+- the empty state must guide the creation of the first court
 
-### Tela: Criar / Editar Quadra
+### Screen: Create / Edit Court
 
-Rota sugerida:
+Suggested route:
 
 - `/organizations/:organizationSlug/courts/new`
 - `/organizations/:organizationSlug/courts/[courtId]`
 
-Usuarios:
+Users:
 
-- Organization autenticado
+- authenticated Organization
 
-Objetivo:
+Objective:
 
-- criar ou alterar dados de uma quadra
+- create or change the data of a court
 
-Conteudo principal:
+Main content:
 
-- nome da quadra
-- esportes suportados
-- preco
-- regras simples
-- status ativo/inativo
+- court name
+- supported sports
+- price
+- simple rules
+- active/inactive status
 
-Acoes:
+Actions:
 
-- salvar
-- cancelar
-- ativar/desativar
+- save
+- cancel
+- activate/deactivate
 
-Estados:
+States:
 
-- criando
-- editando
-- salvando
-- salvo
-- erro de validacao
-- acesso proibido
+- creating
+- editing
+- saving
+- saved
+- validation error
+- forbidden access
 
-Regras:
+Rules:
 
-- quadra deve ter ao menos um esporte do MVP
-- Organization nao edita quadra de outra Organization
-- quadra inativa nao pode ser reservada
+- a court must have at least one MVP sport
+- an Organization does not edit another Organization's court
+- an inactive court cannot be booked
 
-Dependencias de backend:
+Backend dependencies:
 
 - `POST /organizations/:organizationSlug/courts`
 - `PATCH /organizations/:organizationSlug/courts/:courtId`
 - `PATCH /organizations/:organizationSlug/courts/:courtId/status`
 - `GET /sports`
 
-Notas para Figma:
+Notes for Figma:
 
-- diferenciar claramente salvar conteudo e mudar status ativo/inativo
+- clearly distinguish saving content from changing the active/inactive status
 
-### Tela: Calendario De Disponibilidade
+### Screen: Availability Calendar
 
-Rota sugerida:
+Suggested route:
 
 - `/organizations/:organizationSlug/calendar/configuration`
 
-Usuarios:
+Users:
 
-- Organization autenticado
+- authenticated Organization
 
-Objetivo:
+Objective:
 
-- publicar horarios disponiveis das quadras
+- publish the available times of the courts
 
-Conteudo principal:
+Main content:
 
-- seletor de quadra
-- calendario
-- slots existentes
-- botao criar horario
-- editor de horario
+- court selector
+- calendar
+- existing slots
+- create time button
+- time editor
 
-Acoes:
+Actions:
 
-- escolher quadra
-- escolher data
-- criar horario
-- editar horario
-- excluir/desativar horario
+- choose court
+- choose date
+- create time
+- edit time
+- delete/deactivate time
 
-Estados:
+States:
 
-- sem quadras
-- sem horarios
-- horario selecionado
-- criando/editando
-- erro de sobreposicao
-- horario invalido
+- no courts
+- no times
+- time selected
+- creating/editing
+- overlap error
+- invalid time
 
-Regras:
+Rules:
 
-- disponibilidade referencia quadra da Organization
-- horarios invalidos sao bloqueados
-- disponibilidade deve refletir reservas confirmadas
+- availability references a court of the Organization
+- invalid times are blocked
+- availability must reflect confirmed reservations
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /organizations/:organizationSlug/calendar/configuration`
 - `POST /organizations/:organizationSlug/calendar/configuration`
 - `PATCH /organizations/:organizationSlug/calendar/configuration/:slotId`
 - `DELETE /organizations/:organizationSlug/calendar/configuration/:slotId`
 
-Notas para Figma:
+Notes for Figma:
 
-- mobile pode precisar de uma versao menos densa que calendario desktop
+- mobile may need a less dense version than the desktop calendar
 
-### Tela: Agenda Por Dia
+### Screen: Schedule By Day
 
-Rota sugerida:
+Suggested route:
 
 - `/organizations/:organizationSlug/calendar`
 
-Usuarios:
+Users:
 
-- Organization autenticado
+- authenticated Organization
 
-Objetivo:
+Objective:
 
-- acompanhar operacao do dia
+- follow the day's operation
 
-Conteudo principal:
+Main content:
 
-- data selecionada
-- lista/timeline de horarios por quadra
-- reservas pendentes/confirmadas
-- status de pagamento
+- selected date
+- list/timeline of times per court
+- pending/confirmed reservations
+- payment status
 
-Acoes:
+Actions:
 
-- mudar data
-- abrir detalhe da reserva
-- ir para disponibilidade
+- change date
+- open reservation details
+- go to availability
 
-Estados:
+States:
 
-- sem agenda no dia
-- carregando
-- erro ao carregar
-- slots com e sem reserva
+- no schedule for the day
+- loading
+- error loading
+- slots with and without a reservation
 
-Dependencias de backend:
-
-- `GET /organizations/:organizationSlug/calendar`
-
-Notas para Figma:
-
-- esta tela e de trabalho diario, deve ser rapida de escanear
-
-### Tela: Agenda Por Semana
-
-Rota sugerida:
-
-- pode compartilhar `/organizations/:organizationSlug/calendar` com tab/segmento semana
-
-Usuarios:
-
-- Organization autenticado
-
-Objetivo:
-
-- dar visao de planejamento semanal
-
-Conteudo principal:
-
-- semana selecionada
-- dias da semana
-- resumo por dia/quadra
-- reservas e disponibilidades
-
-Acoes:
-
-- mudar semana
-- abrir dia
-- abrir reserva
-- criar disponibilidade
-
-Estados:
-
-- semana vazia
-- carregando
-- erro ao carregar
-
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /organizations/:organizationSlug/calendar`
 
-Notas para Figma:
+Notes for Figma:
 
-- desenhar responsividade com cuidado; semana pode ficar densa no mobile
+- this is a daily work screen and must be quick to scan
 
-### Tela: Detalhe da reserva da Organization
+### Screen: Schedule By Week
 
-Rota sugerida:
+Suggested route:
+
+- may share `/organizations/:organizationSlug/calendar` with a week tab/segment
+
+Users:
+
+- authenticated Organization
+
+Objective:
+
+- give a weekly planning view
+
+Main content:
+
+- selected week
+- days of the week
+- summary per day/court
+- reservations and availability
+
+Actions:
+
+- change week
+- open day
+- open reservation
+- create availability
+
+States:
+
+- empty week
+- loading
+- error loading
+
+Backend dependencies:
+
+- `GET /organizations/:organizationSlug/calendar`
+
+Notes for Figma:
+
+- design responsiveness with care; the week can become dense on mobile
+
+### Screen: Organization Reservation Details
+
+Suggested route:
 
 - `/organizations/:organizationSlug/reservations/[reservationId]`
 
-Usuarios:
+Users:
 
-- Organization dono da reserva
+- Organization that owns the reservation
 
-Objetivo:
+Objective:
 
-- permitir revisar e decidir sobre uma reserva
+- allow reviewing and deciding on a reservation
 
-Conteudo principal:
+Main content:
 
-- jogador
-- quadra
-- esporte
-- data/hora
-- status da reserva
-- status do pagamento
-- preco
-- acoes permitidas
+- player
+- court
+- sport
+- date/time
+- reservation status
+- payment status
+- price
+- allowed actions
 
-Acoes:
+Actions:
 
-- confirmar reserva
-- cancelar reserva
-- abrir pagamento
-- voltar para agenda
+- confirm reservation
+- cancel reservation
+- open payment
+- return to schedule
 
-Estados:
+States:
 
 - pending_payment
 - confirmed
 - canceled
 - expired
 - completed
-- acao bloqueada
-- acesso proibido
-- reserva nao encontrada
+- action blocked
+- forbidden access
+- reservation not found
 
-Regras:
+Rules:
 
-- Organization so acessa reservas do propria Organization
-- confirmacao deve respeitar estado de pagamento se a regra exigir
-- reserva confirmada bloqueia horario
+- an Organization accesses only its own reservations
+- confirmation must respect the payment state if the rule requires it
+- a confirmed reservation blocks the time
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /organizations/:organizationSlug/reservations/:reservationId`
 - `PATCH /organizations/:organizationSlug/reservations/:reservationId/confirm`
 - `PATCH /organizations/:organizationSlug/reservations/:reservationId/cancel`
 
-Notas para Figma:
+Notes for Figma:
 
-- acoes de confirmar/cancelar devem ser muito claras
+- the confirm/cancel actions must be very clear
 
-### Tela: Pagamentos Pendentes
+### Screen: Pending Payments
 
-Rota sugerida:
+Suggested route:
 
 - `/organizations/:organizationSlug/payments`
 
-Usuarios:
+Users:
 
-- Organization autenticado
+- authenticated Organization
 
-Objetivo:
+Objective:
 
-- acompanhar reservas com pagamento pendente, vencido ou falho
+- follow reservations with a pending, overdue, or failed payment
 
-Conteudo principal:
+Main content:
 
-- lista de pagamentos
+- payment list
 - status
-- valor
-- reserva relacionada
-- jogador/quadra/data
+- amount
+- related reservation
+- player/court/date
 
-Acoes:
+Actions:
 
-- abrir detalhe
-- atualizar status manualmente
-- filtrar por status, se necessario
+- open details
+- update status manually
+- filter by status, if needed
 
-Estados:
+States:
 
-- sem pagamentos pendentes
-- carregando
-- erro ao carregar
-- lista filtrada vazia
+- no pending payments
+- loading
+- error loading
+- empty filtered list
 
-Dependencias de backend:
+Backend dependencies:
 
 - `GET /organizations/:organizationSlug/payments`
 
-Notas para Figma:
+Notes for Figma:
 
-- status de pagamento precisa ser facil de comparar
+- the payment status needs to be easy to compare
 
-### Tela: Atualizar Pagamento Manual
+### Screen: Update Manual Payment
 
-Rota sugerida:
+Suggested route:
 
-- pode ser modal dentro de `/organizations/:organizationSlug/payments` ou detalhe de reserva
+- may be a modal inside `/organizations/:organizationSlug/payments` or the reservation details
 
-Usuarios:
+Users:
 
-- Organization autenticado
+- authenticated Organization
 
-Objetivo:
+Objective:
 
-- permitir mudanca manual do status de pagamento
+- allow a manual change of the payment status
 
-Conteudo principal:
+Main content:
 
-- status atual
-- novo status
-- valor
-- reserva relacionada
-- confirmacao da acao
+- current status
+- new status
+- amount
+- related reservation
+- confirmation of the action
 
-Acoes:
+Actions:
 
-- marcar como pago
-- marcar como falhou
-- marcar como vencido
-- cancelar atualizacao
+- mark as paid
+- mark as failed
+- mark as overdue
+- cancel update
 
-Estados:
+States:
 
-- aguardando confirmacao
-- atualizando
-- atualizado
-- transicao bloqueada
-- erro ao atualizar
+- waiting for confirmation
+- updating
+- updated
+- transition blocked
+- error updating
 
-Regras:
+Rules:
 
-- Organization nao atualiza pagamento de outra Organization
-- gateway nao e necessario no MVP
-- `refunded` nao deve aparecer sem fluxo de reembolso
+- an Organization does not update another Organization's payment
+- a gateway is not needed in the MVP
+- `refunded` must not appear without a refund flow
 
-Dependencias de backend:
+Backend dependencies:
 
 - `PATCH /organizations/:organizationSlug/payments/:paymentId/status`
 
-Notas para Figma:
+Notes for Figma:
 
-- pedir confirmacao quando a mudanca tiver impacto operacional
+- ask for confirmation when the change has operational impact
 
-## Telas E Estados Globais
+## Global Screens And States
 
-### Estado: Carregando
+### State: Loading
 
-Objetivo:
+Objective:
 
-- indicar que dados estao sendo buscados ou acao esta em andamento
+- indicate that data is being fetched or an action is in progress
 
-Uso:
+Use:
 
-- listas
-- detalhes
-- formularios salvando
+- lists
+- details
+- forms being saved
 - auth
 
-Notas para Figma:
+Notes for Figma:
 
-- definir skeleton ou loading compacto
-- evitar layout pulando quando dados carregam
+- define a skeleton or compact loading
+- avoid layout jumps when data loads
 
-### Estado: Vazio
+### State: Empty
 
-Objetivo:
+Objective:
 
-- orientar o usuario quando ainda nao ha dados
+- guide the user when there is no data yet
 
-Exemplos:
+Examples:
 
-- jogador sem reservas
-- Organization sem quadras
-- Organization sem disponibilidade
-- descoberta sem resultados
-- lista de partidas aberta vazia
+- player without reservations
+- Organization without courts
+- Organization without availability
+- discovery without results
+- empty open match list
 
-Notas para Figma:
+Notes for Figma:
 
-- cada empty state deve ter proxima acao clara
+- each empty state must have a clear next action
 
-### Estado: Acesso Proibido
+### State: Forbidden Access
 
-Objetivo:
+Objective:
 
-- explicar que usuario nao tem permissao para aquela area ou recurso
+- explain that the user does not have permission for that area or resource
 
-Uso:
+Use:
 
-- jogador tentando acessar dado da Organization sem permissao
-- Organization tentando acessar dado de outra Organization
+- player trying to access Organization data without permission
+- Organization trying to access another Organization's data
 
-Notas para Figma:
+Notes for Figma:
 
-- mensagem simples
-- acao segura para voltar ao dashboard correto
+- simple message
+- safe action to return to the correct dashboard
 
-### Estado: Nao Encontrado
+### State: Not Found
 
-Objetivo:
+Objective:
 
-- lidar com recurso removido ou inexistente
+- handle a removed or nonexistent resource
 
-Uso:
+Use:
 
-- quadra nao encontrada
-- reserva nao encontrada
-- partida aberta nao encontrada
+- court not found
+- reservation not found
+- open match not found
 
-Notas para Figma:
+Notes for Figma:
 
-- nao expor informacao privada sobre existencia de dados de outra Organization
+- do not expose private information about the existence of another Organization's data
 
-### Estado: Erro De Regra De Negocio
+### State: Business Rule Error
 
-Objetivo:
+Objective:
 
-- mostrar que a acao fazia sentido, mas foi bloqueada por regra do produto
+- show that the action made sense but was blocked by a product rule
 
-Exemplos:
+Examples:
 
-- slot ja reservado
-- partida cheia
-- jogador ja entrou na partida
-- cancelamento fora da janela permitida
-- quadra inativa
+- slot already booked
+- match full
+- player already joined the match
+- cancellation outside the allowed window
+- inactive court
 
-Notas para Figma:
+Notes for Figma:
 
-- mensagem deve aparecer perto da acao
-- permitir proximo passo quando existir
+- the message must appear near the action
+- allow a next step when one exists
 
-## Ordem Recomendada Para Figma
+## Recommended Order For Figma
 
-1. Fundacao visual: tokens, botoes, inputs, badges, cards e estados base
-2. Auth: entrada, erro, sessao expirada
-3. Jogador: onboarding de perfil e home
-4. Jogador: descoberta, detalhe da quadra e solicitar reserva
-5. Organization: setup, dashboard e quadras
-6. Organization: disponibilidade e agenda
-7. Reservas: detalhe do jogador e detalhe da Organization
-8. Pagamentos manuais
-9. Partidas abertas
-10. Revisao mobile de todos os fluxos principais
+1. Visual foundation: tokens, buttons, inputs, badges, cards, and base states
+2. Auth: entry, error, expired session
+3. Player: profile onboarding and home
+4. Player: discovery, court details, and request reservation
+5. Organization: setup, dashboard, and courts
+6. Organization: availability and schedule
+7. Reservations: player details and Organization details
+8. Manual payments
+9. Open matches
+10. Mobile review of all main flows
 
-## Decisoes De Produto Que Afetam Telas
+## Product Decisions That Affect Screens
 
-Estas decisoes devem ser preenchidas conforme o Figma evoluir:
+These decisions must be filled in as the Figma work evolves:
 
-- descoberta publica existe antes do login?
-- jogador e Organization ficam no mesmo app shell ou em areas bem separadas?
-- qual e a navegacao mobile principal?
-- quais campos exatos do perfil de Organization entram no MVP?
-- quais campos exatos de localizacao aparecem sem geolocalizacao?
-- slot de disponibilidade e por quadra ou por esporte?
-- preco e por quadra, por horario ou por regra simples?
-- qual e a duracao padrao de uma reserva?
-- qual e a janela de cancelamento?
-- partida aberta usa quadra/Organization, texto livre ou ambos como local?
-- quais empty states precisam de ilustracao ou podem ser apenas texto/icone?
+- does public discovery exist before sign-in?
+- do player and Organization stay in the same app shell or in clearly separate areas?
+- what is the main mobile navigation?
+- which exact Organization profile fields enter the MVP?
+- which exact location fields appear without geolocation?
+- is an availability slot per court or per sport?
+- is the price per court, per time, or per simple rule?
+- what is the default duration of a reservation?
+- what is the cancellation window?
+- does an open match use a court/Organization, free text, or both as its place?
+- which empty states need an illustration, and which can be only text/icon?
 
-## Proximo Passo
+## Next Step
 
-Usar este documento para desenhar primeiro:
+Use this document to design first:
 
-1. tela de entrada
-2. onboarding de perfil do jogador
-3. home do jogador
-4. descoberta de quadras
-5. detalhe da quadra
-6. solicitacao de reserva
-7. Setup da Organization
-8. Dashboard da Organization
-9. lista/criacao de quadras
+1. entry screen
+2. player profile onboarding
+3. player home
+4. court discovery
+5. court details
+6. reservation request
+7. Organization setup
+8. Organization dashboard
+9. court list/creation
 
-Depois disso, revisar as decisoes abertas e transformar os fluxos aprovados em
-issues detalhadas de frontend, backend e integracao no playbook.
+After that, review the open decisions and turn the approved flows into detailed
+frontend, backend, and integration issues in the playbook.

@@ -5,31 +5,31 @@ role: source-of-truth
 scope: frontend, brand, migration
 ---
 
-# Transição de marca para Suna
+# Brand transition to Suna
 
-Suna é a marca visível do produto. O rebranding desta etapa altera textos,
-metadados, logo, favicon e imagens sociais sem migrar a infraestrutura que ainda
-opera com o nome Sandicts.
+Suna is the visible brand of the product. The rebranding in this stage changes
+text, metadata, logo, favicon, and social images without migrating the
+infrastructure that still operates under the Sandicts name.
 
-## Referências preservadas temporariamente
+## References kept temporarily
 
-- domínios e URLs `sandicts.com.br` e seus ambientes;
-- nomes dos repositórios e o nome técnico do pacote npm;
-- a pasta interna do cliente gerado (`generated/sandicts-api`) e seus imports,
-  mantidos temporariamente para compatibilidade; a fonte do contrato passa a ser
+- `sandicts.com.br` domains and URLs and their environments;
+- repository names and the technical name of the npm package;
+- the internal folder of the generated client (`generated/sandicts-api`) and its
+  imports, kept temporarily for compatibility; the contract source becomes
   `openapi/suna-api.json`;
-- cookies, armazenamento local, chaves de cache e identificadores de sessão;
-- variáveis de ambiente e configurações de autenticação;
-- aliases CSS `--sandicts-brand-*` e seletores já consumidos pelo Design System.
+- cookies, local storage, cache keys, and session identifiers;
+- environment variables and authentication settings;
+- `--sandicts-brand-*` CSS aliases and selectors already consumed by the Design System.
 
-Essas referências não devem aparecer como marca para o usuário, mas também não
-devem ser renomeadas isoladamente. Cada grupo exige uma migração compatível para
-evitar quebra de domínio, sessão, cache, automação ou integração.
+These references must not appear to the user as a brand, but they also must not
+be renamed in isolation. Each group requires a compatible migration to avoid
+breaking a domain, session, cache, automation, or integration.
 
-## Fonte dos assets
+## Asset source
 
-O arquivo `public/brand/suna-logo-source.png` é o logo oficial transparente,
-sem lettering, recebido em 22 de outubro de 2026. O runtime e as imagens sociais
-usam diretamente seus pixels; `src/lib/brand/brand-artwork.ts` registra apenas
-o enquadramento transparente, sem redesenhar a geometria. O favicon é uma cópia
-sincronizada da mesma fonte por meio de `npm run brand:sync`.
+The file `public/brand/suna-logo-source.png` is the official transparent logo,
+without lettering, received on October 22, 2026. The runtime and the social
+images use its pixels directly; `src/lib/brand/brand-artwork.ts` records only
+the transparent framing, without redrawing the geometry. The favicon is a
+synchronized copy of the same source through `npm run brand:sync`.

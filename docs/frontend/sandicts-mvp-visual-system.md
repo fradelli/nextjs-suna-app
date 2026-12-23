@@ -6,82 +6,83 @@ canonical: docs/frontend/sandicts-mvp-visual-system.md
 scope: frontend, tokens, components, accessibility
 ---
 
-# Sistema visual da Suna
+# Suna visual system
 
-## Fonte de verdade
+## Source of truth
 
-A interface utiliza `@fradelli/ui@0.5.0`, com a mesma fundação do portfólio:
-tema escuro, Inter, primária amarela, cores semânticas e superfícies glass/solid.
-A adoção foi autorizada em 19/10/2026. O
-[plano e inventário](sandicts-fradelli-design-system-adoption-plan.md) registra
-o diagnóstico anterior; o código e este documento descrevem o contrato atual.
+The interface uses `@fradelli/ui@0.5.0`, with the same foundation as the
+portfolio: dark theme, Inter, yellow primary, semantic colors, and glass/solid
+surfaces. The adoption was authorized on 2026-10-19. The code and this document
+describe the current contract.
 
-- Importar componentes por subpaths públicos (`@fradelli/ui/button`, `/card`,
+- Import components through public subpaths (`@fradelli/ui/button`, `/card`,
   `/field`, `/input`, `/sheet`, `/popover`, `/alert-dialog`, `/radio-group`).
-  O entrypoint raiz do pacote é intencionalmente vazio.
-- Importar `@fradelli/ui/styles.css` uma vez em globals; manter `@source` do
-  pacote para que Tailwind compile suas classes.
-- Não gerar primitives locais nem duplicar tokens, fórmulas de vidro, sombras,
-  foco ou escalas tipográficas. O gerador anterior de componentes foi retirado.
-- Layouts, rotas, conteúdo, integrações, i18n, arte e regras ficam no aplicativo.
-  RHF/Zod e TanStack Query/Orval mantêm suas responsabilidades.
+  The package root entrypoint is intentionally empty.
+- Import `@fradelli/ui/styles.css` once in globals; keep the package `@source`
+  so that Tailwind compiles its classes.
+- Do not generate local primitives or duplicate tokens, glass formulas, shadows,
+  focus, or type scales. The previous component generator was removed.
+- Layouts, routes, content, integrations, i18n, artwork, and rules stay in the
+  application. RHF/Zod and TanStack Query/Orval keep their responsibilities.
 
-## Tipografia, materiais e geometria
+## Typography, materials, and geometry
 
-O root carrega Inter e define `--font-inter`. Papéis públicos:
+The root loads Inter and defines `--font-inter`. Public roles:
 `fd-text-display`, `fd-text-section`, `fd-text-card`, `fd-text-body`,
-`fd-text-interface` e `fd-text-label`. Roboto é exclusivo do wordmark Suna.
+`fd-text-interface`, and `fd-text-label`. Roboto is exclusive to the Suna wordmark.
 
-Usar `Card` glass por padrão; `surface="solid"` para painéis densos ou cards
-internos. O Card define padding na raiz (24px default, 16px sm), slots sem
-padding lateral adicional e geometria idêntica entre materiais. Não compensar
-com `p-0`, margens negativas ou padding adicional nos slots.
+Use glass `Card` by default; use `surface="solid"` for dense panels or inner
+cards. Card defines padding at the root (24px default, 16px sm), slots without
+additional side padding, and identical geometry across materials. Do not
+compensate with `p-0`, negative margins, or additional padding in the slots.
 
-Chrome pode usar `fd-surface-glass-elevated`; geometria e posicionamento são do
-layout local. Não aninhar blur em linhas de listas. Texto legal usa superfície
-sólida. Fallback sem blur/color-mix, forced colors e redução de transparência
-pertencem ao pacote; `data-fd-transparency="reduce"` no html desativa vidro.
+Chrome may use `fd-surface-glass-elevated`; geometry and positioning belong to
+the local layout. Do not nest blur in list rows. Legal text uses a solid
+surface. The fallback without blur/color-mix, forced colors, and reduced
+transparency belong to the package; `data-fd-transparency="reduce"` on html
+disables glass.
 
-Cores e espaços vêm de `--fd-*`. Usar `bg-surface`, `bg-surface-elevated`,
-`text-muted-foreground` e `text-status-success`/demais semânticas. Não confundir
-`--fd-color-primary` com a cor da marca. Arte local usa os aliases técnicos
-temporários `--sandicts-brand-*` e
-não modifica primária, foco ou navegação do pacote.
+Colors and spacing come from `--fd-*`. Use `bg-surface`, `bg-surface-elevated`,
+`text-muted-foreground`, and `text-status-success`/other semantic colors. Do not
+confuse `--fd-color-primary` with the brand color. Local artwork uses the
+temporary technical aliases `--sandicts-brand-*` and
+does not change the package primary, focus, or navigation.
 
-## Componentes e comportamento
+## Components and behavior
 
-- `Button`/`PendingButton`: ações e pendência com rótulo acessível; prevenir
-  submissão duplicada. Links usam `asChild` com um único Next Link.
-- `Field`/`Input`: labels persistentes, refs RHF, ids e descrições/erros
-  associados explicitamente. Copy e validação pertencem ao consumidor.
-- `Alert`/`StatusBadge`: cor mais texto; anúncio explícito somente quando
-  necessário. Nunca deduzir estado de domínio pela cor. O `Alert` 0.5.0
-  posiciona título e descrição na mesma coluna, e o E2E de autenticação protege
-  a separação vertical do aviso beta em 320, 390, 768 e 1440 px.
-- `NavigationItem`: estilo/foco/estado ativo públicos. URL, grupos e modos
-  bottom/rail/sidebar/drawer continuam no app.
-- `Sheet` e `AlertDialog`: dialog nativo, título/descrição, foco seguro,
-  Escape e retorno de foco; verificar em navegador real.
-- `Popover`: menu da conta e busca por esporte. Manter lógica e rótulos locais.
-- `RadioGroup`: teclado/seleção compartilhados, conteúdo das opções e regras
-  locais. Não converter IDs de fixtures em códigos reais da API.
-- `PageState`, `AreaPlaceholder` e shells são composições locais. O fundo é escuro uniforme, sem estrelas ou decoração copiada do portfólio.
-- O botão Google permanece controlado pelo SDK. Não recriar sua renderização.
+- `Button`/`PendingButton`: actions and pending state with an accessible label;
+  prevent duplicate submission. Links use `asChild` with a single Next Link.
+- `Field`/`Input`: persistent labels, RHF refs, and explicitly associated ids and
+  descriptions/errors. Copy and validation belong to the consumer.
+- `Alert`/`StatusBadge`: color plus text; explicit announcement only when
+  necessary. Never infer a domain state from color. The 0.5.0 `Alert`
+  places the title and description in the same column, and the authentication
+  E2E protects the vertical separation of the beta notice at 320, 390, 768, and
+  1440 px.
+- `NavigationItem`: public style/focus/active state. The URL, groups, and
+  bottom/rail/sidebar/drawer modes stay in the app.
+- `Sheet` and `AlertDialog`: native dialog, title/description, safe focus,
+  Escape, and focus return; verify in a real browser.
+- `Popover`: account menu and sport search. Keep logic and labels local.
+- `RadioGroup`: shared keyboard/selection, local option content and
+  rules. Do not convert fixture IDs into real API codes.
+- `PageState`, `AreaPlaceholder`, and shells are local compositions. The background is uniformly dark, without stars or decoration copied from the portfolio.
+- The Google button remains controlled by the SDK. Do not recreate its rendering.
 
-Busca com combobox e select de cenários permanecem locais: não há equivalente
-completo público. Não acrescentar tabelas, toast ou novos fluxos onde só existem
-placeholders. Componentes interativos não podem conter links/botões aninhados.
+The combobox search and the scenario select remain local: there is no complete
+public equivalent. Do not add tables, toasts, or new flows where only
+placeholders exist. Interactive components cannot contain nested links/buttons.
 
-## Movimento e acessibilidade
+## Motion and accessibility
 
-O fundo usa a cor escura pública do pacote, sem estrelas, parallax ou meteoros,
-conforme orientação explícita do usuário. Motion de controles vem do pacote e
-respeita preferência de redução de movimento.
+The background uses the package's public dark color, without stars, parallax, or
+meteors, following explicit user guidance. Control motion comes from the package
+and respects the reduced-motion preference.
 
-Validar contraste composto, teclado, zoom/reflow, textos longos, celular/tablet/
-desktop, safe area e todos os estados existentes. O pacote controla o foco dos
-controles: não somar um segundo ring no wrapper. Elementos nativos locais usam
-o fallback de foco público. A única língua ativa é pt-BR.
+Validate composite contrast, keyboard, zoom/reflow, long text, mobile/tablet/
+desktop, safe area, and all existing states. The package controls the focus of
+the controls: do not add a second ring on the wrapper. Local native elements use
+the public focus fallback. The only active language is pt-BR.
 
 ## Common State Matrix
 
@@ -137,12 +138,13 @@ Rules:
 - Ensure dialogs, menus, and popovers can be completed with a keyboard.
 - Keep muted text readable; muted does not mean low contrast.
 
-## Geração e validação
+## Generation and validation
 
-`npm run visual-system:sync` regenera arte, sprites e CSS dos protótipos a partir
-do pacote instalado. `prototype-theme.css` mantém apenas aliases de vocabulário
-para o HTML estático; não participa do runtime Next. Não editar CSS gerado.
+`npm run visual-system:sync` regenerates the artwork, sprites, and CSS of the
+prototypes from the installed package. `prototype-theme.css` keeps only
+vocabulary aliases for the static HTML; it is not part of the Next runtime. Do
+not edit generated CSS.
 
-Executar `npm run quality`, `npm test`, `npm run build` e `npm run test:e2e`.
-Atualizar evidências e registrar limitações do ambiente; Chromium não comprova
-Safari/iOS ou Firefox. Não atualizar snapshots sem revisão da mudança visual.
+Run `npm run quality`, `npm test`, `npm run build`, and `npm run test:e2e`.
+Update the evidence and record environment limitations; Chromium does not prove
+Safari/iOS or Firefox. Do not update snapshots without reviewing the visual change.

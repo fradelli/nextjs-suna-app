@@ -27,19 +27,20 @@ in the playbook.
 
 ## UI Foundation
 
-A interface consome o Fradelli Design System pelos exports públicos de
-`@fradelli/ui@0.5.0`, com Inter, tema escuro e a mesma fundação do portfólio.
-Importe primitives de `@fradelli/ui/<componente>`; mantenha composições de produto
-em `src/components/shared` e telas/forms em `src/features`.
+The interface consumes the Fradelli Design System through the public exports of
+`@fradelli/ui@0.5.0`, with Inter, a dark theme, and the same foundation as the
+portfolio. Import primitives from `@fradelli/ui/<component>`; keep product
+compositions in `src/components/shared` and screens/forms in `src/features`.
 
-O escopo `@fradelli` é resolvido no GitHub Packages. Configure acesso de leitura
-no ambiente de desenvolvimento e autorize este repositório no pacote para CI.
-Não versione credenciais. Actions usa seu token efêmero; builds locais da Vercel
-herdam esse ambiente. Builds remotos da Vercel exigem autenticação de registry
-configurada no próprio ambiente antes de qualquer publicação.
+The `@fradelli` scope is resolved on GitHub Packages. Configure read access in
+the development environment and authorize this repository in the package for CI.
+Do not version credentials. Actions uses its ephemeral token; local Vercel builds
+inherit that environment. Remote Vercel builds require registry authentication
+configured in their own environment before any publication.
 
-Use `docs/frontend/sandicts-mvp-visual-system.md` para materiais, tipografia,
-estados, ownership e validação. Não gere cópias locais de primitives do pacote.
+Use `docs/frontend/sandicts-mvp-visual-system.md` for materials, typography,
+states, ownership, and validation. Do not generate local copies of package
+primitives.
 
 ## Runtime
 
@@ -52,7 +53,7 @@ npm -v
 
 The expected local baseline is:
 
-- Node.js `24.20.0` ou superior dentro de 24.x
+- Node.js `24.20.0` or higher within 24.x
 - npm `11.x`
 - package manager `npm`
 

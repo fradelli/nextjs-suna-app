@@ -54,6 +54,4 @@ audit work, then prefer the current docs above for decisions.
 
 ## Fradelli Design System
 
-- [Contrato visual atual](sandicts-mvp-visual-system.md)
-- [Plano e diagnóstico da adoção](sandicts-fradelli-design-system-adoption-plan.md)
-- [Relatório de implementação e validação](sandicts-fradelli-design-system-adoption-report.md)
+- [Current visual contract](sandicts-mvp-visual-system.md)
