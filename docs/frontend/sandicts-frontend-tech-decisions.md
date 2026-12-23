@@ -238,6 +238,10 @@ primitives. Layout, product copy, brand art and business behavior remain local.
 Dense content may use the same family's solid/elevated materials. The full
 contract lives in `docs/frontend/sandicts-mvp-visual-system.md`.
 
+To roll back a version of the package, revert the manifest, lockfile, fonts,
+CSS, consumers, generators, generated artifacts, and workflow configuration as
+one unit. Never remove only the dependency while its imports remain.
+
 ### Global Feedback And Page States
 
 Use the KAN-69 global-states prototype as the behavior source of truth and the
@@ -743,6 +747,9 @@ Rules:
 - E2E should cover the critical user flow, not every UI detail
 - use Playwright locators and web-first assertions; do not use fixed sleeps or
   CSS selectors for user interactions
+- run the public SEO specs on the development server and the other specs on a
+  local production build with indexing disabled; a local production build
+  refuses to run with indexing enabled, and that protection stays
 - use Chromium as the initial local E2E baseline; expand the browser and device
   matrix only through an explicit follow-up decision
 - prefer E2E coverage over jsdom unit tests for async Server Components
@@ -787,6 +794,9 @@ Rules:
 - keep `strict`, `noEmit`, and bundler module resolution enabled in
   `tsconfig.json`
 - run `npm run typecheck` instead of emitting JavaScript with TypeScript
+- keep the Next.js, React, hooks, accessibility, and import plugins explicit in
+  `eslint.config.mjs`; the aggregated Next.js preset installed `braces@3.0.3`,
+  which had no patched version for GHSA-vfj7-8cjw-p6xm
 - keep formatting rules out of ESLint; `eslint-config-prettier` disables
   conflicting rules
 - use `npm run lint:fix` for ESLint fixes and `npm run format` for mechanical
