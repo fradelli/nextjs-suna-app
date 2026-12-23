@@ -13,6 +13,18 @@ the Nest API.
 - Phosphor Icons
 - npm
 
+## Business Rules
+
+The approved rules live in the
+[Suna business rules index](https://github.com/fradelli/playbook/blob/main/projects/suna/business-rules/README.md)
+in the playbook.
+
+- The API enforces the rules. The frontend reads available actions from the API
+  contract and handles API refusals, so this link follows `main` without a
+  pinned revision.
+- Rule IDs look like `SU-BR-001`. Cite them in the tests and pull requests that
+  enforce or change a rule.
+
 ## UI Foundation
 
 The interface consumes the Fradelli Design System through the public exports of

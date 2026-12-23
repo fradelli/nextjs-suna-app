@@ -41,7 +41,8 @@ The playbook `fradelli/playbook` is the source of
 truth for:
 
 - product scope and MVP boundaries
-- Suna business rules
+- Suna business rules, linked from [Business Rules](../README.md#business-rules) in
+  the root README
 - entity glossary and naming
 - the roadmap, in `projects/suna/`, and the shared standards
 - cross-app API compatibility and delivery rules
