@@ -19,3 +19,6 @@ src/lib/api/generated/
 docs/
 .agents/
 .github/
+
+# Local task delivery evidence
+.delivery/
