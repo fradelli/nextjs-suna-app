@@ -98,7 +98,7 @@
       "postcss": "8.5.23",
       "sharp": "^0.35.5"
     },
-    "postcss-selector-parser": "7.1.7",
+    "postcss-selector-parser": "7.1.8",
     "source-map-js": "1.2.2",
     "typedoc": {
       "minimatch": "11.0.21"
