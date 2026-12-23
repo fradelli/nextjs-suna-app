@@ -17,6 +17,15 @@ The roadmap and the shared standards live in [`fradelli/playbook`](https://githu
 - Choose documents through [`docs/ai/index.md`](docs/ai/index.md). Read only the ones the task needs.
 - Read [`docs/ai/project-context.md`](docs/ai/project-context.md) for the stack, commands, and boundaries.
 
+## Delivery pipeline
+
+Deliver a task through the native `fradelli` agent, which reads the shared stages from the playbook clone.
+
+- In Claude Code, invoke the `fradelli` agent of [`.claude/agents/fradelli.md`](.claude/agents/fradelli.md) directly. In Codex, delegate to the agent of [`.codex/agents/fradelli.toml`](.codex/agents/fradelli.toml).
+- Send the request, this checkout path, the stopping point, prior decisions, and authorization.
+- Give the session access to the playbook clone as the integration standard's [local setup](https://github.com/fradelli/playbook/blob/main/standards/general/playbook-integration.md#local-setup) describes.
+- Keep the facts of [`docs/agents/repository-map.json`](docs/agents/repository-map.json) current. After changing the map or a definition, run `npm run skill:check -- <this checkout>` in the playbook clone.
+
 ## Git and validation
 
 - Start from `developer`. Name the branch `claude/<task ID>-<description>` or `codex/<task ID>-<description>`.
