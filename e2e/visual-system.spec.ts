@@ -44,7 +44,7 @@ test("keeps the visual foundation stable across target viewports", async ({
     expect(foundation.radius).toBe("16px");
     expect(foundation.fontSans).toContain("Inter");
     expect(foundation.headingFont).toContain("Inter");
-    expect(foundation.primary).toBe("#f2cf63");
+    expect(foundation.primary).toBe("#f4f4f5");
     expect(foundation.surface).toBe("#141416");
     expect(foundation.successSubtle).toBeTruthy();
     expect(foundation.horizontalOverflow).toBeLessThanOrEqual(0);
@@ -142,7 +142,7 @@ test("preserves Card geometry and transparency opt-out on real screens", async (
   );
   for (const card of geometry) {
     expect(card.padding).toBe(card.size === "sm" ? "16px" : "24px");
-    expect(card.radius).toBe("16px");
+    expect(card.radius).toBe("12px");
   }
   await page.evaluate(() =>
     document.documentElement.setAttribute("data-fd-transparency", "reduce"),

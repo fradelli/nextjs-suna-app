@@ -9,7 +9,7 @@ the Nest API.
 - React
 - TypeScript
 - Tailwind CSS
-- `@fradelli/ui@0.5.0`
+- `@fradelli/ui@0.10.0`
 - Phosphor Icons
 - npm
 
@@ -28,15 +28,13 @@ in the playbook.
 ## UI Foundation
 
 The interface consumes the Fradelli Design System through the public exports of
-`@fradelli/ui@0.5.0`, with Inter, a dark theme, and the same foundation as the
+`@fradelli/ui@0.10.0`, with Inter, a dark theme, and the same foundation as the
 portfolio. Import primitives from `@fradelli/ui/<component>`; keep product
 compositions in `src/components/shared` and screens/forms in `src/features`.
 
-The `@fradelli` scope is resolved on GitHub Packages. Configure read access in
-the development environment and authorize this repository in the package for CI.
-Do not version credentials. Actions uses its ephemeral token; local Vercel builds
-inherit that environment. Remote Vercel builds require registry authentication
-configured in their own environment before any publication.
+The package comes from public npm and needs no token, locally, in CI, or in Vercel
+builds. `.npmrc` maps the `@fradelli` scope to `https://registry.npmjs.org/`, which
+also overrides a user-level mapping to another registry.
 
 Use `docs/frontend/sandicts-mvp-visual-system.md` for materials, typography,
 states, ownership, and validation. Do not generate local copies of package

@@ -17,7 +17,6 @@
       ],
       "requires": [
         "Node.js 24 and npm 11",
-        "npm authenticated to GitHub Packages with read access to @fradelli, for npm ci",
         "Dependencies installed with npm ci"
       ]
     },

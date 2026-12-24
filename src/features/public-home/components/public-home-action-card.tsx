@@ -11,7 +11,7 @@ function PublicHomeActionCard({
   detail,
 }: PublicHomeActionCardProps) {
   return (
-    <Link href={href} className="block min-w-0 rounded-xl">
+    <Link href={href} className="block min-w-0 rounded-lg">
       <Card size="sm" className={publicHomeScreenStyles.actionCard.root}>
         <div className={publicHomeScreenStyles.actionCard.iconContainer}>
           <Icon

@@ -37,6 +37,11 @@ const prototypeConsumers = [
   },
 ];
 
+// Marker classes carry no declarations, so Tailwind rejects them in @apply.
+function isMarkerClass(name) {
+  return name === "fd-focus-managed" || /^(?:group|peer)(?:\/|$)/.test(name);
+}
+
 async function buildArtifact() {
   const buttonRules = Object.entries({
     ".button": { variant: "outline", size: "lg" },
@@ -48,7 +53,7 @@ async function buildArtifact() {
     .map(([selector, options]) => {
       const utilities = buttonVariants(options)
         .split(" ")
-        .filter((name) => name !== "fd-focus-managed")
+        .filter((name) => !isMarkerClass(name))
         .join(" ");
       return `${selector} { @apply ${utilities}; }`;
     })
@@ -58,7 +63,6 @@ async function buildArtifact() {
 @import "@fradelli/ui/styles.css";
 @import "./docs/frontend/prototypes/shared/sandicts-brand-tokens.css";
 @import "./docs/frontend/prototypes/shared/prototype-theme.css";
-@source "./node_modules/@fradelli/ui/dist";
 @source "./docs/frontend/prototypes/**/*.html";
 @source "./docs/frontend/prototypes/**/*.js";
 ${buttonRules}

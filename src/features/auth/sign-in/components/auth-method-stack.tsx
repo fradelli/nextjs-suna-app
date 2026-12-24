@@ -22,11 +22,11 @@ function AuthMethodStack({
       {magicLinkMethod && (
         <>
           <div className={signInScreenStyles.divider}>
-            <Separator />
+            <Separator className={signInScreenStyles.dividerLine} />
             <span className={signInScreenStyles.dividerLabel}>
               {t("divider")}
             </span>
-            <Separator />
+            <Separator className={signInScreenStyles.dividerLine} />
           </div>
           {magicLinkMethod}
         </>

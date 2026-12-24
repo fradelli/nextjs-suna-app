@@ -29,6 +29,7 @@ const signInScreenStyles = {
   sessionAlert: "items-start",
   methodStack: "space-y-5",
   divider: "flex items-center gap-3",
+  dividerLine: "min-w-0 flex-1",
   dividerLabel: "shrink-0 text-xs text-muted-foreground",
   googleHost: "space-y-3",
   googleButtonHost: "flex min-h-11 w-full items-center justify-center",

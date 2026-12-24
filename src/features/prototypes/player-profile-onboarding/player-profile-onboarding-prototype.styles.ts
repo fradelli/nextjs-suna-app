@@ -60,11 +60,11 @@ const prototypeStyles = {
   actions: "flex flex-col gap-3 min-[48rem]:flex-row min-[48rem]:justify-end",
   primaryAction: "w-full min-[48rem]:w-auto min-[48rem]:min-w-36",
   alert: "scroll-mt-24",
-  alertActions: "mt-3 flex flex-wrap gap-2",
+  alertActions: "mt-3 flex flex-wrap gap-2 text-foreground",
   routeCard:
     "mt-4 rounded-lg border border-border bg-background/60 p-3 text-sm",
   routeCode: "mt-1 block break-all font-mono text-xs text-muted-foreground",
-  loading: "mt-8 space-y-8 rounded-xl border border-border bg-surface p-6",
+  loading: "mt-8 space-y-8 rounded-lg border border-border bg-surface p-6",
   skeletonBlock: "space-y-3",
   skeletonGrid: "grid grid-cols-1 gap-3 min-[48rem]:grid-cols-3",
   skeletonLevelGrid: "grid grid-cols-1 gap-3 min-[48rem]:grid-cols-2",

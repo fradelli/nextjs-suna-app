@@ -1,8 +1,10 @@
 import { e2eGoogleCredential, expect, test } from "./fixtures/auth.fixture";
 
-test("keeps the beta notice readable across supported widths", async ({
+test("keeps the sign-in card readable across supported widths", async ({
+  authApi,
   page,
 }) => {
+  authApi.setSession(null);
   await page.goto("/sign-in");
 
   const betaAlert = page.locator(
@@ -25,6 +27,12 @@ test("keeps the beta notice readable across supported widths", async ({
     expect(descriptionBox).not.toBeNull();
     expect(Math.abs(titleBox!.x - descriptionBox!.x)).toBeLessThanOrEqual(1);
     expect(titleBox!.y + titleBox!.height).toBeLessThan(descriptionBox!.y);
+
+    await expect(page.getByRole("textbox", { name: "E-mail" })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    expect(overflow, `${width}px`).toBeLessThanOrEqual(0);
   }
 });
 
