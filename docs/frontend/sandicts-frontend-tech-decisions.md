@@ -231,7 +231,7 @@ Additional catalogs, localized public URLs, a locale switcher, persistence, and
 
 ### UI And Styling
 
-Use `@fradelli/ui@0.5.0`, Tailwind CSS and Phosphor. Inter and the dark palette,
+Use `@fradelli/ui@0.10.0`, Tailwind CSS and Phosphor. Inter and the dark palette,
 materials, radius, type roles, spacing and interaction states come from the
 package. Import public subpaths and CSS; do not generate or maintain duplicate
 primitives. Layout, product copy, brand art and business behavior remain local.

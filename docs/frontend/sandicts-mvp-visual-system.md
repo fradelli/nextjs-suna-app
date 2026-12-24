@@ -10,10 +10,11 @@ scope: frontend, tokens, components, accessibility
 
 ## Source of truth
 
-The interface uses `@fradelli/ui@0.5.0`, with the same foundation as the
-portfolio: dark theme, Inter, yellow primary, semantic colors, and glass/solid
-surfaces. The adoption was authorized on 2026-10-19. The code and this document
-describe the current contract.
+The interface uses `@fradelli/ui@0.10.0`, with the same foundation as the
+portfolio: dark theme, Inter, light neutral primary and focus ring, semantic
+colors, and glass/solid surfaces. The adoption was authorized on 2026-10-19, and
+the update to 0.10.0 on 2026-12-24. The code and this document describe the
+current contract.
 
 - Import components through public subpaths (`@fradelli/ui/button`, `/card`,
   `/field`, `/input`, `/sheet`, `/popover`, `/alert-dialog`, `/radio-group`).
@@ -55,12 +56,13 @@ does not change the package primary, focus, or navigation.
 - `Field`/`Input`: persistent labels, RHF refs, and explicitly associated ids and
   descriptions/errors. Copy and validation belong to the consumer.
 - `Alert`/`StatusBadge`: color plus text; explicit announcement only when
-  necessary. Never infer a domain state from color. The 0.5.0 `Alert`
+  necessary. Never infer a domain state from color. The `Alert`
   places the title and description in the same column, and the authentication
   E2E protects the vertical separation of the beta notice at 320, 390, 768, and
   1440 px.
-- `NavigationItem`: public style/focus/active state. The URL, groups, and
-  bottom/rail/sidebar/drawer modes stay in the app.
+- `NavigationItem`: public style/focus/active state. The current item is yellow,
+  from the navigation tone of the package, not from the primary color. The URL,
+  groups, and bottom/rail/sidebar/drawer modes stay in the app.
 - `Sheet` and `AlertDialog`: native dialog, title/description, safe focus,
   Escape, and focus return; verify in a real browser.
 - `Popover`: account menu and sport search. Keep logic and labels local.
