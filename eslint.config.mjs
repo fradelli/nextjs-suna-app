@@ -1,5 +1,4 @@
 import { defineConfig, globalIgnores } from "eslint/config";
-import { fixupPluginRules } from "@eslint/compat";
 import prettierConfig from "eslint-config-prettier/flat";
 import importPlugin from "eslint-plugin-import";
 import jestDom from "eslint-plugin-jest-dom";
@@ -32,7 +31,7 @@ const eslintConfig = defineConfig([
       },
     },
     plugins: {
-      "@next/next": fixupPluginRules(nextPlugin),
+      "@next/next": nextPlugin,
       import: importPlugin,
       "jsx-a11y": jsxA11y,
       react,

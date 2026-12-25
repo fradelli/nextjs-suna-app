@@ -23,11 +23,20 @@ afterAll(() => {
   vi.unstubAllGlobals();
 });
 
+async function renderPrototype() {
+  renderWithI18n(<PlayerProfileOnboardingPrototype />);
+
+  // The page moves the focus to its heading one frame after it opens. Typing before that loses the text.
+  await waitFor(() =>
+    expect(screen.getByRole("heading", { level: 1 })).toHaveFocus(),
+  );
+}
+
 describe("PlayerProfileOnboardingPrototype", () => {
   it("validates on submit and focuses the first invalid field", async () => {
     const user = userEvent.setup();
 
-    renderWithI18n(<PlayerProfileOnboardingPrototype />);
+    await renderPrototype();
 
     await user.click(screen.getByRole("button", { name: "Continuar" }));
 
@@ -48,7 +57,7 @@ describe("PlayerProfileOnboardingPrototype", () => {
   it("supports the card radio groups and completes a mocked atomic save", async () => {
     const user = userEvent.setup();
 
-    renderWithI18n(<PlayerProfileOnboardingPrototype />);
+    await renderPrototype();
 
     await user.type(
       screen.getByRole("textbox", { name: "Nome de exibição" }),
@@ -75,7 +84,7 @@ describe("PlayerProfileOnboardingPrototype", () => {
   it("opens the dirty-form exit confirmation with the safe action first", async () => {
     const user = userEvent.setup();
 
-    renderWithI18n(<PlayerProfileOnboardingPrototype />);
+    await renderPrototype();
 
     await user.type(
       screen.getByRole("textbox", { name: "Nome de exibição" }),
