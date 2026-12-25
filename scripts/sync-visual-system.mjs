@@ -129,7 +129,7 @@ try {
 if (checkOnly) {
   if (current !== expected) {
     console.error(
-      "Visual-system artifacts are out of sync. Run npm run visual-system:sync.",
+      "Visual-system artifacts are out of sync. Run pnpm visual-system:sync.",
     );
     process.exitCode = 1;
   } else {

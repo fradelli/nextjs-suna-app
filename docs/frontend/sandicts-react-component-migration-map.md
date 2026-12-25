@@ -109,7 +109,7 @@ Suggested order:
 2. small shared components such as page states and pending buttons
 3. `src/components/ui`, only with extra care around public primitive APIs
 
-Run `npm run build` for shell or UI primitive changes.
+Run `pnpm build` for shell or UI primitive changes.
 
 ### 5. Auth
 
@@ -145,9 +145,9 @@ metadata, layout, and route-level composition.
 
 ## PR validation
 
-- Docs-only PR: `npm run format:check`.
-- Code PR: `npm run lint`, `npm run typecheck`, and `npm test`.
-- Shell, layout, route, or UI primitive PR: also run `npm run build`.
-- Route behavior changes: consider `npm run test:e2e` when there is relevant
+- Docs-only PR: `pnpm format:check`.
+- Code PR: `pnpm lint`, `pnpm typecheck`, and `pnpm test`.
+- Shell, layout, route, or UI primitive PR: also run `pnpm build`.
+- Route behavior changes: consider `pnpm test:e2e` when there is relevant
   coverage.
 

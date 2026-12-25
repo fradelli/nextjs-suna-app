@@ -69,8 +69,8 @@ foundation. `docs/frontend/sandicts-mvp-visual-system.md` remains authoritative.
 From the frontend repository:
 
 ```bash
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Open:

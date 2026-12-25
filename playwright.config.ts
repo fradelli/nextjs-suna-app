@@ -29,7 +29,7 @@ export default defineConfig({
   webServer: configuredWebAppUrl
     ? undefined
     : {
-        command: "npm run dev",
+        command: "pnpm dev",
         env: {
           NEXT_PUBLIC_APP_ENV: "local",
           NEXT_PUBLIC_AUTH_ENABLED: "true",

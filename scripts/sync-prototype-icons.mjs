@@ -127,7 +127,7 @@ for (const consumer of prototypeIconConsumers) {
 
 if (checkOnly && outOfSync.length > 0) {
   console.error(
-    `Prototype Lucide sprites are out of sync: ${outOfSync.join(", ")}. Run npm run visual-system:sync.`,
+    `Prototype Lucide sprites are out of sync: ${outOfSync.join(", ")}. Run pnpm visual-system:sync.`,
   );
   process.exitCode = 1;
 } else if (checkOnly) {

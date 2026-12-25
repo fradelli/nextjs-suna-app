@@ -77,9 +77,9 @@ Repository and runtime decision:
 - the frontend app lives in `fradelli/reactjs-sandicts-web`
 - local path is `apps/reactjs-sandicts-web`, sibling to
   `apps/nodejs-sandicts-api`
-- use npm as the package manager, with Node.js 24 LTS and npm 11
+- use pnpm 11 as the package manager, with Node.js 24 LTS
 - keep `.nvmrc`, `package.json` `engines`, `packageManager`,
-  `package-lock.json`, README setup instructions, and CI validation aligned
+  `pnpm-lock.yaml`, README setup instructions, and CI validation aligned
 - run the backend locally on port `3000` and the frontend locally on port
   `3001`
 
@@ -790,7 +790,7 @@ Decided:
 - [x] Decide local UI state strategy: Zustand only for local UI state.
 - [x] Decide frontend test strategy: Playwright, Vitest, and Testing Library.
 - [x] Decide frontend repository location: `fradelli/reactjs-sandicts-web`.
-- [x] Decide package manager and Node.js version: npm, npm 11, and Node.js
+- [x] Decide package manager and Node.js version: pnpm 11 and Node.js
   24 LTS.
 - [x] Decide exact OpenAPI generator: Orval as the initial MVP generator.
 - [x] Decide general application architecture and module boundaries:

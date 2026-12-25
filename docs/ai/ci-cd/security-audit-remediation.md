@@ -8,9 +8,9 @@ related:
   - docs/ai/task-finalization-workflow.md
   - fradelli/playbook:standards/general/dependency-security-remediation.md
   - fradelli/nestjs-suna-api:docs/ai/ci-cd/security-audit-remediation.md
-scope: frontend, npm-audit, dependency-security, dependency-overrides, pull-requests
+scope: frontend, pnpm-audit, dependency-security, dependency-overrides, pull-requests
 read-when:
-  - fixing a frontend npm audit failure
+  - fixing a frontend dependency audit failure
   - updating frontend dependencies or overrides for security
   - responding to a dependency audit CI failure
 do-not-read-when:
@@ -36,7 +36,7 @@ When an unrelated pull request exposes a dependency audit failure that already
 exists on its base branch:
 
 1. Confirm that the unrelated pull request does not change `package.json` or
-   `package-lock.json`.
+   `pnpm-lock.yaml`.
 2. Create or reuse a dedicated security task in the playbook.
 3. Create a `claude/<task ID>-...` or `codex/<task ID>-...` branch from
    `develop`.
@@ -53,11 +53,11 @@ to make its CI green.
 
 ## Required Workflow
 
-When `npm audit --audit-level=moderate` fails:
+When `pnpm audit --audit-level=moderate` fails:
 
 1. Reproduce the failure locally with the same command.
-2. Inspect `npm audit --json`.
-3. Identify vulnerable paths with `npm explain <package>`.
+2. Inspect `pnpm audit --json`.
+3. Identify vulnerable paths with `pnpm why <package>`.
 4. Check supported patched versions in the npm registry.
 5. Prefer the smallest compatible remediation.
 6. Validate the lockfile from a clean install.
@@ -74,8 +74,8 @@ Use this order:
    transitive version.
 3. Add a narrow override when the supported upstream still pins a vulnerable
    transitive version.
-4. Use `npm audit fix --force` only after explicit approval and a compatibility
-   plan.
+4. Use `pnpm audit --fix`, which writes broad overrides, only after explicit
+   approval and a compatibility plan.
 
 Do not downgrade a framework or tool to the audit command's suggested version
 when that would cross the repository's supported architecture baseline.
@@ -85,23 +85,23 @@ when that would cross the repository's supported architecture baseline.
 Run:
 
 ```bash
-npm ci
-npm audit --audit-level=moderate
-npm run quality
-npm run test:ci
-npm run api:check
-npm run build
+pnpm install --frozen-lockfile
+pnpm audit --audit-level=moderate
+pnpm quality
+pnpm test:ci
+pnpm api:check
+pnpm build
 ```
 
 When an override affects a CLI or generated-client tool, also execute the
-relevant command such as `npm run ui:info` or `npm run api:generate` and verify
+relevant command such as `pnpm api:generate` and verify
 that it does not create unrelated output drift.
 
 ## Override Requirements
 
-Overrides must:
+Overrides live in `pnpm-workspace.yaml` and must:
 
-- target the narrowest dependency path npm supports
+- target the narrowest dependency path pnpm supports
 - select a published patched version
 - document the upstream package that still pins the vulnerable version
 - pass the tool or runtime validation affected by the override

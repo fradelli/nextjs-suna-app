@@ -636,7 +636,7 @@ Resolved foundation decisions:
 
 - frontend repository location: `fradelli/reactjs-sandicts-web`
 - local frontend path: `apps/reactjs-sandicts-web`
-- frontend runtime: Node.js 24 LTS with npm 11
+- frontend runtime: Node.js 24 LTS with pnpm 11
 - local ports: API on `3000`, frontend on `3001`
 - OpenAPI generator: Orval as the initial MVP generator
 - API/OpenAPI integration architecture: generated OpenAPI code is a contract

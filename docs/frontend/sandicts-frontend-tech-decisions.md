@@ -49,7 +49,7 @@ Decided:
   repository
 - local frontend path is `apps/reactjs-sandicts-web`, sibling to the backend
   repository
-- use npm as the package manager, with Node.js 24 LTS and npm 11
+- use pnpm 11 as the package manager, with Node.js 24 LTS
 - use Next.js App Router with TypeScript
 - use public @fradelli/ui exports with Tailwind CSS and Lucide icons
 - use TanStack Query for server state
@@ -60,7 +60,7 @@ Decided:
 - use Zustand only for local UI state, not API data
 - use Playwright for E2E tests
 - use Vitest with Testing Library for components and hooks
-- use GitHub Actions for PR validation with Node.js 24 and npm 11
+- use GitHub Actions for PR validation with Node.js 24 and pnpm 11
 - use a feature-oriented frontend architecture with thin Next.js routes,
   reusable UI primitives, domain feature modules, and `lib/*` infrastructure
   boundaries
@@ -113,33 +113,34 @@ Consequences:
 
 Use:
 
-- npm as the package manager
+- pnpm 11 as the package manager
 - Node.js 24 LTS
-- npm 11
 
 Rules:
 
 - keep `.nvmrc`, `package.json` `engines`, `packageManager`,
-  `package-lock.json`, README setup instructions, and CI validation aligned
-- install dependencies with `npm ci` in CI
-- use the npm lockfile as the source of truth for dependency resolution
-- do not introduce pnpm, Yarn, or another package manager without a new
-  documented decision
+  `pnpm-lock.yaml`, README setup instructions, and CI validation aligned
+- install dependencies with `pnpm install --frozen-lockfile` in CI
+- use `pnpm-lock.yaml` as the source of truth for dependency resolution
+- keep the install rules and the overrides in `pnpm-workspace.yaml`; pnpm 11
+  reads only registry and authentication settings from `.npmrc`
+- keep install scripts blocked in `allowBuilds`, unless a package fails without
+  its script
+- keep the 24-hour minimum release age of pnpm; an exception needs the owner
+- do not introduce another package manager without a new documented decision
 
 Current alignment:
 
 - `.nvmrc` targets Node.js `24.20.0`
-- `package.json` declares Node.js `>=24 <25`, npm `>=11 <12`, and
-  `packageManager: npm@11.13.0`
-- CI reads Node.js from `.nvmrc`, caches npm dependencies by
-  `package-lock.json`, validates npm major version 11, and runs `npm ci`
+- `package.json` declares Node.js `>=24.20.0 <25` and
+  `packageManager: pnpm@11.25.0`
+- CI reads Node.js from `.nvmrc` and pnpm from `packageManager`, and runs
+  `pnpm install --frozen-lockfile` without a dependency cache
 
 Reason:
 
-- this keeps the frontend aligned with the existing backend npm workflow while
-  preserving independent frontend dependency ownership
-- npm is sufficient for the single-repository MVP frontend and avoids early
-  package-manager complexity
+- the owner chose the package manager of Kaizen on 2026-12-24, so both frontends
+  share one setup
 
 ### Dependency Versions
 
@@ -152,10 +153,10 @@ Rules:
 - keep `next` and `@next/eslint-plugin-next` at the same version
 - add an override only for an open advisory, and remove it when the audit passes
   without it
-- after an update of Orval, Tailwind CSS, or Lucide, run `npm run api:generate`
-  and `npm run visual-system:sync`, and commit the generated files
+- after an update of Orval, Tailwind CSS, or Lucide, run `pnpm api:generate`
+  and `pnpm visual-system:sync`, and commit the generated files
 
-These packages stay behind their newest release, so `npm outdated` lists them:
+These packages stay behind their newest release, so `pnpm outdated` lists them:
 
 | Package | Kept at | Reason |
 | --- | --- | --- |
@@ -472,7 +473,7 @@ Rules:
   instead of making generated operation names the UI language
 - use one Sandicts request runtime for generated calls so auth, credentials,
   base URL, refresh retry, and error parsing stay consistent
-- use `npm run api:generate` to regenerate and `npm run api:check` to reject
+- use `pnpm api:generate` to regenerate and `pnpm api:check` to reject
   stale committed output
 
 Reason:
@@ -721,7 +722,7 @@ TanStack Query rules:
 Generation workflow:
 
 - `KAN-73` implemented the Orval dependency, `orval.config.ts`, and
-  `npm run api:generate`
+  `pnpm api:generate`
 - generation first reads the sibling backend artifact at
   `../nodejs-sandicts-api/openapi/suna-api.json`
 - CI falls back to the canonical backend `developer` artifact on GitHub
@@ -734,7 +735,7 @@ Generation workflow:
 - current generated output lives under `src/lib/api/generated/sandicts-api`
 - generated files are committed and must not be edited manually
 - generation cleans the output directory before writing
-- `npm run api:check` regenerates and fails when Git reports a generated diff
+- `pnpm api:check` regenerates and fails when Git reports a generated diff
 
 Multiple API and BFF strategy:
 
@@ -798,11 +799,11 @@ Initial E2E gates:
 
 Commands:
 
-- `npm test`: run all Vitest tests once
-- `npm run test:watch`: run Vitest in watch mode
-- `npm run test:ci`: run Vitest in the pull request workflow
-- `npm run test:e2e`: start or reuse the local Next.js app and run Playwright
-- `npm run test:e2e:ui`: run Playwright in UI mode
+- `pnpm test`: run all Vitest tests once
+- `pnpm test:watch`: run Vitest in watch mode
+- `pnpm test:ci`: run Vitest in the pull request workflow
+- `pnpm test:e2e`: start or reuse the local Next.js app and run Playwright
+- `pnpm test:e2e:ui`: run Playwright in UI mode
 
 Playwright remains a local validation command until a separate task defines E2E
 CI execution, test data ownership, and the broader browser/device matrix.
@@ -816,17 +817,17 @@ Rules:
 
 - keep `strict`, `noEmit`, and bundler module resolution enabled in
   `tsconfig.json`
-- run `npm run typecheck` instead of emitting JavaScript with TypeScript
+- run `pnpm typecheck` instead of emitting JavaScript with TypeScript
 - keep the Next.js, React, hooks, accessibility, and import plugins explicit in
   `eslint.config.mjs`; the aggregated Next.js preset installed `braces@3.0.3`,
   which had no patched version for GHSA-vfj7-8cjw-p6xm
 - keep formatting rules out of ESLint; `eslint-config-prettier` disables
   conflicting rules
-- use `npm run lint:fix` for ESLint fixes and `npm run format` for mechanical
+- use `pnpm lint:fix` for ESLint fixes and `pnpm format` for mechanical
   formatting
-- run `npm run quality` as the aggregate lint, typecheck, and formatting gate
+- run `pnpm quality` as the aggregate lint, typecheck, and formatting gate
 - exclude generated Orval output from linting and formatting; regenerate it
-  with `npm run api:generate`
+  with `pnpm api:generate`
 - keep canonical prose and repository automation outside broad automatic
   formatting to avoid unrelated churn
 - use LF line endings, UTF-8, two-space indentation, and a final newline
@@ -837,24 +838,24 @@ Use:
 
 - GitHub Actions for pull request validation
 - Node.js from `.nvmrc`
-- npm dependency caching keyed by `package-lock.json`
+- pnpm from `packageManager` in `package.json`
 
 Rules:
 
 - pull requests targeting `develop` or `main` run validation automatically
 - task branches use `(claude|codex)/SU-E00-T00-short-description`
-- install dependencies with `npm ci`
+- install dependencies with `pnpm install --frozen-lockfile`
 - fail the workflow on lint, typecheck, tests, generated-contract drift, build,
   or dependency audit failures
 
 Current jobs:
 
 - `Governance`: branch naming and pull request target validation
-- `Quality`: `npm run lint` and `npm run typecheck`
-- `Test`: `npm run test:ci`
-- `Contract`: `npm run api:check`
-- `Build`: `npm run build`
-- `Dependency audit`: `npm audit --audit-level=moderate`
+- `Quality`: `pnpm lint` and `pnpm typecheck`
+- `Test`: `pnpm test:ci`
+- `Contract`: `pnpm api:check`
+- `Build`: `pnpm build`
+- `Dependency audit`: `pnpm audit --audit-level=moderate`
 
 ## Frontend Architecture Rules
 

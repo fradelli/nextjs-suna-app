@@ -1,0 +1,10 @@
+# pnpm 11 reads these rules here and ignores them in .npmrc.
+engineStrict: true
+saveExact: true
+strictPeerDependencies: true
+
+# These packages ship prebuilt binaries, so their install scripts stay blocked.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  esbuild: false

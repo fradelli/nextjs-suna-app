@@ -172,8 +172,8 @@ For each component refactor:
 - preserve `data-testid`, accessible names, and user-visible behavior;
 - avoid visual changes unless the PR explicitly includes them;
 - keep PRs scoped to one component or one small module;
-- run `npm run lint`, `npm run typecheck`, and `npm test` for code changes;
-- also run `npm run build` when changing shell, layout, routing, or UI
+- run `pnpm lint`, `pnpm typecheck`, and `pnpm test` for code changes;
+- also run `pnpm build` when changing shell, layout, routing, or UI
   primitives;
-- run `npm run format:check` for docs-only changes.
+- run `pnpm format:check` for docs-only changes.
 

@@ -153,11 +153,11 @@ Rules:
 
 ## Generation and validation
 
-`npm run visual-system:sync` regenerates the artwork, sprites, and CSS of the
+`pnpm visual-system:sync` regenerates the artwork, sprites, and CSS of the
 prototypes from the installed package. `prototype-theme.css` keeps only
 vocabulary aliases for the static HTML; it is not part of the Next runtime. Do
 not edit generated CSS.
 
-Run `npm run quality`, `npm test`, `npm run build`, and `npm run test:e2e`.
+Run `pnpm quality`, `pnpm test`, `pnpm build`, and `pnpm test:e2e`.
 Update the evidence and record environment limitations; Chromium does not prove
 Safari/iOS or Firefox. Do not update snapshots without reviewing the visual change.

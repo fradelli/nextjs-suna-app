@@ -31,4 +31,4 @@ Deliver a task through the native `fradelli` agent, which reads the shared stage
 - Start from `develop`, which deploys the preview. `main` is production. Name the branch `claude/<task ID>-<description>` or `codex/<task ID>-<description>`.
 - Follow [`docs/ai/task-finalization-workflow.md`](docs/ai/task-finalization-workflow.md) to validate, commit, and open the pull request.
 - Never commit credentials, tokens, or local environment files. This repository is public.
-- Never edit `src/lib/api/generated/` by hand; run `npm run api:generate`.
+- Never edit `src/lib/api/generated/` by hand; run `pnpm api:generate`.
