@@ -138,6 +138,29 @@ Reason:
 
 - this keeps the frontend aligned with the existing backend npm workflow while
   preserving independent frontend dependency ownership
+
+### Dependency Versions
+
+`package.json` declares every dependency with an exact version, at the newest
+stable release that the rest of the toolchain accepts. The version numbers live
+only there.
+
+Rules:
+
+- keep `next` and `@next/eslint-plugin-next` at the same version
+- add an override only for an open advisory, and remove it when the audit passes
+  without it
+- after an update of Orval, Tailwind CSS, or Lucide, run `npm run api:generate`
+  and `npm run visual-system:sync`, and commit the generated files
+
+These packages stay behind their newest release, so `npm outdated` lists them:
+
+| Package | Kept at | Reason |
+| --- | --- | --- |
+| `typescript` | 6 | `typescript-eslint` 8.77.0 accepts only versions below 6.1.0 |
+| `eslint` | 9 | the `import`, `jsx-a11y`, and `react` plugins declare support only up to ESLint 9 |
+| `@types/node` | 24 | it follows the Node.js major of the runtime |
+| `@fontsource/roboto` | 5 | version 6.0.0 has no `.woff` file, and the image generator of the social preview does not read `.woff2` |
 - npm is sufficient for the single-repository MVP frontend and avoids early
   package-manager complexity
 
