@@ -78,7 +78,8 @@ that branch.
 
 ## Promotion And Recovery Standard
 
-Protected branches accept only this forward path:
+Protected branches accept this forward path. A [hotfix](#hotfix) is the only
+exception:
 
 ```text
 temporary task branch -> develop -> main
@@ -107,6 +108,28 @@ healthy Vercel Production deployment. Then create the task-tracked revert or
 fix against `develop` and run the normal Preview and Production promotion
 path so repository history and deployed state converge. DNS is rolled back only
 when the failed change modified the provider or custom-domain target.
+
+### Return to `develop`
+
+After every merge into `main`, bring `main` back into `develop`, so both branches
+share the release commit and the next promotion keeps a hotfix.
+
+1. Cut a task branch from `develop`, and merge `main` into it.
+2. Open its pull request against `develop`. A pull request straight from `main`
+   fails the up-to-date rule when `develop` has newer work.
+3. The ruleset of `develop` accepts only squash merges, which would lose the
+   shared history. The owner allows a merge commit for this pull request, and
+   then restores the rule.
+
+### Hotfix
+
+Use a hotfix only when production needs a fix and `develop` holds changes that
+are not ready to release. It is available after the first promotion to `main`
+brings the current workflows there.
+
+1. Cut `(claude|codex)/<task ID>-hotfix-<description>` from `main`, and open its
+   pull request against `main`.
+2. After the merge deploys production, follow the return to `develop`.
 
 ## Deployed Origins
 
@@ -209,18 +232,6 @@ Runtime validation enforces:
 - authentication disabled in `pr-preview`
 - One Tap requires browser auth and a Google client ID
 - production Next.js builds cannot enable indexing for a non-production tier
-
-### Hotfix
-
-Use a hotfix only when production needs a fix and `develop` holds changes that
-are not ready to release.
-
-1. Cut `(claude|codex)/<task ID>-hotfix-<description>` from `main`, and open its
-   pull request against `main`.
-2. After the merge deploys production, open a pull request from `main` to
-   `develop`, so the next promotion keeps the fix.
-3. The ruleset of `develop` accepts only squash merges. The owner allows a merge
-   commit for this pull request and then restores the rule.
 
 ## Vercel Configuration Checklist
 

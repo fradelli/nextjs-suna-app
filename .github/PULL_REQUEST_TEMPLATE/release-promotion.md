@@ -67,4 +67,5 @@ that release yet.
 - Preview validation: `REPLACE_WITH_EVIDENCE`
 - Merge method: merge commit; never squash a protected-branch promotion
 - Branch cleanup: protected promotion branches are retained
+- After the merge: bring `main` back into `develop`, as `docs/frontend/sandicts-deployment-environments.md` describes
 - Known gaps or skipped validation: `REPLACE_WITH_GAPS_OR_NONE`
