@@ -1,12 +1,9 @@
 "use client";
 
-import { BrandLink } from "@/components/shared/brand";
-import { AppShellNavigation } from "../navigation/app-shell-navigation";
-import { AuthenticatedTopbar } from "../chrome/authenticated-topbar";
-import { SkipLink } from "../chrome/skip-link";
-import { OrganizationNavigationDrawer } from "./components/organization-navigation-drawer";
-import { useOrganizationShell } from "./hooks/use-organization-shell";
-import { organizationShellStyles } from "./organization-shell.styles";
+import { useTranslations } from "next-intl";
+import { createOrganizationRoutes } from "@/lib/routes/app-routes";
+import { AuthenticatedShell } from "../frame/authenticated-shell";
+import { createOrganizationNavigationItems } from "../navigation/navigation.constants";
 import type { OrganizationShellProps } from "./organization-shell.types";
 
 function OrganizationShell({
@@ -16,67 +13,43 @@ function OrganizationShell({
   capabilities,
   contexts,
 }: OrganizationShellProps) {
-  const {
-    activeTitle,
-    availableContexts,
-    closeLabel,
-    closeNavigation,
-    drawerDescription,
-    groups,
-    isNavigationOpen,
-    menuLabel,
-    navigationAriaLabel,
-    onNavigationOpenChange,
-    organizationLabel: resolvedOrganizationLabel,
-    pathname,
-    topbarEyebrow,
-  } = useOrganizationShell({
-    capabilities,
-    contexts,
-    organizationLabel,
+  const navigationT = useTranslations("Navigation.organization");
+  const shellT = useTranslations("OrganizationShell");
+  const navigationItems = createOrganizationNavigationItems(
     organizationSlug,
-  });
-
-  const menuTrigger = (
-    <OrganizationNavigationDrawer
-      ariaLabel={navigationAriaLabel}
-      closeLabel={closeLabel}
-      description={drawerDescription}
-      groups={groups}
-      menuLabel={menuLabel}
-      onNavigate={closeNavigation}
-      onOpenChange={onNavigationOpenChange}
-      open={isNavigationOpen}
-      organizationLabel={resolvedOrganizationLabel}
-      pathname={pathname}
-    />
+    {
+      availability: navigationT("availability"),
+      calendar: navigationT("calendar"),
+      courts: navigationT("courts"),
+      dashboard: navigationT("dashboard"),
+      members: navigationT("members"),
+      payments: navigationT("payments"),
+      profile: navigationT("profile"),
+      reservations: navigationT("reservations"),
+      units: navigationT("units"),
+    },
+    capabilities,
   );
 
   return (
-    <div className={organizationShellStyles.root}>
-      <SkipLink />
-      <aside className={organizationShellStyles.sidebar}>
-        <div className={organizationShellStyles.sidebarBrand}>
-          <BrandLink />
-        </div>
-        <AppShellNavigation
-          ariaLabel={navigationAriaLabel}
-          groups={groups}
-          pathname={pathname}
-          presentation="adaptive"
-        />
-      </aside>
-
-      <div className={organizationShellStyles.content}>
-        <AuthenticatedTopbar
-          contexts={availableContexts}
-          eyebrow={topbarEyebrow}
-          menuTrigger={menuTrigger}
-          title={activeTitle}
-        />
-        <main id="shell-main">{children}</main>
-      </div>
-    </div>
+    <AuthenticatedShell
+      contexts={
+        contexts ?? [
+          {
+            id: organizationSlug,
+            kind: "organization",
+            label: organizationLabel ?? shellT("defaultContextLabel"),
+            detail: shellT("contextDetail"),
+            homeHref: createOrganizationRoutes(organizationSlug).root,
+            current: true,
+          },
+        ]
+      }
+      navigationItems={navigationItems}
+      navigationLabel={shellT("ariaLabel")}
+    >
+      {children}
+    </AuthenticatedShell>
   );
 }
 

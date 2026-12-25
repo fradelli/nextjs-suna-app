@@ -31,11 +31,9 @@ const contexts: readonly AppContextOption[] = [
 ];
 
 describe("ContextSwitcher", () => {
-  it("identifies one context without rendering a switcher trigger", () => {
+  it("renders nothing when there is only one context", () => {
     renderWithI18n(<ContextSwitcher contexts={[contexts[0]]} />);
 
-    expect(screen.getByText("Contexto atual")).toBeInTheDocument();
-    expect(screen.getByText("Player")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /trocar contexto/i }),
     ).not.toBeInTheDocument();

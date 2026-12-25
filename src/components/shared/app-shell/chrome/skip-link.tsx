@@ -6,7 +6,7 @@ function SkipLink() {
   return (
     <a
       href="#shell-main"
-      className="fixed top-3 left-3 z-100 -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground shadow-lg transition focus:translate-y-0 focus:outline-none"
+      className="fixed top-3 left-3 z-50 -translate-y-[calc(100%+1rem)] rounded-md border border-border bg-surface-elevated px-3 py-2 text-foreground focus-visible:translate-y-0"
     >
       {t("skipToContent")}
     </a>

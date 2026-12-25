@@ -189,7 +189,6 @@ function RouteOutcomePanel({
         <CardContent>
           <PageState
             headingLevel={2}
-            tone={outcome.kind === "rejectedContinuation" ? "info" : "success"}
             Icon={Icon}
             eyebrow={t("routing.eyebrow")}
             title={t(`routing.${outcome.kind}.title`)}
@@ -416,7 +415,6 @@ function PlayerProfileOnboardingPrototype() {
             <CardContent>
               <PageState
                 headingLevel={2}
-                tone="destructive"
                 Icon={CircleAlert}
                 title={t("states.profileReadFailureTitle")}
                 description={t("states.profileReadFailure")}

@@ -1,7 +1,8 @@
 "use client";
 
-import { LogOut, CircleUserRound } from "lucide-react";
+import { Ellipsis, LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ControlTooltip } from "@/components/shared/control-tooltip/control-tooltip";
 import { Popover } from "@fradelli/ui/popover";
 import { Button } from "@fradelli/ui/button";
 import { PendingButton } from "@fradelli/ui/pending-button";
@@ -10,19 +11,30 @@ import { useOptionalAuthSession } from "@/lib/auth/auth-session-provider";
 import type { AuthenticatedAccountSummary } from "@/lib/auth/auth-session.types";
 import { accountMenuStyles } from "./account-menu.styles";
 
-function AccountMenu() {
+type AccountMenuProps = Readonly<{
+  /** The area or Organization in use, shown with the account. */
+  contextLabel?: string;
+}>;
+
+function AccountMenu({ contextLabel }: AccountMenuProps) {
   const authSession = useOptionalAuthSession();
 
   if (authSession?.lifecycle.status !== "authenticated") {
     return null;
   }
 
-  return <AuthenticatedAccountMenu account={authSession.lifecycle.account} />;
+  return (
+    <AuthenticatedAccountMenu
+      account={authSession.lifecycle.account}
+      contextLabel={contextLabel}
+    />
+  );
 }
 
 function AuthenticatedAccountMenu({
   account,
-}: Readonly<{ account: AuthenticatedAccountSummary }>) {
+  contextLabel,
+}: AccountMenuProps & Readonly<{ account: AuthenticatedAccountSummary }>) {
   const t = useTranslations("AccountMenu");
   const signOut = useSignOut();
   const accountLabel = account.displayName?.trim() || account.email;
@@ -34,18 +46,16 @@ function AuthenticatedAccountMenu({
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className={accountMenuStyles.trigger}
-          aria-label={t("triggerLabel", { account: accountLabel })}
-        >
-          <CircleUserRound
-            className={accountMenuStyles.triggerIcon}
-            aria-hidden="true"
-          />
-          <span className={accountMenuStyles.triggerLabel}>{accountLabel}</span>
-        </Button>
+        <ControlTooltip label={t("eyebrow")}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={t("triggerLabel", { account: accountLabel })}
+          >
+            <Ellipsis size={14} aria-hidden="true" />
+          </Button>
+        </ControlTooltip>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
@@ -62,6 +72,11 @@ function AuthenticatedAccountMenu({
             {account.displayName ? (
               <span className={accountMenuStyles.accountEmail}>
                 {account.email}
+              </span>
+            ) : null}
+            {contextLabel ? (
+              <span className={accountMenuStyles.accountContext}>
+                {t("context", { context: contextLabel })}
               </span>
             ) : null}
           </div>

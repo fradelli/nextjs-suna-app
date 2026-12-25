@@ -5,7 +5,6 @@ import type {
 
 const PLAYER_NAVIGATION_LABELS = {
   courts: "Explorar",
-  group: "Player",
   home: "Início",
   openMatches: "Partidas",
   profile: "Perfil",
@@ -17,10 +16,7 @@ const ORGANIZATION_NAVIGATION_LABELS = {
   calendar: "Agenda",
   courts: "Quadras",
   dashboard: "Painel",
-  managementGroup: "Gestão",
   members: "Membros",
-  operationGroup: "Operação",
-  overviewGroup: "Visão geral",
   payments: "Pagamentos",
   profile: "Perfil da organização",
   reservations: "Reservas",

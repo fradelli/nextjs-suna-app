@@ -53,13 +53,12 @@ describe("PageState", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
-  it("renders an in-page state with h2 and a presentation tone", () => {
+  it("renders an in-page state with h2", () => {
     render(
       <PageState
         title="Nenhum resultado encontrado."
         description="Remova filtros para ampliar a busca."
         headingLevel={2}
-        tone="warning"
       />,
     );
 

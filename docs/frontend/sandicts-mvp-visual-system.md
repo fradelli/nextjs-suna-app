@@ -63,13 +63,15 @@ does not change the package primary, focus, or navigation.
   1440 px.
 - `NavigationItem`: public style/focus/active state. The current item is yellow,
   from the navigation tone of the package, not from the primary color. The URL,
-  groups, and bottom/rail/sidebar/drawer modes stay in the app.
+  the destinations, and the bottom bar on phones stay in the app.
 - `Sheet` and `AlertDialog`: native dialog, title/description, safe focus,
   Escape, and focus return; verify in a real browser.
 - `Popover`: account menu and sport search. Keep logic and labels local.
 - `RadioGroup`: shared keyboard/selection, local option content and
   rules. Do not convert fixture IDs into real API codes.
-- `PageState`, `AreaPlaceholder`, and shells are local compositions. The background is uniformly dark, without stars or decoration copied from the portfolio.
+- `AppShellFrame`, `PageLayout`, `PageHeader`, `PageState`, `AreaPlaceholder`, and `ControlTooltip` are local
+  compositions with the structure and sizes of Kaizen. Every page is one column of at most 768px with 24px between its
+  blocks. `PageState` is built on the package `Empty`. The background is uniformly dark, without stars or decoration copied from the portfolio.
 - The Google button remains controlled by the SDK. Do not recreate its rendering.
 
 The combobox search and the scenario select remain local: there is no complete
@@ -113,10 +115,8 @@ Use `lucide-react` as the interface icon set, as Kaizen does.
 Rules:
 
 - use named imports
-- use `1rem` icons in compact text or controls
-- use `1.25rem` icons for default controls and navigation
-- use `1.5rem` icons for prominent landmarks
-- use approximately `2.5rem` to `3rem` icons in empty states
+- use `14px` icons in navigation and header controls
+- keep the icon size that each package component sets
 - import each icon by its canonical name and use the `LucideIcon` / `LucideProps` types
 - keep the default stroke; the selected state comes from the navigation tone of the
   package

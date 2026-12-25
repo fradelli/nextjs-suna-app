@@ -8,14 +8,13 @@ import { Button } from "@fradelli/ui/button";
 import { Skeleton } from "@fradelli/ui/skeleton";
 import { useOptionalAuthSession } from "@/lib/auth/auth-session-provider";
 import { APP_ROUTES } from "@/lib/routes/app-routes";
-import { publicShellStyles } from "./public-shell.styles";
 
 function PublicAuthAction() {
   const t = useTranslations("PublicShell");
   const authSession = useOptionalAuthSession();
 
   if (authSession?.lifecycle.status === "checking") {
-    return <Skeleton className={publicShellStyles.authActionSkeleton} />;
+    return <Skeleton className="h-7 w-14" />;
   }
 
   if (authSession?.lifecycle.status === "authenticated") {
@@ -23,7 +22,7 @@ function PublicAuthAction() {
 
     return (
       <StatusBadge
-        className={publicShellStyles.sessionBadge}
+        className="max-w-44 truncate"
         Icon={CircleUserRound}
         label={account.displayName ?? account.email}
         tone="success"
@@ -32,7 +31,7 @@ function PublicAuthAction() {
   }
 
   return (
-    <Button asChild size="sm">
+    <Button asChild>
       <Link href={APP_ROUTES.public.signIn}>{t("signIn")}</Link>
     </Button>
   );

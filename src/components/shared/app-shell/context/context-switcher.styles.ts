@@ -1,17 +1,6 @@
 import { cn } from "@fradelli/ui/cn";
 
 const contextSwitcherStyles = {
-  singleContainer: cn(
-    "min-w-0 rounded-lg border border-border bg-surface px-3 py-2",
-    "text-right",
-  ),
-  singleEyebrow: "block text-xs text-muted-foreground",
-  singleLabel: "block truncate text-sm font-medium",
-  trigger: "h-auto min-w-0 justify-between gap-3 px-3 py-2",
-  triggerText: "min-w-0 text-left",
-  triggerEyebrow: "block text-xs font-normal text-muted-foreground",
-  triggerLabel: "block truncate text-sm font-medium",
-  triggerIcon: "size-4",
   sheetContent: "mx-auto max-w-2xl",
   content: "min-h-0 overflow-y-auto",
   group: "mt-5 first:mt-0",

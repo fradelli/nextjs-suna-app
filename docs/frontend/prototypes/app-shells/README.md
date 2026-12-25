@@ -22,6 +22,9 @@ do-not-read-when:
 
 # Sandicts App Shell Prototypes
 
+> Historical since 2026-12-24: Suna follows the page structure of Kaizen. The
+> current navigation is in `docs/frontend/sandicts-mobile-navigation.md`.
+
 ## Purpose
 
 Record the first shippable shell direction for the Sandicts public, Player, and

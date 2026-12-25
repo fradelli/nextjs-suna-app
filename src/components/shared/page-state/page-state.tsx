@@ -1,52 +1,58 @@
-import { cn } from "@fradelli/ui/cn";
-import { pageStateStyles, pageStateToneClasses } from "./page-state.styles";
+import { useId } from "react";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@fradelli/ui/empty";
+import { pageStateStyles } from "./page-state.styles";
 import type { PageStateProps } from "./page-state.types";
 import { getAnnouncementProps } from "./page-state.utils";
 
+/** An empty, missing, or blocked state, always built on the design system `Empty`. */
 function PageState({
   announcement,
-  className,
   description,
   eyebrow,
   headingLevel,
   Icon,
+  layout = "inline",
   primaryAction,
   secondaryAction,
   title,
-  tone = "neutral",
 }: PageStateProps) {
+  const titleId = useId();
   const Heading = headingLevel === 1 ? "h1" : "h2";
 
   return (
     <section
       data-slot="page-state"
-      data-tone={tone}
-      className={cn(pageStateStyles.root, className)}
+      aria-labelledby={titleId}
+      className={layout === "page" ? pageStateStyles.page : undefined}
       {...getAnnouncementProps(announcement)}
     >
-      {Icon && (
-        <div
-          className={cn(
-            pageStateStyles.iconContainer,
-            pageStateToneClasses[tone],
-          )}
-        >
-          <Icon className={pageStateStyles.icon} aria-hidden="true" />
-        </div>
-      )}
-
-      {eyebrow && <p className={pageStateStyles.eyebrow}>{eyebrow}</p>}
-
-      <Heading className={pageStateStyles.heading}>{title}</Heading>
-
-      <p className={pageStateStyles.description}>{description}</p>
-
-      {(primaryAction || secondaryAction) && (
-        <div className={pageStateStyles.actions}>
-          {primaryAction}
-          {secondaryAction}
-        </div>
-      )}
+      <Empty>
+        <EmptyHeader>
+          {Icon ? (
+            <EmptyMedia variant="icon">
+              <Icon aria-hidden="true" />
+            </EmptyMedia>
+          ) : null}
+          {eyebrow}
+          <EmptyTitle>
+            <Heading id={titleId}>{title}</Heading>
+          </EmptyTitle>
+          <EmptyDescription>{description}</EmptyDescription>
+        </EmptyHeader>
+        {primaryAction || secondaryAction ? (
+          <EmptyContent>
+            {primaryAction}
+            {secondaryAction}
+          </EmptyContent>
+        ) : null}
+      </Empty>
     </section>
   );
 }

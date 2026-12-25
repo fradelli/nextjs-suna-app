@@ -1,5 +1,6 @@
 {
   "AccountMenu": {
+    "context": "Contexto atual: {context}",
     "eyebrow": "Sua conta",
     "failure": {
       "rateLimited": "Muitas tentativas. Sua sessão continua ativa. Aguarde um pouco e tente novamente.",
@@ -52,10 +53,7 @@
       "calendar": "Agenda",
       "courts": "Quadras",
       "dashboard": "Painel",
-      "managementGroup": "Gestão",
       "members": "Membros",
-      "operationGroup": "Operação",
-      "overviewGroup": "Visão geral",
       "payments": "Pagamentos",
       "profile": "Perfil da organização",
       "reservations": "Reservas",
@@ -63,7 +61,6 @@
     },
     "player": {
       "courts": "Explorar",
-      "group": "Player",
       "home": "Início",
       "openMatches": "Partidas",
       "profile": "Perfil",
@@ -73,11 +70,7 @@
   "OrganizationShell": {
     "ariaLabel": "Navegação da organização",
     "contextDetail": "Operação de quadras",
-    "defaultContextLabel": "Organização",
-    "defaultTitle": "Operação",
-    "description": "Navegue pelas áreas operacionais autorizadas.",
-    "eyebrow": "Organização",
-    "menuLabel": "Abrir navegação da organização"
+    "defaultContextLabel": "Organização"
   },
   "Pages": {
     "discovery": {
@@ -174,8 +167,7 @@
   "PlayerShell": {
     "ariaLabel": "Navegação Player",
     "contextDetail": "Sua experiência de jogo",
-    "defaultTitle": "Área Player",
-    "eyebrow": "Player"
+    "contextLabel": "Player"
   },
   "PlayerProfileOnboardingPrototype": {
     "actions": {
@@ -622,7 +614,6 @@
   },
   "PublicShell": {
     "ariaLabel": "Navegação pública",
-    "explore": "Explorar",
     "exploreCourts": "Explorar quadras",
     "signIn": "Entrar"
   }

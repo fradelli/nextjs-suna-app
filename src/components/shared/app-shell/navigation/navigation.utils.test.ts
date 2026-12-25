@@ -5,53 +5,53 @@ import {
   PLAYER_NAVIGATION_LABELS,
 } from "@test/fixtures/navigation-labels";
 import {
-  createOrganizationNavigationGroups,
-  createPlayerNavigationGroups,
+  createOrganizationNavigationItems,
+  createPlayerNavigationItems,
 } from "./navigation.constants";
 import { getActiveNavigationItem } from "./navigation.utils";
 
 describe("app shell navigation matching", () => {
   it("keeps the Player home exact while nested routes select their owner", () => {
-    const groups = createPlayerNavigationGroups(PLAYER_NAVIGATION_LABELS);
+    const items = createPlayerNavigationItems(PLAYER_NAVIGATION_LABELS);
 
-    expect(getActiveNavigationItem(APP_ROUTES.player.home, groups)?.id).toBe(
+    expect(getActiveNavigationItem(APP_ROUTES.player.home, items)?.id).toBe(
       "home",
     );
     expect(
       getActiveNavigationItem(
         `${APP_ROUTES.player.reservations}/reservation-1`,
-        groups,
+        items,
       )?.id,
     ).toBe("reservations");
     expect(
-      getActiveNavigationItem(`${APP_ROUTES.player.openMatches}/new`, groups)
+      getActiveNavigationItem(`${APP_ROUTES.player.openMatches}/new`, items)
         ?.id,
     ).toBe("open-matches");
   });
 
   it("chooses the most specific Organization destination", () => {
-    const groups = createOrganizationNavigationGroups(
+    const items = createOrganizationNavigationItems(
       "arena-sul",
       ORGANIZATION_NAVIGATION_LABELS,
     );
 
     expect(
-      getActiveNavigationItem("/organizations/arena-sul/calendar", groups)?.id,
+      getActiveNavigationItem("/organizations/arena-sul/calendar", items)?.id,
     ).toBe("calendar");
     expect(
       getActiveNavigationItem(
         "/organizations/arena-sul/calendar/configuration",
-        groups,
+        items,
       )?.id,
     ).toBe("availability");
   });
 
   it("adds only capability-backed Organization destinations", () => {
-    const baseGroups = createOrganizationNavigationGroups(
+    const baseItems = createOrganizationNavigationItems(
       "arena-sul",
       ORGANIZATION_NAVIGATION_LABELS,
     );
-    const extendedGroups = createOrganizationNavigationGroups(
+    const extendedItems = createOrganizationNavigationItems(
       "arena-sul",
       ORGANIZATION_NAVIGATION_LABELS,
       {
@@ -60,13 +60,13 @@ describe("app shell navigation matching", () => {
       },
     );
 
-    expect(baseGroups.flatMap((group) => group.items)).not.toEqual(
+    expect(baseItems).not.toEqual(
       expect.arrayContaining([
         expect.objectContaining({ id: "units" }),
         expect.objectContaining({ id: "members" }),
       ]),
     );
-    expect(extendedGroups.flatMap((group) => group.items)).toEqual(
+    expect(extendedItems).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ id: "units" }),
         expect.objectContaining({ id: "members" }),

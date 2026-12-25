@@ -39,18 +39,14 @@ route inventory remain in `docs/frontend/sandicts-page-functional-spec.md`.
 
 ## Decision Summary
 
-- Use one adaptive navigation system rather than forcing one mobile component
-  across every Sandicts area.
-- Keep public navigation in a compact header.
-- Use a persistent bottom navigation bar for the five primary Player
-  destinations on compact viewports.
-- Use a menu button and navigation sheet or drawer for the larger Organization
-  hierarchy on compact viewports.
-- Reserve the Organization operational pattern for Academy when its V2 shell is
-  implemented.
-- Use a navigation sheet or drawer for the Admin App on compact viewports.
-- Adapt authenticated navigation to a rail at medium widths and a persistent
-  labeled sidebar at expanded widths.
+On 2026-12-24 the owner decided that Suna follows the design pattern of Kaizen
+in everything. This replaces the earlier rail, labeled sidebar, and drawer.
+
+- Use one structure in every area: a header with the logo on the left and
+  icon-only links on the right.
+- Below `48rem`, move the same icon links to a fixed bar at the bottom.
+- Show the name of each icon link in a tooltip and in its accessible name.
+- Keep public navigation in the header at every width.
 - Keep the context switcher separate from navigation inside the active context.
 - Use the URL as the source of truth for the active destination.
 - Keep actions, filters, and in-page tabs out of primary navigation.
@@ -86,25 +82,21 @@ for switching panels within the same page context.
 Use content-driven responsive modes with the current Tailwind breakpoints as
 initial implementation tokens:
 
-| Mode | Initial width | Navigation presentation |
+| Mode | Width | Navigation presentation |
 | --- | --- | --- |
-| Compact | below `48rem` | public header, Player bottom bar, operational navigation sheet |
-| Medium | `48rem` to below `64rem` | public header, authenticated navigation rail |
-| Expanded | `64rem` and above | public horizontal header, authenticated labeled sidebar |
+| Compact | below `48rem` | header with the logo; icon links in a fixed bottom bar |
+| Wide | `48rem` and above | the same icon links on the right of the header |
 
-KAN-68 may adjust a breakpoint when a shell prototype proves that content,
-zoom, localization, or input constraints require it. A breakpoint change must
-be recorded here before KAN-77 implements it.
+The public area has one destination and sign-in, so it keeps both in the header
+at every width.
 
 Rules:
 
 - use CSS viewport behavior, not device or user-agent detection
 - support portrait and landscape layouts
 - preserve navigation meaning when its presentation changes
-- keep destination order consistent between bottom bar, rail, sidebar, and
-  navigation sheet
-- do not render desktop and mobile navigation as simultaneously focusable
-  duplicate controls
+- keep destination order the same in the header and in the bottom bar
+- render the navigation once; only its position changes with the width
 - test narrow mobile widths from `320px`
 
 ## Public Navigation
@@ -146,7 +138,7 @@ destinations and order:
 
 Rules:
 
-- use a visible short label and a Lucide icon for every destination
+- use a Lucide icon with an accessible name and a tooltip for every destination
 - keep all five destinations in the same order across regular Player pages
 - derive the active destination from the current route
 - use the most specific matching route group so only one destination is current
@@ -165,16 +157,8 @@ re-checked safe authorized Player destination.
 
 ## Organization Navigation
 
-Organization work has more than five primary and secondary destinations and a
-deeper operational hierarchy. Compact Organization pages therefore use:
-
-- a top app bar with a clearly labeled menu button
-- the current page title
-- the current Organization context control when context switching is available
-- a navigation sheet or drawer containing all authorized Organization
-  destinations
-
-The compact Organization navigation groups destinations in this order:
+Organization pages use the same header and bottom bar as Player pages. The
+destinations keep this order, without group titles:
 
 1. **Overview**
    - Painel
@@ -193,13 +177,9 @@ Rules:
 
 - show only destinations the authenticated membership can access
 - keep group and destination order stable for the same permission set
-- display the current destination inside the navigation sheet
-- close the sheet after route navigation
-- restore focus to the menu trigger when the sheet closes without navigation
 - keep daily shortcuts on the dashboard as page actions rather than duplicating
   them into a second persistent navigation system
-- use a rail at medium widths and a persistent labeled sidebar at expanded
-  widths
+- give each destination its own icon, because the bar shows no text
 
 The public Organization page and the authenticated Organization shell can share
 an entity slug, but they must not share an ambiguous navigation presentation.
@@ -210,9 +190,7 @@ navigation is available.
 
 Academy management is V2. Reserve the Organization adaptive pattern:
 
-- compact navigation sheet or drawer
-- medium navigation rail
-- expanded labeled sidebar
+- icon links in the header, and in the bottom bar on phones
 - separate Academy context in the context switcher
 
 Likely Academy groups include overview, calendar, classes, coaches, students,
@@ -223,15 +201,8 @@ Do not add Academy navigation to the MVP shell before an approved V2 prototype.
 
 ## Admin App Navigation
 
-The Admin App has a broad internal hierarchy and does not use a compact bottom
-bar.
-
-When an Admin App page is included:
-
-- compact viewports use a navigation sheet or drawer
-- medium viewports use a navigation rail when the destinations remain clear
-- expanded viewports use a persistent labeled sidebar
-- only users with internal admin permission see the Admin App context or links
+When an Admin App page is included, it uses the same header and bottom bar. Only
+users with internal admin permission see the Admin App context or links.
 
 The absence of a complete Admin App UI in the MVP does not permit a
 desktop-only or inaccessible fallback. Any shipped internal page must remain
@@ -246,7 +217,8 @@ Organization navigation group.
 Availability:
 
 - hide the switcher when only one usable context exists
-- show it in the authenticated top app bar when multiple contexts exist
+- show it as an icon button in the header when multiple contexts exist
+- show the current context in the account menu
 - keep account settings and sign-out in the account menu, not in the context
   list
 
@@ -356,7 +328,7 @@ Target WCAG 2.2 AA and apply these requirements:
 - use semantic `nav` elements for navigation landmarks
 - give each distinct navigation landmark a unique accessible label
 - mark the current route with `aria-current="page"`
-- keep visible text labels with primary navigation icons
+- give every icon-only link an accessible name and a tooltip
 - never communicate current state through color alone
 - provide a visible focus indicator
 - preserve logical focus order when navigation presentation changes
@@ -364,8 +336,8 @@ Target WCAG 2.2 AA and apply these requirements:
 - make Escape close an open sheet or drawer
 - trap focus inside modal navigation and return focus to its trigger on close
 - provide an early skip link to the main content
-- use at least `44px` by `44px` interactive targets for primary mobile
-  navigation, exceeding the WCAG `24px` minimum
+- use the default icon control of the design system (`28px`), as Kaizen does,
+  above the WCAG `24px` minimum
 - ensure a fixed bottom bar, app bar, sheet, or browser keyboard does not obscure
   focused content
 - support text resize, `200%` zoom, and reflow without losing destinations
@@ -378,10 +350,13 @@ Target WCAG 2.2 AA and apply these requirements:
 - respect top display cutouts and browser chrome
 - verify navigation with the software keyboard open
 - do not make scrolling content unreachable behind a fixed bar
-- do not depend on hover for discovery or operation
+- do not depend on hover for operation
 - keep motion subtle and respect reduced-motion preferences
 
 ## Prototype Handoff
+
+> Historical. The KAN-68 prototype shows the rail, the sidebar, and the drawer
+> that the decision of 2026-12-24 replaced.
 
 KAN-68 must prototype:
 
@@ -404,14 +379,17 @@ is the handoff artifact for KAN-77 and later page implementation tasks.
 
 ## Implementation Handoff
 
+> The KAN-77 presentations were replaced on 2026-12-24. The code lives in
+> `src/components/shared/app-shell/`.
+
 KAN-77 must:
 
 - keep route files thin and navigation configuration outside JSX duplication
 - derive visible destinations from active context and capabilities
 - derive selection from the route
 - use Next.js links without breaking native browser behavior
-- implement compact, medium, and expanded presentations from the same semantic
-  destination definitions
+- implement the header and the bottom bar from the same semantic destination
+  definitions
 - include focused component and browser-level tests for navigation behavior
 - use local UI state according to
   `docs/frontend/sandicts-local-ui-state.md`
@@ -419,7 +397,7 @@ KAN-77 must:
 ## Review Checklist
 
 - Does the active area use the pattern defined for its hierarchy?
-- Are primary destinations stable, labeled, and route-backed?
+- Are primary destinations stable, named, and route-backed?
 - Are actions and filters kept out of primary navigation?
 - Is context switching separate from navigation inside a context?
 - Does the current route remain correct after refresh, back, and forward?

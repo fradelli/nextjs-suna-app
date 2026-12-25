@@ -1,56 +1,41 @@
 "use client";
 
-import { BrandLink } from "@/components/shared/brand";
-import { AppShellNavigation } from "../navigation/app-shell-navigation";
-import { AuthenticatedTopbar } from "../chrome/authenticated-topbar";
-import { SkipLink } from "../chrome/skip-link";
-import { usePlayerShell } from "./hooks/use-player-shell";
-import { playerShellStyles } from "./player-shell.styles";
+import { useTranslations } from "next-intl";
+import { APP_ROUTES } from "@/lib/routes/app-routes";
+import { AuthenticatedShell } from "../frame/authenticated-shell";
+import { createPlayerNavigationItems } from "../navigation/navigation.constants";
 import type { PlayerShellProps } from "./player-shell.types";
 
 function PlayerShell({ children, contexts }: PlayerShellProps) {
-  const {
-    activeTitle,
-    availableContexts,
-    groups,
-    navigationAriaLabel,
-    pathname,
-    topbarEyebrow,
-  } = usePlayerShell({ contexts });
+  const navigationT = useTranslations("Navigation.player");
+  const shellT = useTranslations("PlayerShell");
+  const navigationItems = createPlayerNavigationItems({
+    courts: navigationT("courts"),
+    home: navigationT("home"),
+    openMatches: navigationT("openMatches"),
+    profile: navigationT("profile"),
+    reservations: navigationT("reservations"),
+  });
 
   return (
-    <div className={playerShellStyles.root}>
-      <SkipLink />
-      <aside className={playerShellStyles.sidebar}>
-        <div className={playerShellStyles.sidebarBrand}>
-          <BrandLink />
-        </div>
-        <AppShellNavigation
-          ariaLabel={navigationAriaLabel}
-          groups={groups}
-          pathname={pathname}
-          presentation="adaptive"
-        />
-      </aside>
-
-      <div className={playerShellStyles.content}>
-        <AuthenticatedTopbar
-          contexts={availableContexts}
-          eyebrow={topbarEyebrow}
-          title={activeTitle}
-        />
-        <main id="shell-main" className={playerShellStyles.main}>
-          {children}
-        </main>
-      </div>
-
-      <AppShellNavigation
-        ariaLabel={navigationAriaLabel}
-        groups={groups}
-        pathname={pathname}
-        presentation="bottom"
-      />
-    </div>
+    <AuthenticatedShell
+      contexts={
+        contexts ?? [
+          {
+            id: "player",
+            kind: "player",
+            label: shellT("contextLabel"),
+            detail: shellT("contextDetail"),
+            homeHref: APP_ROUTES.player.home,
+            current: true,
+          },
+        ]
+      }
+      navigationItems={navigationItems}
+      navigationLabel={shellT("ariaLabel")}
+    >
+      {children}
+    </AuthenticatedShell>
   );
 }
 

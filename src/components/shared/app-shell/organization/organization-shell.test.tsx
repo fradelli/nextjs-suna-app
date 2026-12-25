@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 
-import { fireEvent, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithI18n } from "@test/render-with-i18n";
 import { OrganizationShell } from "./organization-shell";
@@ -42,8 +42,6 @@ describe("OrganizationShell", () => {
       name: "Navegação da organização",
     });
 
-    expect(screen.getByText("Organização")).toBeInTheDocument();
-    expect(screen.getAllByText("Agenda").length).toBeGreaterThan(0);
     expect(
       within(navigation).getByRole("link", { name: "Agenda" }),
     ).toHaveAttribute("aria-current", "page");
@@ -52,7 +50,7 @@ describe("OrganizationShell", () => {
     ).toBeInTheDocument();
   });
 
-  it("uses the default context label and renders capability gated links", () => {
+  it("renders capability gated links", () => {
     navigationMock.pathname = "/organizations/arena-sul";
 
     renderOrganizationShell({
@@ -66,40 +64,11 @@ describe("OrganizationShell", () => {
       name: "Navegação da organização",
     });
 
-    expect(screen.getAllByText("Organização").length).toBeGreaterThan(0);
     expect(
       within(navigation).getByRole("link", { name: "Unidades" }),
     ).toHaveAttribute("href", "/organizations/arena-sul/units");
     expect(
       within(navigation).getByRole("link", { name: "Membros" }),
     ).toHaveAttribute("href", "/organizations/arena-sul/settings/members");
-  });
-
-  it("opens the mobile drawer with organization navigation", () => {
-    renderOrganizationShell({ organizationLabel: "Arena Sul" });
-
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "Abrir navegação da organização",
-      }),
-    );
-
-    const drawerNavigation = within(screen.getByRole("dialog")).getByRole(
-      "navigation",
-      {
-        name: "Navegação da organização",
-      },
-    );
-
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Arena Sul" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Navegue pelas áreas operacionais autorizadas."),
-    ).toBeInTheDocument();
-    expect(
-      within(drawerNavigation).getByRole("link", { name: "Agenda" }),
-    ).toHaveAttribute("aria-current", "page");
   });
 });

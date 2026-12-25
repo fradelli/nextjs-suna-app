@@ -1,7 +1,4 @@
-import type {
-  ShellNavigationGroup,
-  ShellNavigationItem,
-} from "./navigation.types";
+import type { ShellNavigationItem } from "./navigation.types";
 
 function normalizePathname(pathname: string) {
   if (pathname === "/") {
@@ -30,10 +27,9 @@ function navigationItemMatchesPathname(
 
 function getActiveNavigationItem(
   pathname: string,
-  groups: readonly ShellNavigationGroup[],
+  items: readonly ShellNavigationItem[],
 ) {
-  return groups
-    .flatMap((group) => group.items)
+  return items
     .filter((item) => navigationItemMatchesPathname(pathname, item))
     .sort((left, right) => right.href.length - left.href.length)[0];
 }

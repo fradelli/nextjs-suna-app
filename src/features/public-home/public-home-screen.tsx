@@ -1,6 +1,11 @@
 import { Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@fradelli/ui/badge";
+import {
+  PageHeader,
+  PageTitle,
+} from "@/components/shared/page-header/page-header";
+import { PageLayout } from "@/components/shared/page-layout/page-layout";
 import { PublicHomeActionCard } from "./components/public-home-action-card";
 import { PublicHomeStatusCard } from "./components/public-home-status-card";
 import {
@@ -31,42 +36,40 @@ function PublicHomeScreen() {
   }));
 
   return (
-    <main id="shell-main" className={publicHomeScreenStyles.root}>
-      <div className={publicHomeScreenStyles.container}>
-        <section className={publicHomeScreenStyles.hero}>
-          <Badge variant="outline" className={publicHomeScreenStyles.badge}>
-            <Trophy
-              className={publicHomeScreenStyles.badgeIcon}
-              aria-hidden="true"
-            />
-            {t("badge")}
-          </Badge>
-          <h1 className={publicHomeScreenStyles.title}>{t("title")}</h1>
-          <p className={publicHomeScreenStyles.description}>
-            {t("description")}
-          </p>
-          <div className={publicHomeScreenStyles.actionsGrid}>
-            {actions.map(({ id, ...action }) => (
-              <PublicHomeActionCard
-                key={id}
-                href={action.href}
-                Icon={action.Icon}
-                label={action.label}
-                detail={action.detail}
-              />
-            ))}
-          </div>
-        </section>
-
-        <PublicHomeStatusCard
-          eyebrow={t("cardEyebrow")}
-          title={t("cardTitle")}
-          status={t("cardStatus")}
-          description={t("cardDescription")}
-          signals={signals}
+    <PageLayout aria-labelledby="public-home-title">
+      <div className={publicHomeScreenStyles.hero}>
+        <Badge variant="outline" className={publicHomeScreenStyles.badge}>
+          <Trophy
+            className={publicHomeScreenStyles.badgeIcon}
+            aria-hidden="true"
+          />
+          {t("badge")}
+        </Badge>
+        <PageHeader
+          title={<PageTitle id="public-home-title">{t("title")}</PageTitle>}
+          description={t("description")}
         />
+        <div className={publicHomeScreenStyles.actionsGrid}>
+          {actions.map(({ id, ...action }) => (
+            <PublicHomeActionCard
+              key={id}
+              href={action.href}
+              Icon={action.Icon}
+              label={action.label}
+              detail={action.detail}
+            />
+          ))}
+        </div>
       </div>
-    </main>
+
+      <PublicHomeStatusCard
+        eyebrow={t("cardEyebrow")}
+        title={t("cardTitle")}
+        status={t("cardStatus")}
+        description={t("cardDescription")}
+        signals={signals}
+      />
+    </PageLayout>
   );
 }
 

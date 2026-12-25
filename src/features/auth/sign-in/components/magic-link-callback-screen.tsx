@@ -99,11 +99,9 @@ function MagicLinkCallbackScreen() {
       <LoadingRegion label={t(`${state}.label`)}>
         <PageState
           announcement="polite"
-          className={signInScreenStyles.pageState}
           description={t(`${state}.description`)}
           headingLevel={1}
           title={t(`${state}.title`)}
-          tone={state === "routing" ? "success" : "info"}
         />
       </LoadingRegion>
     );
@@ -115,11 +113,9 @@ function MagicLinkCallbackScreen() {
   return (
     <PageState
       announcement={state === "forbidden" ? "assertive" : "polite"}
-      className={signInScreenStyles.pageState}
       description={t(`${state}.description`)}
       headingLevel={1}
       title={t(`${state}.title`)}
-      tone={state === "forbidden" ? "destructive" : "warning"}
       primaryAction={
         canRetry ? (
           <Button

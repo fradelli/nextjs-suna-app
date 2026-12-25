@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithI18n } from "@test/render-with-i18n";
 import { PlayerShell } from "./player-shell";
@@ -14,6 +14,29 @@ const navigationMock = vi.hoisted(() => ({
 
 vi.mock("next/navigation", () => ({
   usePathname: () => navigationMock.pathname,
+}));
+
+vi.mock("@/lib/auth/auth-session-provider", () => ({
+  useOptionalAuthSession: () => ({
+    lifecycle: {
+      status: "authenticated",
+      account: {
+        displayName: "Jogadora",
+        email: "jogadora@example.test",
+        id: "account-id",
+      },
+      session: { id: "session-id" },
+    },
+  }),
+}));
+
+vi.mock("@/features/auth/hooks/use-sign-out", () => ({
+  useSignOut: () => ({
+    failureReason: null,
+    isError: false,
+    isPending: false,
+    mutate: vi.fn(),
+  }),
 }));
 
 type RenderPlayerShellOptions = Partial<PlayerShellProps>;
@@ -30,34 +53,37 @@ describe("PlayerShell", () => {
     navigationMock.pathname = "/app/reservations";
   });
 
-  it("renders the active Player route, navigations, and main content", () => {
+  it("renders one navigation, the active route, and the main content", () => {
     renderPlayerShell();
 
-    const navigations = screen.getAllByRole("navigation", {
+    const navigation = screen.getByRole("navigation", {
       name: "Navegação Player",
     });
 
-    expect(navigations).toHaveLength(2);
-    expect(screen.getAllByText("Reservas").length).toBeGreaterThan(0);
     expect(
-      within(navigations[0]).getByRole("link", { name: "Reservas" }),
-    ).toHaveAttribute("aria-current", "page");
-    expect(
-      within(navigations[1]).getByRole("link", { name: "Reservas" }),
+      within(navigation).getByRole("link", { name: "Reservas" }),
     ).toHaveAttribute("aria-current", "page");
     expect(
       within(screen.getByRole("main")).getByText("Conteúdo Player"),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Suna — início" }),
+    ).toBeInTheDocument();
   });
 
-  it("uses the default Player context when contexts are not provided", () => {
+  it("shows the context in the account menu and no switcher for one context", () => {
     renderPlayerShell();
 
-    expect(screen.getByText("Contexto atual")).toBeInTheDocument();
-    expect(screen.getAllByText("Player").length).toBeGreaterThan(0);
+    expect(
+      screen.queryByRole("button", { name: /trocar contexto/i }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /menu da conta/i }));
+
+    expect(screen.getByText("Contexto atual: Player")).toBeInTheDocument();
   });
 
-  it("uses custom contexts when provided", () => {
+  it("offers the switcher when more than one context is available", () => {
     renderPlayerShell({
       contexts: [
         {
@@ -67,9 +93,19 @@ describe("PlayerShell", () => {
           homeHref: "/app",
           current: true,
         },
+        {
+          id: "arena-sul",
+          kind: "organization",
+          label: "Arena Sul",
+          homeHref: "/organizations/arena-sul",
+        },
       ],
     });
 
-    expect(screen.getByText("Minha área")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", {
+        name: "Trocar contexto. Contexto atual: Minha área",
+      }),
+    ).toBeInTheDocument();
   });
 });
