@@ -43,7 +43,7 @@ only what is specific to the frontend.
 | API client | The row above, and `npm run api:check` |
 
 When an unrelated task reveals an audit failure that already exists on
-`developer`, keep that task's diff unchanged. Follow
+`develop`, keep that task's diff unchanged. Follow
 `docs/ai/ci-cd/security-audit-remediation.md` in its own task and pull request.
 Never remove the audit job or lower its threshold.
 
@@ -53,7 +53,7 @@ Never remove the audit job or lower its threshold.
   `.github/pull_request_template.md`, with its headings in the same order.
 - Write the same task ID in the `Task` line of `Notes`. Governance rejects a
   different one.
-- Target `developer`. Only promotions target `staging` and `master`.
+- Target `develop`. Only promotions and hotfixes target `main`.
 - Check only validation items that ran and passed.
 - Do not use `gh pr create --fill`; it does not produce a valid title.
 

@@ -3,7 +3,7 @@ name: CD Vercel Preview
 on:
   push:
     branches:
-      - staging
+      - develop
 
 permissions:
   contents: read

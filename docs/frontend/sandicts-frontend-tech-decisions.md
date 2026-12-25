@@ -69,8 +69,8 @@ Decided:
 - hydrate auth sessions on the client through the backend refresh cookie,
   in-memory access token storage, `GET /auth/me`, and TanStack Query
 - deploy the MVP Next.js frontend on Vercel exclusively through GitHub Actions
-  and pinned Vercel CLI, with no feature or `developer` deployments, a stable
-  `staging` preview origin, and `master` production
+  and pinned Vercel CLI, with no task branch deployments, a stable
+  preview origin from `develop`, and production from `main`
 
 Still open:
 
@@ -841,8 +841,7 @@ Use:
 
 Rules:
 
-- pull requests targeting `developer`, `staging`, or `master` run validation
-  automatically
+- pull requests targeting `develop` or `main` run validation automatically
 - task branches use `(claude|codex)/SU-E00-T00-short-description`
 - install dependencies with `npm ci`
 - fail the workflow on lint, typecheck, tests, generated-contract drift, build,

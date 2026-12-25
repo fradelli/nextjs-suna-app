@@ -3,9 +3,8 @@ name: CI PR
 on:
   pull_request:
     branches:
-      - developer
-      - staging
-      - master
+      - develop
+      - main
     types:
       - opened
       - synchronize
@@ -46,9 +45,11 @@ jobs:
           echo "Pull request title: $TITLE"
 
           TEMP_BRANCH_REGEX='^(claude|codex)/SU-E[0-9]{2}-T[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$'
+          HOTFIX_BRANCH_REGEX='^(claude|codex)/SU-E[0-9]{2}-T[0-9]{2}-hotfix-[a-z0-9]+(-[a-z0-9]+)*$'
           PR_TITLE_REGEX='^\[SU-E[0-9]{2}-T[0-9]{2}\] (feat|fix|docs|refactor|test|ci|chore|build|perf|style)\([a-z0-9-]+\): .+$'
 
           is_valid_temp_branch=false
+          is_hotfix_branch=false
           is_valid_protected_branch=false
           is_valid_target=false
           is_valid_pr_title=false
@@ -57,11 +58,15 @@ jobs:
             is_valid_temp_branch=true
           fi
 
-          if [[ "$HEAD" == "developer" || "$HEAD" == "staging" || "$HEAD" == "master" ]]; then
+          if [[ "$HEAD" =~ $HOTFIX_BRANCH_REGEX ]]; then
+            is_hotfix_branch=true
+          fi
+
+          if [[ "$HEAD" == "develop" || "$HEAD" == "main" ]]; then
             is_valid_protected_branch=true
           fi
 
-          if [[ "$BASE" == "developer" || "$BASE" == "staging" || "$BASE" == "master" ]]; then
+          if [[ "$BASE" == "develop" || "$BASE" == "main" ]]; then
             is_valid_target=true
           fi
 
@@ -71,7 +76,7 @@ jobs:
 
           if [[ "$is_valid_target" == "false" ]]; then
             echo "Invalid target branch: $BASE"
-            echo "Allowed targets: developer, staging, master"
+            echo "Allowed targets: develop, main"
             exit 1
           fi
 
@@ -161,27 +166,14 @@ jobs:
             exit 1
           fi
 
-          if [[ "$BASE" == "developer" && "$is_valid_protected_branch" == "true" ]]; then
-            echo "Invalid promotion direction: protected branches cannot merge back into developer"
+          if [[ "$BASE" == "main" && "$HEAD" != "develop" && "$is_hotfix_branch" == "false" ]]; then
+            echo "Invalid production source: main accepts promotions from develop and hotfix branches"
+            echo "Hotfix example: claude/SU-E00-T01-hotfix-restore-sign-in"
             exit 1
           fi
 
-          if [[ "$BASE" == "staging" && "$HEAD" != "developer" ]]; then
-            echo "Invalid staging source: staging accepts promotions only from developer"
-            exit 1
-          fi
-
-          if [[ "$BASE" == "master" && "$HEAD" != "staging" ]]; then
-            echo "Invalid production source: master accepts promotions only from staging"
-            exit 1
-          fi
-
-          if [[ "$BASE" == "staging" || "$BASE" == "master" ]]; then
-            if [[ "$BASE" == "staging" ]]; then
-              EXPECTED_PROMOTION_TITLE="[$TITLE_TASK] chore(release): Promote developer to staging"
-            else
-              EXPECTED_PROMOTION_TITLE="[$TITLE_TASK] chore(release): Promote staging to master"
-            fi
+          if [[ "$BASE" == "main" && "$HEAD" == "develop" ]]; then
+            EXPECTED_PROMOTION_TITLE="[$TITLE_TASK] chore(release): Promote develop to main"
 
             if [[ "$TITLE" != "$EXPECTED_PROMOTION_TITLE" ]]; then
               echo "Invalid promotion title: $TITLE"
@@ -195,6 +187,8 @@ jobs:
               "Source commit:"
               "Target environment:"
               "Rollback:"
+              "Preview deployment:"
+              "Preview validation:"
             )
 
             for field in "${promotion_fields[@]}"; do
@@ -204,16 +198,6 @@ jobs:
                 exit 1
               fi
             done
-
-            if [[ "$BASE" == "master" ]]; then
-              production_fields=("Preview deployment:" "Preview validation:")
-              for field in "${production_fields[@]}"; do
-                if ! grep -Fq -- "$field" <<< "$BODY"; then
-                  echo "Invalid production promotion description: missing '$field'"
-                  exit 1
-                fi
-              done
-            fi
           fi
 
           if [[ "$TITLE" =~ \((dependencies|deps|security)\): ]]; then
@@ -242,9 +226,8 @@ jobs:
             echo "Allowed examples:"
             echo "  claude/SU-E00-T01-connect-playbook"
             echo "  codex/SU-E00-T01-connect-playbook"
-            echo "  developer"
-            echo "  staging"
-            echo "  master"
+            echo "  develop"
+            echo "  main"
             exit 1
           fi
 
@@ -252,11 +235,11 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           if [[ "${{ github.event_name }}" != "push" ]]; then
-            echo "Reusable CI accepts only staging or master push callers."
+            echo "Reusable CI accepts only develop or main push callers."
             exit 1
           fi
 
-          if [[ "${{ github.ref_name }}" != "staging" && "${{ github.ref_name }}" != "master" ]]; then
+          if [[ "${{ github.ref_name }}" != "develop" && "${{ github.ref_name }}" != "main" ]]; then
             echo "Invalid reusable CI caller branch: ${{ github.ref_name }}"
             exit 1
           fi

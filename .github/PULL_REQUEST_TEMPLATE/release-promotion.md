@@ -1,32 +1,31 @@
 <!--
 Required title:
-- [SU-E00-T00] chore(release): Promote developer to staging
-- [SU-E00-T00] chore(release): Promote staging to master
+[SU-E00-T00] chore(release): Promote develop to main
 
 Replace every REPLACE_WITH_ value. Governance rejects unresolved placeholders.
 -->
 
 ## Summary
 
-Promotes the reviewed release from `REPLACE_WITH_SOURCE_BRANCH` to
-`REPLACE_WITH_TARGET_BRANCH`.
+Promotes the reviewed release from `develop` to `main`, which deploys
+production.
 
 ## Problem
 
-The target environment must receive one auditable, immutable commit range only
+Production must receive one auditable, immutable commit range only
 after the source branch passes the complete repository CI.
 
 ## Root cause
 
-The source branch contains changes approved for the next environment and the
-target branch does not contain that release yet.
+`develop` contains changes approved for production, and `main` does not contain
+that release yet.
 
 ## Changes
 
 - Release type: `REPLACE_WITH_standard_security_or_rollback`
-- Promotion path: `REPLACE_WITH_developer_to_staging_or_staging_to_master`
+- Promotion path: `develop -> main`
 - Source commit: `REPLACE_WITH_FULL_GIT_SHA`
-- Target environment: `REPLACE_WITH_preview_or_production`
+- Target environment: `production`
 - Included tasks: `REPLACE_WITH_TASK_IDS`
 
 ## Files added or updated
@@ -39,8 +38,8 @@ target branch does not contain that release yet.
 
 ### Fixed
 
-- Delivers the approved source commit to the next environment.
-- Preserves the `developer -> staging -> master` promotion order.
+- Delivers the approved source commit to production.
+- Preserves the `develop -> main` promotion order.
 
 ### Not changed
 
@@ -64,8 +63,9 @@ target branch does not contain that release yet.
 - Related tasks: `REPLACE_WITH_RELATED_TASK_IDS_OR_NONE`
 - Tracking exception: none
 - Rollback: `REPLACE_WITH_LAST_HEALTHY_DEPLOYMENT_OR_REVERT_PLAN`
-- Preview deployment: `REPLACE_WITH_URL_OR_NOT_APPLICABLE_FOR_STAGING`
-- Preview validation: `REPLACE_WITH_EVIDENCE_OR_NOT_APPLICABLE_FOR_STAGING`
+- Preview deployment: `REPLACE_WITH_URL`
+- Preview validation: `REPLACE_WITH_EVIDENCE`
 - Merge method: merge commit; never squash a protected-branch promotion
 - Branch cleanup: protected promotion branches are retained
+- After the merge: bring `main` back into `develop`, as `docs/frontend/sandicts-deployment-environments.md` describes
 - Known gaps or skipped validation: `REPLACE_WITH_GAPS_OR_NONE`
