@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { renderWithI18n } from "@test/render-with-i18n";
@@ -85,16 +85,19 @@ describe("PlayerProfileOnboardingPrototype", () => {
     await user.click(exitButton);
 
     expect(
-      screen.getByRole("dialog", {
+      await screen.findByRole("dialog", {
         name: "Sair sem concluir o perfil?",
       }),
     ).toBeVisible();
-    expect(
-      screen.getByRole("button", { name: "Continuar preenchendo" }),
-    ).toHaveFocus();
+    // The dialog moves the focus one frame after it opens and after it closes.
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Continuar preenchendo" }),
+      ).toHaveFocus(),
+    );
 
     await user.keyboard("{Escape}");
 
-    expect(exitButton).toHaveFocus();
+    await waitFor(() => expect(exitButton).toHaveFocus());
   });
 });
