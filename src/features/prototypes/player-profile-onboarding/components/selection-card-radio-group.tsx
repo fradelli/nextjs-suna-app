@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircleIcon, CircleIcon } from "@phosphor-icons/react";
+import { CircleCheck, Circle } from "lucide-react";
 import { RadioGroup } from "@fradelli/ui/radio-group";
 import { cn } from "@fradelli/ui/cn";
 import { prototypeStyles } from "../player-profile-onboarding-prototype.styles";
@@ -60,14 +60,13 @@ function SelectionCardRadioGroup({
           className={cn(prototypeStyles.radioCard, "group/choice")}
         >
           <span className={prototypeStyles.radioIndicator}>
-            <CircleIcon
+            <Circle
               className="size-5 group-data-[state=checked]/choice:hidden"
               aria-hidden="true"
             />
             <RadioGroup.Indicator>
-              <CheckCircleIcon
+              <CircleCheck
                 className="hidden size-5 group-data-[state=checked]/choice:block"
-                weight="fill"
                 aria-hidden="true"
               />
             </RadioGroup.Indicator>

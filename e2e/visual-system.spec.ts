@@ -42,8 +42,8 @@ test("keeps the visual foundation stable across target viewports", async ({
     });
 
     expect(foundation.radius).toBe("16px");
-    expect(foundation.fontSans).toContain("Inter");
-    expect(foundation.headingFont).toContain("Inter");
+    expect(foundation.fontSans).toContain("IBM Plex Sans");
+    expect(foundation.headingFont).toContain("IBM Plex Sans");
     expect(foundation.primary).toBe("#f4f4f5");
     expect(foundation.surface).toBe("#141416");
     expect(foundation.successSubtle).toBeTruthy();

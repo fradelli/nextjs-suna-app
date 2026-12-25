@@ -40,8 +40,8 @@ function inspectVisualSystemResidues(filePath, contents) {
       ...collectMatches(
         normalizedPath,
         contents,
-        "runtime-lucide",
-        /\blucide(?:-react)?\b/giu,
+        "runtime-phosphor",
+        /@phosphor-icons\b/giu,
       ),
     );
   }
@@ -51,8 +51,8 @@ function inspectVisualSystemResidues(filePath, contents) {
       ...collectMatches(
         normalizedPath,
         contents,
-        "active-lucide-guidance",
-        /\b(?:Lucide-direction|following Lucide direction)\b/giu,
+        "active-phosphor-guidance",
+        /\b(?:with|a|shared) Phosphor\b/gu,
       ),
       ...collectMatches(
         normalizedPath,
@@ -94,13 +94,13 @@ function inspectVisualSystemResidues(filePath, contents) {
     );
   }
 
-  if (normalizedPath === "src/app/layout.tsx") {
+  if (["src/app/layout.tsx", "src/app/fonts.ts"].includes(normalizedPath)) {
     violations.push(
       ...collectMatches(
         normalizedPath,
         contents,
         "legacy-interface-font",
-        /\b(?:IBM_Plex_Sans|Montserrat)\b/gu,
+        /\b(?:Inter|Montserrat)\b/gu,
       ),
     );
   }

@@ -1,12 +1,12 @@
 "use client";
 
 import {
-  ArrowRightIcon,
-  CheckCircleIcon,
-  InfoIcon,
-  SignInIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+  ArrowRight,
+  CircleCheck,
+  Info,
+  LogIn,
+  CircleAlert,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller } from "react-hook-form";
@@ -111,11 +111,7 @@ function FeedbackAlert({
       : feedback.kind === "knownFailure"
         ? "destructive"
         : "warning";
-  const Icon = isSuccess
-    ? CheckCircleIcon
-    : isInfo
-      ? InfoIcon
-      : WarningCircleIcon;
+  const Icon = isSuccess ? CircleCheck : isInfo ? Info : CircleAlert;
 
   return (
     <Alert
@@ -185,7 +181,7 @@ function RouteOutcomePanel({
   standalone,
 }: RouteOutcomePanelProps) {
   const t = useTranslations("PlayerProfileOnboardingPrototype");
-  const Icon = outcome.kind === "signIn" ? SignInIcon : ArrowRightIcon;
+  const Icon = outcome.kind === "signIn" ? LogIn : ArrowRight;
 
   if (standalone) {
     return (
@@ -421,7 +417,7 @@ function PlayerProfileOnboardingPrototype() {
               <PageState
                 headingLevel={2}
                 tone="destructive"
-                Icon={WarningCircleIcon}
+                Icon={CircleAlert}
                 title={t("states.profileReadFailureTitle")}
                 description={t("states.profileReadFailure")}
                 primaryAction={
@@ -548,7 +544,7 @@ function PlayerProfileOnboardingPrototype() {
 
                           {scenarioId === "sportsReadFailure" ? (
                             <Alert variant="destructive">
-                              <WarningCircleIcon aria-hidden="true" />
+                              <CircleAlert aria-hidden="true" />
                               <AlertTitle>
                                 {t("states.sportsReadFailureTitle")}
                               </AlertTitle>

@@ -1,25 +1,21 @@
-import {
-  CalendarDotsIcon,
-  MapPinIcon,
-  UsersThreeIcon,
-} from "@phosphor-icons/react/ssr";
+import { CalendarDays, MapPin, UsersRound } from "lucide-react";
 import { APP_ROUTES } from "@/lib/routes/app-routes";
 
 const PUBLIC_HOME_ACTIONS = [
   {
     id: "courts",
     href: APP_ROUTES.public.discovery,
-    Icon: MapPinIcon,
+    Icon: MapPin,
   },
   {
     id: "openMatches",
     href: APP_ROUTES.player.openMatches,
-    Icon: UsersThreeIcon,
+    Icon: UsersRound,
   },
   {
     id: "organization",
     href: "/organizations/sandicts-demo",
-    Icon: CalendarDotsIcon,
+    Icon: CalendarDays,
   },
 ] as const;
 

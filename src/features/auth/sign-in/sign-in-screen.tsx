@@ -1,4 +1,4 @@
-import { CheckCircleIcon } from "@phosphor-icons/react/ssr";
+import { CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   Card,
@@ -23,14 +23,14 @@ function SignInScreen(props: SignInScreenProps) {
           <p className={signInScreenStyles.description}>{t("description")}</p>
           <ul className={signInScreenStyles.benefits}>
             <li className={signInScreenStyles.benefit}>
-              <CheckCircleIcon
+              <CircleCheck
                 aria-hidden="true"
                 className={signInScreenStyles.benefitIcon}
               />
               {t("benefits.session")}
             </li>
             <li className={signInScreenStyles.benefit}>
-              <CheckCircleIcon
+              <CircleCheck
                 aria-hidden="true"
                 className={signInScreenStyles.benefitIcon}
               />

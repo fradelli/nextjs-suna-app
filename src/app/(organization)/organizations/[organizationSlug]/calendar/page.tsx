@@ -1,4 +1,4 @@
-import { CalendarIcon } from "@phosphor-icons/react/ssr";
+import { Calendar } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ShellPagePlaceholder } from "@/components/shared/app-shell/content/shell-page-placeholder";
 
@@ -10,7 +10,7 @@ export default function OrganizationCalendarPage() {
       eyebrow={t("eyebrow")}
       title={t("title")}
       description={t("description")}
-      Icon={CalendarIcon}
+      Icon={Calendar}
     />
   );
 }

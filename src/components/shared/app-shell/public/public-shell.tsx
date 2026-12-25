@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { BrandLink } from "@/components/shared/brand";
@@ -24,7 +24,7 @@ function PublicShell({ children }: PublicShellProps) {
           >
             <Button asChild variant="ghost" size="sm">
               <Link href={APP_ROUTES.public.discovery}>
-                <MagnifyingGlassIcon aria-hidden="true" />
+                <Search aria-hidden="true" />
                 <span className={publicShellStyles.exploreText}>
                   {t("explore")}
                 </span>

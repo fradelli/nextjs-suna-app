@@ -48,7 +48,7 @@ const LEGACY_ICON_GLYPHS = [
   "›",
 ] as const;
 
-test("uses complete Phosphor sprites without legacy glyph placeholders", async ({
+test("uses complete Lucide sprites without legacy glyph placeholders", async ({
   page,
 }) => {
   const pageErrors: string[] = [];

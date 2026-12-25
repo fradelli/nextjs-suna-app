@@ -1,4 +1,4 @@
-import { ListIcon } from "@phosphor-icons/react";
+import { Menu } from "lucide-react";
 import { Button } from "@fradelli/ui/button";
 import {
   Sheet,
@@ -34,7 +34,7 @@ function OrganizationNavigationDrawer({
           className={organizationShellStyles.mobileMenuTrigger}
           aria-label={menuLabel}
         >
-          <ListIcon aria-hidden="true" />
+          <Menu aria-hidden="true" />
         </Button>
       </SheetTrigger>
       <SheetContent

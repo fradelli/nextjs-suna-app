@@ -3,16 +3,16 @@
  */
 
 import { forwardRef } from "react";
-import type { Icon, IconProps } from "@phosphor-icons/react";
+import type { LucideIcon, LucideProps } from "lucide-react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { StatusBadge } from "@fradelli/ui/status-badge";
 
-const TestIcon = forwardRef<SVGSVGElement, Omit<IconProps, "ref">>(
+const TestIcon = forwardRef<SVGSVGElement, Omit<LucideProps, "ref">>(
   function TestIcon(props, ref) {
     return <svg data-testid="status-badge-icon" ref={ref} {...props} />;
   },
-) as Icon;
+) as LucideIcon;
 
 describe("StatusBadge", () => {
   it("renders a neutral status by default", () => {

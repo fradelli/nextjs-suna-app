@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react";
+import { ChevronsUpDown, Check } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@fradelli/ui/button";
@@ -70,7 +70,7 @@ function ContextSwitcher({ contexts }: ContextSwitcherProps) {
               {currentContext.label}
             </strong>
           </span>
-          <CaretUpDownIcon
+          <ChevronsUpDown
             className={contextSwitcherStyles.triggerIcon}
             aria-hidden="true"
           />
@@ -122,7 +122,7 @@ function ContextSwitcher({ contexts }: ContextSwitcherProps) {
                           ) : null}
                         </span>
                         {context.current ? (
-                          <CheckIcon
+                          <Check
                             className={contextSwitcherStyles.currentIcon}
                             aria-label={t("currentContext")}
                           />

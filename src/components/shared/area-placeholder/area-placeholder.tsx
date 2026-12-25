@@ -1,4 +1,4 @@
-import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@fradelli/ui/button";
@@ -23,7 +23,7 @@ export function AreaPlaceholder({
           className={areaPlaceholderStyles.backButton}
         >
           <Link href="/">
-            <ArrowLeftIcon aria-hidden="true" />
+            <ArrowLeft aria-hidden="true" />
             {t("backToSandicts")}
           </Link>
         </Button>

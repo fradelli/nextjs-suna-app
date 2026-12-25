@@ -6,7 +6,7 @@ The canonical Suna symbol is the four-grain transparent PNG supplied on 22
 October 2026. Production surfaces use that original raster artwork directly;
 the application must not recreate, trace, recolor, or simplify its geometry.
 
-`suna` is real text in Roboto Medium. Inter is the interface and heading font supplied through the shared design
+`suna` is real text in Roboto Medium. IBM Plex Sans is the interface font and Figtree is the title font of cards, dialogs, and empty states, supplied through the shared design
 system contract. Brand colors use `--sandicts-brand-*`; they never override
 shared primary, focus or navigation tokens.
 

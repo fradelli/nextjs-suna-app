@@ -58,7 +58,7 @@ async function buildArtifact() {
       return `${selector} { @apply ${utilities}; }`;
     })
     .join("\n");
-  const entry = `@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@500&display=swap");
+  const entry = `@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto:wght@500&display=swap");
 @import "tailwindcss" source(none);
 @import "@fradelli/ui/styles.css";
 @import "./docs/frontend/prototypes/shared/sandicts-brand-tokens.css";
