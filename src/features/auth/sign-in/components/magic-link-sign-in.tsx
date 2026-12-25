@@ -104,7 +104,7 @@ function MagicLinkSignIn() {
           </AlertDescription>
         </Alert>
         {cooldown > 0 ? (
-          <p className={signInScreenStyles.magicLinkStatus}>
+          <p className={signInScreenStyles.secondaryText}>
             {t("cooldown", { seconds: cooldown })}
           </p>
         ) : (
@@ -179,6 +179,7 @@ function MagicLinkSignIn() {
         disabled={requestState === "rate-limited"}
         pending={requestMagicLink.isPending}
         pendingLabel={t("sending")}
+        tone="start"
         type="submit"
       >
         {requestState === "delivery-unavailable" ||

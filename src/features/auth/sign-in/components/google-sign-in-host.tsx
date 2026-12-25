@@ -2,7 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Alert, AlertDescription, AlertTitle } from "@fradelli/ui/alert";
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@fradelli/ui/alert";
 import { Button } from "@fradelli/ui/button";
 import { LoadingRegion } from "@fradelli/ui/loading-region";
 import { Skeleton } from "@fradelli/ui/skeleton";
@@ -92,7 +97,7 @@ function GoogleSignInHost() {
           locale: "pt_BR",
           logo_alignment: "left",
           shape: "rectangular",
-          size: "large",
+          size: "medium",
           text: "continue_with",
           theme: "outline",
           type: "standard",
@@ -152,12 +157,7 @@ function GoogleSignInHost() {
       {providerStatus === "load-error" && (
         <GoogleProviderAlert
           action={
-            <Button
-              size="sm"
-              type="button"
-              variant="outline"
-              onClick={retryProviderLoad}
-            >
+            <Button type="button" variant="outline" onClick={retryProviderLoad}>
               {t("googleUnavailable.retry")}
             </Button>
           }
@@ -167,7 +167,7 @@ function GoogleSignInHost() {
       )}
 
       {isPending && (
-        <p aria-live="polite" className={signInScreenStyles.googleStatus}>
+        <p aria-live="polite" className={signInScreenStyles.secondaryText}>
           {t("googleSigningIn")}
         </p>
       )}
@@ -185,7 +185,7 @@ function GoogleSignInHost() {
         </Alert>
       )}
 
-      <p className={signInScreenStyles.privacy}>{t("privacy")}</p>
+      <p className={signInScreenStyles.secondaryText}>{t("privacy")}</p>
     </div>
   );
 }
@@ -204,10 +204,8 @@ function GoogleProviderAlert({
   return (
     <Alert role="alert" variant="warning">
       <AlertTitle>{title}</AlertTitle>
-      <AlertDescription>
-        <p>{description}</p>
-        {action}
-      </AlertDescription>
+      <AlertDescription>{description}</AlertDescription>
+      {action ? <AlertAction>{action}</AlertAction> : null}
     </Alert>
   );
 }

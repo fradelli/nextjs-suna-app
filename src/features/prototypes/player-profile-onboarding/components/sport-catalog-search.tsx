@@ -12,7 +12,11 @@ import {
   type KeyboardEvent,
 } from "react";
 import { Button } from "@fradelli/ui/button";
-import { Input } from "@fradelli/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@fradelli/ui/input-group";
 import {
   Sheet,
   SheetContent,
@@ -109,9 +113,11 @@ function SearchPanel({
 
   return (
     <>
-      <div className={prototypeStyles.searchField}>
-        <Search className={prototypeStyles.searchIcon} aria-hidden="true" />
-        <Input
+      <InputGroup>
+        <InputGroupAddon>
+          <Search aria-hidden="true" />
+        </InputGroupAddon>
+        <InputGroupInput
           ref={inputRef}
           role="combobox"
           aria-label={t("searchLabel")}
@@ -120,14 +126,13 @@ function SearchPanel({
           aria-expanded="true"
           aria-activedescendant={activeOptionId}
           autoComplete="off"
-          className={prototypeStyles.searchInput}
           id={inputId}
           placeholder={t("placeholder")}
           value={query}
           onChange={(event) => onQueryChange(event.currentTarget.value)}
           onKeyDown={handleKeyDown}
         />
-      </div>
+      </InputGroup>
 
       {filteredSports.length ? (
         <div
@@ -164,7 +169,6 @@ function SearchPanel({
       {query ? (
         <Button
           type="button"
-          size="lg"
           variant="ghost"
           className={prototypeStyles.clearSearch}
           onClick={() => onQueryChange("")}
@@ -261,7 +265,7 @@ function SportCatalogSearch({
             className={prototypeStyles.comboboxContent}
             onOpenAutoFocus={(event) => event.preventDefault()}
           >
-            <p className="mb-3 text-sm font-semibold">{t("title")}</p>
+            <p className={prototypeStyles.comboboxTitle}>{t("title")}</p>
             {searchPanel}
           </Popover.Content>
         </Popover.Portal>
@@ -281,7 +285,7 @@ function SportCatalogSearch({
           <SheetTitle>{t("title")}</SheetTitle>
           <SheetDescription>{t("description")}</SheetDescription>
         </SheetHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+        <div className="-mx-1 min-h-0 flex-1 overflow-y-auto p-1">
           {searchPanel}
         </div>
       </SheetContent>

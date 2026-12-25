@@ -16,6 +16,11 @@ colors, and glass/solid surfaces. The adoption was authorized on 2026-10-19, and
 the update to 0.10.0 on 2026-12-24. The code and this document describe the
 current contract.
 
+- Suna follows the design pattern of Kaizen in everything. Before writing
+  interface code, read the
+  [Kaizen style guide](https://github.com/fradelli/nextjs-kaizen-app/blob/developer/docs/product/telas/guia-de-estilo.md):
+  titles, spacing, action tones, states, and "Component patterns". When a rule
+  here differs from that guide, the guide wins.
 - Import components through public subpaths (`@fradelli/ui/button`, `/card`,
   `/field`, `/input`, `/sheet`, `/popover`, `/alert-dialog`, `/radio-group`).
   The package root entrypoint is intentionally empty.
@@ -64,25 +69,30 @@ does not change the package primary, focus, or navigation.
 - `NavigationItem`: public style/focus/active state. The current item is yellow,
   from the navigation tone of the package, not from the primary color. The URL,
   the destinations, and the bottom bar on phones stay in the app.
-- `Sheet` and `AlertDialog`: native dialog, title/description, safe focus,
+- `Sheet` and `Dialog`: native dialog, title/description, safe focus,
   Escape, and focus return; verify in a real browser.
 - `Popover`: account menu and sport search. Keep logic and labels local.
 - `RadioGroup`: shared keyboard/selection, local option content and
   rules. Do not convert fixture IDs into real API codes.
-- `AppShellFrame`, `PageLayout`, `PageHeader`, `PageState`, `AreaPlaceholder`, and `ControlTooltip` are local
+- `AppShellFrame`, `PageLayout`, `PageHeader`, `SectionHeader`, `LinkCard`, `Marker`,
+  `ConfirmDialog`, `LoadError`, `RouteError`, `RouteLoading`, `PageState`, `AreaPlaceholder`, and `ControlTooltip` are local
   compositions with the structure and sizes of Kaizen. Every page is one column of at most 768px with 24px between its
   blocks. `PageState` is built on the package `Empty`. The background is uniformly dark, without stars or decoration copied from the portfolio.
+- A page has no label above its title. A card that opens a page is a `LinkCard`:
+  the whole card is the link. Something that failed to load is a `LoadError`,
+  or a `RouteError` when it is the whole page.
+- The action that submits a form uses `tone="start"`, and the one that discards
+  something uses `tone="danger"`.
 - The Google button remains controlled by the SDK. Do not recreate its rendering.
 
-The combobox search and the scenario select remain local: there is no complete
-public equivalent. Do not add tables, toasts, or new flows where only
+The combobox search remains local. Do not add tables, toasts, or new flows where only
 placeholders exist. Interactive components cannot contain nested links/buttons.
 
 ## Motion and accessibility
 
 The background uses the package's public dark color, without stars, parallax, or
-meteors, following explicit user guidance. Control motion comes from the package
-and respects the reduced-motion preference.
+meteors, following explicit user guidance. `suna-static-motion` on `<html>` stops
+every transition and animation, as in Kaizen, except dialogs.
 
 Validate composite contrast, keyboard, zoom/reflow, long text, mobile/tablet/
 desktop, safe area, and all existing states. The package controls the focus of

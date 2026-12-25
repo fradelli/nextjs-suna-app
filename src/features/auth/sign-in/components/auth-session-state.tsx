@@ -1,15 +1,10 @@
 "use client";
 
-import {
-  RotateCw,
-  House,
-  ShieldAlert,
-  UserRoundCheck,
-  CircleAlert,
-} from "lucide-react";
+import { RotateCw, House, ShieldAlert, UserRoundCheck } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { PageState } from "@/components/shared/page-state/page-state";
+import { LoadError } from "@/components/shared/route-error/route-error";
 import { Button } from "@fradelli/ui/button";
 import type { AuthSessionLifecycle } from "@/lib/auth/auth-session.types";
 import { APP_ROUTES } from "@/lib/routes/app-routes";
@@ -44,64 +39,66 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
     );
   }
 
+  const homeAction = (
+    <Button asChild variant="outline">
+      <Link href={APP_ROUTES.public.home}>
+        <House aria-hidden="true" />
+        {t("publicAction")}
+      </Link>
+    </Button>
+  );
+
   if (lifecycle.status === "recoverable-error") {
+    const isRateLimited = lifecycle.reason === "rate-limited";
+
     return (
-      <PageState
-        announcement="polite"
-        headingLevel={2}
-        Icon={CircleAlert}
+      <LoadError
         title={t("verificationFailed.title")}
         description={
-          lifecycle.reason === "rate-limited"
+          isRateLimited
             ? t("rateLimited.description")
             : t("verificationFailed.description")
         }
-        primaryAction={
-          lifecycle.reason === "rate-limited" ? undefined : (
-            <Button onClick={onRetry}>
-              <RotateCw aria-hidden="true" />
-              {t("verificationFailed.action")}
-            </Button>
-          )
-        }
-        secondaryAction={
-          <Button asChild variant="outline">
-            <Link href={APP_ROUTES.public.home}>
-              <House aria-hidden="true" />
-              {t("publicAction")}
-            </Link>
-          </Button>
+        actions={
+          <>
+            {isRateLimited ? null : (
+              <Button type="button" onClick={onRetry}>
+                <RotateCw aria-hidden="true" />
+                {t("verificationFailed.action")}
+              </Button>
+            )}
+            {homeAction}
+          </>
         }
       />
     );
   }
 
+  if (lifecycle.reason === "disabled") {
+    return (
+      <PageState
+        announcement="polite"
+        headingLevel={2}
+        Icon={ShieldAlert}
+        title={t("unavailable.title")}
+        description={t("disabled.description")}
+        secondaryAction={homeAction}
+      />
+    );
+  }
+
   return (
-    <PageState
-      announcement="polite"
-      headingLevel={2}
-      Icon={ShieldAlert}
+    <LoadError
       title={t("unavailable.title")}
-      description={
-        lifecycle.reason === "disabled"
-          ? t("disabled.description")
-          : t("unavailable.description")
-      }
-      primaryAction={
-        lifecycle.reason === "disabled" ? undefined : (
-          <Button onClick={onRetry}>
+      description={t("unavailable.description")}
+      actions={
+        <>
+          <Button type="button" onClick={onRetry}>
             <RotateCw aria-hidden="true" />
             {t("unavailable.action")}
           </Button>
-        )
-      }
-      secondaryAction={
-        <Button asChild variant="outline">
-          <Link href={APP_ROUTES.public.home}>
-            <House aria-hidden="true" />
-            {t("publicAction")}
-          </Link>
-        </Button>
+          {homeAction}
+        </>
       }
     />
   );

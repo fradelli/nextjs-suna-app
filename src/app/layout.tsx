@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang={DEFAULT_LOCALE}
-      className={`${fontVariables} dark h-full`}
+      className={`${fontVariables} dark suna-static-motion h-full`}
       data-brand-variant={activeBrandVariantId}
     >
       <body className="flex min-h-dvh flex-col">

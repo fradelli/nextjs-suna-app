@@ -1,14 +1,14 @@
 "use client";
 
-import { RotateCw, House, ShieldAlert, CircleAlert } from "lucide-react";
+import { RotateCw, House, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { LoadingRegion } from "@fradelli/ui/loading-region";
 import { PageState } from "@/components/shared/page-state/page-state";
+import { RouteError } from "@/components/shared/route-error/route-error";
+import { RouteLoading } from "@/components/shared/route-loading/route-loading";
 import { Button } from "@fradelli/ui/button";
-import { Skeleton } from "@fradelli/ui/skeleton";
 import { useAuthSession } from "@/lib/auth/auth-session-provider";
 import type { AuthSessionLifecycle } from "@/lib/auth/auth-session.types";
 import { APP_ROUTES } from "@/lib/routes/app-routes";
@@ -102,16 +102,13 @@ function ProtectedRouteLoadingState({
 
   return (
     <main id="shell-main" className={protectedRouteBoundaryStyles.minimalMain}>
-      <LoadingRegion
-        className={protectedRouteBoundaryStyles.loadingRegion}
+      <RouteLoading
         label={
           authorization
             ? t("checkingAuthorizationLabel")
             : t("checkingSessionLabel")
         }
-      >
-        <Skeleton className={protectedRouteBoundaryStyles.loadingIndicator} />
-      </LoadingRegion>
+      />
     </main>
   );
 }
@@ -126,20 +123,15 @@ function ProtectedRouteRecoverableState({
   const t = useTranslations("SignIn.states");
 
   return (
-    <ProtectedRouteMinimalState
+    <ProtectedRouteErrorState
       title={t("verificationFailed.title")}
       description={
         lifecycle.reason === "rate-limited"
           ? t("rateLimited.description")
           : t("verificationFailed.description")
       }
-      Icon={CircleAlert}
-      primaryAction={
-        <Button type="button" onClick={onRetry}>
-          <RotateCw aria-hidden="true" />
-          {t("verificationFailed.action")}
-        </Button>
-      }
+      retryLabel={t("verificationFailed.action")}
+      onRetry={onRetry}
     />
   );
 }
@@ -153,24 +145,55 @@ function ProtectedRouteUnavailableState({
 }>) {
   const t = useTranslations("SignIn.states");
 
+  if (lifecycle.reason === "disabled") {
+    return (
+      <ProtectedRouteMinimalState
+        title={t("unavailable.title")}
+        description={t("disabled.description")}
+        Icon={ShieldAlert}
+      />
+    );
+  }
+
   return (
-    <ProtectedRouteMinimalState
+    <ProtectedRouteErrorState
       title={t("unavailable.title")}
-      description={
-        lifecycle.reason === "disabled"
-          ? t("disabled.description")
-          : t("unavailable.description")
-      }
-      Icon={ShieldAlert}
-      primaryAction={
-        lifecycle.reason === "disabled" ? undefined : (
-          <Button type="button" onClick={onRetry}>
-            <RotateCw aria-hidden="true" />
-            {t("unavailable.action")}
-          </Button>
-        )
-      }
+      description={t("unavailable.description")}
+      retryLabel={t("unavailable.action")}
+      onRetry={onRetry}
     />
+  );
+}
+
+function ProtectedRouteErrorState({
+  description,
+  onRetry,
+  retryLabel,
+  title,
+}: Readonly<{
+  description: string;
+  onRetry: () => void;
+  retryLabel: string;
+  title: string;
+}>) {
+  const t = useTranslations("SignIn.states");
+
+  return (
+    <main id="shell-main" className={protectedRouteBoundaryStyles.minimalMain}>
+      <RouteError
+        title={title}
+        description={description}
+        actions={
+          <>
+            <Button type="button" onClick={onRetry}>
+              <RotateCw aria-hidden="true" />
+              {retryLabel}
+            </Button>
+            <PublicHomeAction label={t("publicAction")} outline />
+          </>
+        }
+      />
+    </main>
   );
 }
 
@@ -205,11 +228,10 @@ function ProtectedRouteResourceForbiddenState() {
 function ProtectedRouteMinimalState({
   description,
   Icon,
-  primaryAction,
   title,
 }: Pick<
   React.ComponentProps<typeof PageState>,
-  "description" | "Icon" | "primaryAction" | "title"
+  "description" | "Icon" | "title"
 >) {
   const t = useTranslations("SignIn.states");
 
@@ -221,7 +243,6 @@ function ProtectedRouteMinimalState({
         description={description}
         headingLevel={1}
         Icon={Icon}
-        primaryAction={primaryAction}
         secondaryAction={<PublicHomeAction label={t("publicAction")} outline />}
         title={title}
       />

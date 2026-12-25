@@ -1,12 +1,12 @@
-import { CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Alert, AlertDescription, AlertTitle } from "@fradelli/ui/alert";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
+  CardTitle,
 } from "@fradelli/ui/card";
-import { Alert, AlertDescription, AlertTitle } from "@fradelli/ui/alert";
 import {
   PageHeader,
   PageTitle,
@@ -21,59 +21,29 @@ function SignInScreen(props: SignInScreenProps) {
 
   return (
     <PageLayout aria-labelledby="sign-in-title">
-      <div className={signInScreenStyles.introduction}>
-        <p className={signInScreenStyles.eyebrow}>{t("eyebrow")}</p>
-        <PageHeader
-          title={<PageTitle id="sign-in-title">{t("title")}</PageTitle>}
-          description={t("description")}
-        />
-        <ul className={signInScreenStyles.benefits}>
-          <li className={signInScreenStyles.benefit}>
-            <CircleCheck
-              aria-hidden="true"
-              className={signInScreenStyles.benefitIcon}
-            />
-            {t("benefits.session")}
-          </li>
-          <li className={signInScreenStyles.benefit}>
-            <CircleCheck
-              aria-hidden="true"
-              className={signInScreenStyles.benefitIcon}
-            />
-            {t("benefits.contexts")}
-          </li>
-        </ul>
-      </div>
-
-      <aside>
-        <Card>
-          <CardHeader className={signInScreenStyles.cardHeader}>
-            <p className={signInScreenStyles.cardEyebrow}>
-              {t("surface.eyebrow")}
-            </p>
-            <h2 className={signInScreenStyles.cardTitle}>
-              {t("surface.title")}
-            </h2>
-            <CardDescription className={signInScreenStyles.cardDescription}>
-              {t("surface.description")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className={signInScreenStyles.cardContent}>
-            <Alert
-              aria-labelledby="beta-notice-title"
-              className={signInScreenStyles.betaNotice}
-              role="note"
-              variant="info"
-            >
-              <AlertTitle id="beta-notice-title">
-                {t("betaNotice.title")}
-              </AlertTitle>
-              <AlertDescription>{t("betaNotice.description")}</AlertDescription>
-            </Alert>
-            <SignInSessionSurface {...props} />
-          </CardContent>
-        </Card>
-      </aside>
+      <PageHeader
+        title={<PageTitle id="sign-in-title">{t("title")}</PageTitle>}
+        description={t("description")}
+      />
+      <Alert aria-labelledby="beta-notice-title" role="note" variant="info">
+        <AlertTitle id="beta-notice-title">{t("betaNotice.title")}</AlertTitle>
+        <AlertDescription>{t("betaNotice.description")}</AlertDescription>
+      </Alert>
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h2>{t("surface.title")}</h2>
+          </CardTitle>
+          <CardDescription>{t("surface.description")}</CardDescription>
+        </CardHeader>
+        <CardContent className={signInScreenStyles.cardContent}>
+          <SignInSessionSurface {...props} />
+        </CardContent>
+      </Card>
+      <ul className={signInScreenStyles.secondaryText}>
+        <li>{t("benefits.session")}</li>
+        <li>{t("benefits.contexts")}</li>
+      </ul>
     </PageLayout>
   );
 }

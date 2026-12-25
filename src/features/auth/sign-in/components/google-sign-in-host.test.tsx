@@ -89,7 +89,7 @@ describe("GoogleSignInHost", () => {
     });
     expect(buttonConfiguration).toMatchObject({
       locale: "pt_BR",
-      size: "large",
+      size: "medium",
       text: "continue_with",
       type: "standard",
       width: "320",
