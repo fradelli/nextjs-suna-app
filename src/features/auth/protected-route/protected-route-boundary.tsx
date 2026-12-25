@@ -134,7 +134,6 @@ function ProtectedRouteRecoverableState({
           : t("verificationFailed.description")
       }
       Icon={CircleAlert}
-      tone="warning"
       primaryAction={
         <Button type="button" onClick={onRetry}>
           <RotateCw aria-hidden="true" />
@@ -163,7 +162,6 @@ function ProtectedRouteUnavailableState({
           : t("unavailable.description")
       }
       Icon={ShieldAlert}
-      tone="destructive"
       primaryAction={
         lifecycle.reason === "disabled" ? undefined : (
           <Button type="button" onClick={onRetry}>
@@ -184,7 +182,6 @@ function ProtectedRouteAccountForbiddenState() {
       title={t("forbidden.title")}
       description={t("forbidden.description")}
       Icon={ShieldAlert}
-      tone="destructive"
     />
   );
 }
@@ -195,13 +192,12 @@ function ProtectedRouteResourceForbiddenState() {
 
   return (
     <PageState
-      className={protectedRouteBoundaryStyles.shellPageState}
+      layout="page"
       description={protectedRouteT("forbidden.description")}
       headingLevel={1}
       Icon={ShieldAlert}
       primaryAction={<PublicHomeAction label={signInT("publicAction")} />}
       title={protectedRouteT("forbidden.title")}
-      tone="warning"
     />
   );
 }
@@ -211,10 +207,9 @@ function ProtectedRouteMinimalState({
   Icon,
   primaryAction,
   title,
-  tone,
 }: Pick<
   React.ComponentProps<typeof PageState>,
-  "description" | "Icon" | "primaryAction" | "title" | "tone"
+  "description" | "Icon" | "primaryAction" | "title"
 >) {
   const t = useTranslations("SignIn.states");
 
@@ -222,14 +217,13 @@ function ProtectedRouteMinimalState({
     <main id="shell-main" className={protectedRouteBoundaryStyles.minimalMain}>
       <PageState
         announcement="polite"
-        className={protectedRouteBoundaryStyles.minimalPageState}
+        layout="page"
         description={description}
         headingLevel={1}
         Icon={Icon}
         primaryAction={primaryAction}
         secondaryAction={<PublicHomeAction label={t("publicAction")} outline />}
         title={title}
-        tone={tone}
       />
     </main>
   );

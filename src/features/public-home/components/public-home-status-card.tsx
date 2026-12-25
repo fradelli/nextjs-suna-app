@@ -13,7 +13,7 @@ function PublicHomeStatusCard({
   signals,
 }: PublicHomeStatusCardProps) {
   return (
-    <aside className={publicHomeScreenStyles.statusCardAside}>
+    <aside>
       <Card>
         <CardHeader className={publicHomeScreenStyles.statusCard.header}>
           <div>

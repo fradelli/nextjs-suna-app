@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { activeBrandVariantId } from "@/config/brand";
 import { DEFAULT_LOCALE } from "@/i18n/config";
@@ -8,6 +9,11 @@ import { createRootMetadata } from "@/lib/seo/seo-metadata";
 import { fontVariables } from "./fonts";
 import { AppProviders } from "./providers";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#000000",
+};
 
 export async function generateMetadata() {
   return createRootMetadata(await getSeoLocalization());
@@ -23,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang={DEFAULT_LOCALE}
-      className={`${fontVariables} dark h-full antialiased`}
+      className={`${fontVariables} dark h-full`}
       data-brand-variant={activeBrandVariantId}
     >
       <body className="flex min-h-dvh flex-col">

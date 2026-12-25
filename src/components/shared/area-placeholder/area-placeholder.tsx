@@ -1,9 +1,9 @@
-import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Badge } from "@fradelli/ui/badge";
 import { Button } from "@fradelli/ui/button";
-import { Card } from "@fradelli/ui/card";
-import { areaPlaceholderStyles } from "./area-placeholder.styles";
+import { PageState } from "@/components/shared/page-state/page-state";
+import { APP_ROUTES } from "@/lib/routes/app-routes";
 import type { AreaPlaceholderProps } from "./area-placeholder.types";
 
 export function AreaPlaceholder({
@@ -15,30 +15,18 @@ export function AreaPlaceholder({
   const t = useTranslations("Common");
 
   return (
-    <main id="shell-main" className={areaPlaceholderStyles.root}>
-      <div className={areaPlaceholderStyles.container}>
-        <Button
-          asChild
-          variant="outline"
-          className={areaPlaceholderStyles.backButton}
-        >
-          <Link href="/">
-            <ArrowLeft aria-hidden="true" />
-            {t("backToSandicts")}
-          </Link>
+    <PageState
+      layout="page"
+      headingLevel={1}
+      eyebrow={<Badge variant="secondary">{eyebrow}</Badge>}
+      title={title}
+      description={description}
+      Icon={Icon}
+      primaryAction={
+        <Button asChild variant="outline">
+          <Link href={APP_ROUTES.public.home}>{t("backToSandicts")}</Link>
         </Button>
-
-        <section className={areaPlaceholderStyles.content}>
-          <div>
-            <p className={areaPlaceholderStyles.eyebrow}>{eyebrow}</p>
-            <h1 className={areaPlaceholderStyles.title}>{title}</h1>
-            <p className={areaPlaceholderStyles.description}>{description}</p>
-          </div>
-          <Card className={areaPlaceholderStyles.iconCard}>
-            <Icon className={areaPlaceholderStyles.icon} aria-hidden="true" />
-          </Card>
-        </section>
-      </div>
-    </main>
+      }
+    />
   );
 }

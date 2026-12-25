@@ -87,14 +87,13 @@ components/shared/status-card/
 Complex components may add hooks or private child components:
 
 ```text
-components/shared/app-shell/organization/
-├── organization-shell.tsx
-├── organization-shell.types.ts
-├── organization-shell.styles.ts
-├── hooks/
-│   └── use-organization-shell.ts
+features/auth/sign-in/
+├── sign-in-screen.tsx
+├── sign-in-screen.types.ts
+├── sign-in-screen.styles.ts
 └── components/
-    └── organization-navigation-drawer.tsx
+    ├── auth-session-state.tsx
+    └── sign-in-session-surface.tsx
 ```
 
 ## `index.ts` files

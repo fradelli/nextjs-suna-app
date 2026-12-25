@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Card, CardContent } from "@fradelli/ui/card";
 import { MagicLinkCallbackScreen } from "@/features/auth/sign-in/components/magic-link-callback-screen";
-import { signInScreenStyles } from "@/features/auth/sign-in/sign-in-screen.styles";
+import { PageLayout } from "@/components/shared/page-layout/page-layout";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { createPrivatePageMetadata } from "@/lib/seo/seo-metadata";
 
@@ -20,14 +20,12 @@ export async function generateMetadata() {
 
 export default function MagicLinkCallbackPage() {
   return (
-    <main id="shell-main" className={signInScreenStyles.root}>
-      <div className={signInScreenStyles.callbackContainer}>
-        <Card className={signInScreenStyles.callbackCard}>
-          <CardContent>
-            <MagicLinkCallbackScreen />
-          </CardContent>
-        </Card>
-      </div>
-    </main>
+    <PageLayout>
+      <Card>
+        <CardContent>
+          <MagicLinkCallbackScreen />
+        </CardContent>
+      </Card>
+    </PageLayout>
   );
 }

@@ -2,20 +2,12 @@ import type { LucideIcon } from "lucide-react";
 
 type NavigationMatch = "exact" | "prefix";
 
-type ShellNavigationPresentation = "bottom" | "adaptive" | "drawer";
-
 type ShellNavigationItem = Readonly<{
   id: string;
   label: string;
   href: string;
   Icon: LucideIcon;
   match?: NavigationMatch;
-}>;
-
-type ShellNavigationGroup = Readonly<{
-  id: string;
-  label: string;
-  items: readonly ShellNavigationItem[];
 }>;
 
 type OrganizationNavigationCapabilities = Readonly<{
@@ -25,17 +17,13 @@ type OrganizationNavigationCapabilities = Readonly<{
 
 type ShellNavigationProps = Readonly<{
   ariaLabel: string;
-  groups: readonly ShellNavigationGroup[];
+  items: readonly ShellNavigationItem[];
   pathname: string;
-  presentation: ShellNavigationPresentation;
-  onNavigate?: () => void;
 }>;
 
 export type {
   NavigationMatch,
   OrganizationNavigationCapabilities,
-  ShellNavigationGroup,
   ShellNavigationItem,
-  ShellNavigationPresentation,
   ShellNavigationProps,
 };

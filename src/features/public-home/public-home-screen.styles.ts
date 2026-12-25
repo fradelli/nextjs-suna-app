@@ -1,18 +1,8 @@
-import { cn } from "@fradelli/ui/cn";
-
 const publicHomeScreenStyles = {
-  root: "min-h-[calc(100vh-4.5rem)]",
-  container: cn(
-    "mx-auto grid min-h-[calc(100vh-4.5rem)] w-full max-w-7xl content-center",
-    "gap-10 px-5 py-12 sm:px-8",
-    "lg:grid-cols-[minmax(0,1fr)_26rem]",
-  ),
-  hero: "flex max-w-3xl flex-col justify-center",
-  badge: "mb-4 w-fit gap-2 px-3 py-2 text-sm text-muted-foreground",
+  hero: "flex flex-col gap-4",
+  badge: "w-fit gap-2 self-start px-3 py-2 text-sm text-muted-foreground",
   badgeIcon: "text-primary",
-  title: "fd-text-display max-w-3xl text-balance",
-  description: "fd-text-body mt-6 max-w-2xl text-muted-foreground",
-  actionsGrid: "mt-8 grid gap-3 sm:grid-cols-3",
+  actionsGrid: "mt-2 grid gap-3 sm:grid-cols-3",
   actionCard: {
     root: "group h-full",
     iconContainer:
@@ -23,7 +13,6 @@ const publicHomeScreenStyles = {
     arrow: "size-4 text-muted-foreground transition group-hover:text-primary",
     detail: "mt-2 text-sm leading-6 text-muted-foreground",
   },
-  statusCardAside: "self-center",
   statusCard: {
     header:
       "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border pb-4",

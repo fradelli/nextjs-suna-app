@@ -21,16 +21,23 @@
   --font-brand: "Roboto", var(--fd-font-family-sans);
 }
 
+/* The height of the bottom navigation on phones, the same as in Kaizen. */
+:root {
+  --suna-mobile-nav-height: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+
 @layer base {
   * {
     border-color: var(--fd-color-border);
   }
   html {
     min-height: 100%;
-    scrollbar-gutter: stable;
   }
   html:has(dialog[open]) {
     overflow: hidden;
+  }
+  a[href] {
+    cursor: default;
   }
   body {
     min-height: 100dvh;

@@ -3,6 +3,7 @@
 import { ChevronsUpDown, Check } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { ControlTooltip } from "@/components/shared/control-tooltip/control-tooltip";
 import { Button } from "@fradelli/ui/button";
 import {
   Sheet,
@@ -33,48 +34,23 @@ function ContextSwitcher({ contexts }: ContextSwitcherProps) {
     admin: t("adminGroup"),
   };
 
-  if (!currentContext) {
+  if (!currentContext || contexts.length === 1) {
     return null;
-  }
-
-  if (contexts.length === 1) {
-    return (
-      <div
-        className={contextSwitcherStyles.singleContainer}
-        data-context-switcher="single"
-      >
-        <span className={contextSwitcherStyles.singleEyebrow}>
-          {t("currentContext")}
-        </span>
-        <strong className={contextSwitcherStyles.singleLabel}>
-          {currentContext.label}
-        </strong>
-      </div>
-    );
   }
 
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className={contextSwitcherStyles.trigger}
-          aria-label={t("triggerLabel", { context: currentContext.label })}
-        >
-          <span className={contextSwitcherStyles.triggerText}>
-            <span className={contextSwitcherStyles.triggerEyebrow}>
-              {t("currentContext")}
-            </span>
-            <strong className={contextSwitcherStyles.triggerLabel}>
-              {currentContext.label}
-            </strong>
-          </span>
-          <ChevronsUpDown
-            className={contextSwitcherStyles.triggerIcon}
-            aria-hidden="true"
-          />
-        </Button>
+        <ControlTooltip label={t("title")}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={t("triggerLabel", { context: currentContext.label })}
+          >
+            <ChevronsUpDown size={14} aria-hidden="true" />
+          </Button>
+        </ControlTooltip>
       </SheetTrigger>
       <SheetContent
         closeLabel={commonT("close")}

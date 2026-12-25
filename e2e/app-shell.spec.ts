@@ -25,98 +25,89 @@ test("navigates from the public shell to sign-in", async ({
   ).toBeVisible();
 });
 
-test("uses the Player bottom navigation on compact viewports", async ({
+test("moves the Player navigation from the header to the bottom bar on phones", async ({
   authApi,
   page,
 }) => {
   authApi.setSession(e2eAuthSession);
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/app");
 
-  const compactNavigation = page.locator(
-    '[data-navigation-presentation="bottom"]',
-  );
-  const adaptiveNavigation = page.locator(
-    '[data-navigation-presentation="adaptive"]',
+  const navigation = page.getByRole("navigation", { name: "Navegação Player" });
+  const header = page.locator("header").first();
+
+  await expect(navigation).toBeVisible();
+  const desktopNavigation = (await navigation.boundingBox())!;
+  const desktopHeader = (await header.boundingBox())!;
+  expect(desktopHeader.height).toBe(77);
+  expect(desktopNavigation.y + desktopNavigation.height).toBeLessThan(
+    desktopHeader.height,
   );
 
-  await expect(compactNavigation).toBeVisible();
-  await expect(adaptiveNavigation).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const phoneNavigation = (await navigation.boundingBox())!;
+  expect((await header.boundingBox())!.height).toBe(61);
+  expect(phoneNavigation).toEqual({ x: 0, y: 780, width: 390, height: 64 });
+
   await expect(
-    compactNavigation.getByRole("link", { name: "Início" }),
+    navigation.getByRole("link", { name: "Início" }),
   ).toHaveAttribute("aria-current", "page");
-
-  await compactNavigation.getByRole("link", { name: "Reservas" }).click();
-
+  await navigation.getByRole("link", { name: "Reservas" }).click();
   await expect(page).toHaveURL(/\/app\/reservations$/);
   await expect(
-    compactNavigation.getByRole("link", { name: "Reservas" }),
+    navigation.getByRole("link", { name: "Reservas" }),
   ).toHaveAttribute("aria-current", "page");
 });
 
-test("adapts Player navigation from rail to labeled sidebar", async ({
+test("reaches every Organization destination by keyboard on a small phone", async ({
   authApi,
   page,
 }) => {
   authApi.setSession(e2eAuthSession);
-  await page.setViewportSize({ width: 768, height: 900 });
-  await page.goto("/app/open-matches");
-
-  const adaptiveNavigation = page.locator(
-    '[data-navigation-presentation="adaptive"]',
-  );
-  const matchesLabel = adaptiveNavigation
-    .getByRole("link", { name: "Partidas" })
-    .locator("span");
-
-  await expect(adaptiveNavigation).toBeVisible();
-  await expect(
-    page.locator('[data-navigation-presentation="bottom"]'),
-  ).toBeHidden();
-  expect(
-    await matchesLabel.evaluate(
-      (element) => element.getBoundingClientRect().width,
-    ),
-  ).toBeLessThanOrEqual(1);
-
-  await page.setViewportSize({ width: 1440, height: 900 });
-
-  await expect(matchesLabel).toBeVisible();
-  expect(
-    await matchesLabel.evaluate(
-      (element) => element.getBoundingClientRect().width,
-    ),
-  ).toBeGreaterThan(20);
-  await expect(
-    adaptiveNavigation.getByRole("link", { name: "Partidas" }),
-  ).toHaveAttribute("aria-current", "page");
-});
-
-test("opens and closes the Organization compact drawer with focus return", async ({
-  authApi,
-  page,
-}) => {
-  authApi.setSession(e2eAuthSession);
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/organizations/arena-sul");
 
-  const menuButton = page.getByRole("button", {
-    name: "Abrir navegação da organização",
-  });
+  const links = page
+    .getByRole("navigation", { name: "Navegação da organização" })
+    .getByRole("link");
+  await expect(links).toHaveCount(7);
+  await links.first().focus();
 
-  await menuButton.click();
+  for (const name of [
+    "Painel",
+    "Agenda",
+    "Reservas",
+    "Quadras",
+    "Disponibilidade",
+    "Pagamentos",
+    "Perfil da organização",
+  ]) {
+    const link = links.and(page.getByRole("link", { name, exact: true }));
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Tab");
+  }
+});
+
+test("opens the account menu, returns the focus, and names icon links on hover", async ({
+  authApi,
+  page,
+}) => {
+  authApi.setSession(e2eAuthSession);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/organizations/arena-sul");
+
+  const trigger = page.getByRole("button", { name: /menu da conta/i });
+  await trigger.click();
+  await expect(page.getByText(/^Contexto atual: /)).toBeVisible();
   await expect(
-    page.getByRole("dialog").getByRole("link", { name: "Agenda" }),
+    page.getByRole("button", { name: "Sair da conta" }),
   ).toBeVisible();
-
   await page.keyboard.press("Escape");
-  await expect(menuButton).toBeFocused();
+  await expect(trigger).toBeFocused();
 
-  await menuButton.click();
-  await page.getByRole("dialog").getByRole("link", { name: "Agenda" }).click();
-
-  await expect(page).toHaveURL(/\/organizations\/arena-sul\/calendar$/);
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await page.getByRole("link", { name: "Agenda" }).hover();
+  await expect(page.getByText("Agenda", { exact: true })).toBeVisible();
 });
 
 test("selects the most specific Organization route on expanded viewports", async ({
@@ -134,16 +125,16 @@ test("selects the most specific Organization route on expanded viewports", async
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/organizations/arena-sul/calendar/configuration");
 
-  const adaptiveNavigation = page.locator(
-    '[data-navigation-presentation="adaptive"]',
-  );
+  const organizationNavigation = page.getByRole("navigation", {
+    name: "Navegação da organização",
+  });
 
-  await expect(adaptiveNavigation).toBeVisible();
+  await expect(organizationNavigation).toBeVisible();
   await expect(
-    adaptiveNavigation.getByRole("link", { name: "Disponibilidade" }),
+    organizationNavigation.getByRole("link", { name: "Disponibilidade" }),
   ).toHaveAttribute("aria-current", "page");
   await expect(
-    adaptiveNavigation.getByRole("link", { name: "Agenda" }),
+    organizationNavigation.getByRole("link", { name: "Agenda" }),
   ).not.toHaveAttribute("aria-current");
   expect(consoleErrors).toEqual([]);
 });

@@ -19,7 +19,7 @@ vi.mock("@/lib/auth/auth-session-provider", () => ({
 function renderPublicShell() {
   return renderWithI18n(
     <PublicShell>
-      <main>Conteúdo público</main>
+      <p>Conteúdo público</p>
     </PublicShell>,
   );
 }
@@ -46,7 +46,9 @@ describe("PublicShell", () => {
     expect(
       within(navigation).getByRole("link", { name: "Entrar" }),
     ).toHaveAttribute("href", "/sign-in");
-    expect(screen.getByText("Conteúdo público")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("main")).getByText("Conteúdo público"),
+    ).toBeInTheDocument();
   });
 
   it("shows the authenticated identity without inventing a context destination", () => {
