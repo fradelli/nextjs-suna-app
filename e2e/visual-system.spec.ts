@@ -129,7 +129,7 @@ test("preserves Card geometry and transparency opt-out on real screens", async (
 }) => {
   await page.goto("/");
   const cards = page.locator('[data-slot="card"]');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(3);
   const geometry = await cards.evaluateAll((elements) =>
     elements.map((element) => {
       const styles = getComputedStyle(element);

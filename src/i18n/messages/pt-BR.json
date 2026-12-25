@@ -439,24 +439,7 @@
         "label": "Operar a agenda"
       }
     },
-    "cardDescription": "Navegação responsiva e componentes acessíveis para cada contexto.",
-    "cardStatus": "Experiência consistente",
-    "cardTitle": "Pronta para evoluir",
     "description": "Descubra espaços, organize sua próxima partida e acompanhe suas reservas sem perder o ritmo.",
-    "signals": {
-      "backend": {
-        "label": "Backend",
-        "value": "A API Nest permanece como fonte de verdade"
-      },
-      "frontend": {
-        "label": "Frontend",
-        "value": "Next.js com shells adaptáveis por contexto"
-      },
-      "mvp": {
-        "label": "Foco do MVP",
-        "value": "Quadras, reservas e partidas abertas"
-      }
-    },
     "title": "Encontre quadras, partidas e gente para jogar."
   },
   "SignIn": {
