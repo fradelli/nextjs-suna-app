@@ -19,16 +19,4 @@ const PUBLIC_HOME_ACTIONS = [
   },
 ] as const;
 
-const PUBLIC_HOME_SIGNALS = [
-  {
-    id: "mvp",
-  },
-  {
-    id: "backend",
-  },
-  {
-    id: "frontend",
-  },
-] as const;
-
-export { PUBLIC_HOME_ACTIONS, PUBLIC_HOME_SIGNALS };
+export { PUBLIC_HOME_ACTIONS };
