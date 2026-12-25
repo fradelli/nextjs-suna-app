@@ -101,6 +101,7 @@ function MagicLinkCallbackScreen() {
           announcement="polite"
           description={t(`${state}.description`)}
           headingLevel={1}
+          layout="page"
           title={t(`${state}.title`)}
         />
       </LoadingRegion>
@@ -115,6 +116,7 @@ function MagicLinkCallbackScreen() {
       announcement={state === "forbidden" ? "assertive" : "polite"}
       description={t(`${state}.description`)}
       headingLevel={1}
+      layout="page"
       title={t(`${state}.title`)}
       primaryAction={
         canRetry ? (

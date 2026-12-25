@@ -44,6 +44,23 @@
   }
 }
 
+/*
+ * The interface has no motion, as in Kaizen. Dialogs and the pulse of a running
+ * activity stay animated; the package stops both under prefers-reduced-motion.
+ */
+html.suna-static-motion,
+html.suna-static-motion
+  *:not([data-slot="status-indicator"][data-pulse="true"]):not(
+    [data-slot="dialog-content"]
+  ):not([data-slot="alert-dialog-content"]),
+html.suna-static-motion *::before,
+html.suna-static-motion *::after,
+html.suna-static-motion dialog::backdrop {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
+}
+
 @layer components {
   .brand-mark-expressive {
     filter: drop-shadow(0 0 0.9rem var(--sandicts-brand-glow));

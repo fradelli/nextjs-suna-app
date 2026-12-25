@@ -10,23 +10,37 @@ import {
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller } from "react-hook-form";
-import { BrandLockup } from "@/components/shared/brand";
+import { AppShellFrame } from "@/components/shared/app-shell/frame/app-shell-frame";
+import { BrandLockup, brandHeaderClassName } from "@/components/shared/brand";
+import { ConfirmDialog } from "@/components/shared/confirm-dialog/confirm-dialog";
+import {
+  PageHeader,
+  PageTitle,
+} from "@/components/shared/page-header/page-header";
+import { PageLayout } from "@/components/shared/page-layout/page-layout";
+import { LoadError } from "@/components/shared/route-error/route-error";
+import { SectionHeader } from "@/components/shared/section-header/section-header";
 import { LoadingRegion } from "@fradelli/ui/loading-region";
 import { PageState } from "@/components/shared/page-state/page-state";
 import { PendingButton } from "@fradelli/ui/pending-button";
-import { Alert, AlertDescription, AlertTitle } from "@fradelli/ui/alert";
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@fradelli/ui/alert";
 import { Button } from "@fradelli/ui/button";
-import { Card, CardContent, CardHeader } from "@fradelli/ui/card";
+import { Badge } from "@fradelli/ui/badge";
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldLabel,
   FieldLegend,
   FieldSet,
 } from "@fradelli/ui/field";
 import { Input } from "@fradelli/ui/input";
 import { Skeleton } from "@fradelli/ui/skeleton";
-import { ExitConfirmationDialog } from "./components/exit-confirmation-dialog";
 import { PrototypeScenarioController } from "./components/prototype-scenario-controller";
 import { SelectionCardRadioGroup } from "./components/selection-card-radio-group";
 import { SportCatalogSearch } from "./components/sport-catalog-search";
@@ -60,12 +74,12 @@ function OnboardingLoadingState() {
     >
       <div className={prototypeStyles.skeletonBlock}>
         <Skeleton className="h-6 w-32" />
-        <Skeleton className="h-11 w-full" />
+        <Skeleton className="h-7 w-full" />
         <Skeleton className="h-4 w-3/4" />
       </div>
       <div className={prototypeStyles.skeletonBlock}>
         <Skeleton className="h-5 w-48" />
-        <div className={prototypeStyles.skeletonGrid}>
+        <div className={prototypeStyles.radioGrid}>
           {Array.from({ length: 3 }, (_, index) => (
             <Skeleton key={index} className="h-20 w-full" />
           ))}
@@ -73,7 +87,7 @@ function OnboardingLoadingState() {
       </div>
       <div className={prototypeStyles.skeletonBlock}>
         <Skeleton className="h-5 w-56" />
-        <div className={prototypeStyles.skeletonLevelGrid}>
+        <div className={prototypeStyles.levelGrid}>
           {Array.from({ length: 4 }, (_, index) => (
             <Skeleton key={index} className="h-32 w-full" />
           ))}
@@ -125,46 +139,28 @@ function FeedbackAlert({
       <AlertTitle>{t(`feedback.${feedback.kind}.title`)}</AlertTitle>
       <AlertDescription>
         <p>{t(`feedback.${feedback.kind}.description`)}</p>
-        {feedback.kind === "knownFailure" || feedback.kind === "rateLimit" ? (
-          <div className={prototypeStyles.alertActions}>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="min-h-11"
-              onClick={onClear}
-            >
-              {t("actions.retry")}
-            </Button>
-          </div>
-        ) : null}
-        {feedback.kind === "unknownOutcome" ? (
-          <div className={prototypeStyles.alertActions}>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="min-h-11"
-              onClick={onVerify}
-            >
-              {t("actions.verifyProfile")}
-            </Button>
-          </div>
-        ) : null}
-        {feedback.kind === "conflict" ? (
-          <div className={prototypeStyles.alertActions}>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="min-h-11"
-              onClick={onReload}
-            >
-              {t("actions.reloadProfile")}
-            </Button>
-          </div>
-        ) : null}
       </AlertDescription>
+      {feedback.kind === "knownFailure" || feedback.kind === "rateLimit" ? (
+        <AlertAction className={prototypeStyles.alertActions}>
+          <Button type="button" variant="outline" onClick={onClear}>
+            {t("actions.retry")}
+          </Button>
+        </AlertAction>
+      ) : null}
+      {feedback.kind === "unknownOutcome" ? (
+        <AlertAction className={prototypeStyles.alertActions}>
+          <Button type="button" variant="outline" onClick={onVerify}>
+            {t("actions.verifyProfile")}
+          </Button>
+        </AlertAction>
+      ) : null}
+      {feedback.kind === "conflict" ? (
+        <AlertAction className={prototypeStyles.alertActions}>
+          <Button type="button" variant="outline" onClick={onReload}>
+            {t("actions.reloadProfile")}
+          </Button>
+        </AlertAction>
+      ) : null}
     </Alert>
   );
 }
@@ -185,39 +181,35 @@ function RouteOutcomePanel({
 
   if (standalone) {
     return (
-      <Card className={prototypeStyles.outcome}>
-        <CardContent>
-          <PageState
-            headingLevel={2}
-            Icon={Icon}
-            eyebrow={t("routing.eyebrow")}
-            title={t(`routing.${outcome.kind}.title`)}
-            description={t(`routing.${outcome.kind}.description`)}
-            primaryAction={
-              onReturnToForm ? (
-                <Button type="button" size="lg" onClick={onReturnToForm}>
-                  {outcome.kind === "signIn"
-                    ? t("actions.signInAgain")
-                    : t("actions.returnToForm")}
-                </Button>
-              ) : undefined
-            }
-          />
-          <div className="mx-auto mb-6 max-w-xl px-5">
-            <div className={prototypeStyles.routeCard}>
-              <span>{t("routing.destinationLabel")}</span>
-              <code className={prototypeStyles.routeCode}>
-                {outcome.destination}
-              </code>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <div className={prototypeStyles.section}>
+        <PageState
+          headingLevel={2}
+          Icon={Icon}
+          eyebrow={<Badge variant="secondary">{t("routing.eyebrow")}</Badge>}
+          title={t(`routing.${outcome.kind}.title`)}
+          description={t(`routing.${outcome.kind}.description`)}
+          primaryAction={
+            onReturnToForm ? (
+              <Button type="button" onClick={onReturnToForm}>
+                {outcome.kind === "signIn"
+                  ? t("actions.signInAgain")
+                  : t("actions.returnToForm")}
+              </Button>
+            ) : undefined
+          }
+        />
+        <div className={prototypeStyles.note}>
+          {t("routing.destinationLabel")}
+          <code className={prototypeStyles.routeCode}>
+            {outcome.destination}
+          </code>
+        </div>
+      </div>
     );
   }
 
   return (
-    <div className={prototypeStyles.routeCard}>
+    <div className={prototypeStyles.note}>
       <span>{t(`routing.${outcome.kind}.compact`)}</span>
       <code className={prototypeStyles.routeCode}>{outcome.destination}</code>
     </div>
@@ -306,6 +298,12 @@ function PlayerProfileOnboardingPrototype() {
       interactiveFeedback.kind !== "info"
     ) {
       alertRef.current?.focus();
+      return;
+    }
+
+    // The message is above the fields, and the action stays at the end of the screen.
+    if (interactiveFeedback) {
+      alertRef.current?.scrollIntoView?.({ block: "center" });
     }
   }, [interactiveFeedback]);
 
@@ -363,72 +361,57 @@ function PlayerProfileOnboardingPrototype() {
   const levelErrorId = "onboarding-level-error";
 
   return (
-    <div className={prototypeStyles.page}>
-      <a href="#onboarding-content" className={prototypeStyles.skipLink}>
-        {t("common.skipToContent")}
-      </a>
+    <AppShellFrame
+      brand={
+        <span className={brandHeaderClassName}>
+          <BrandLockup markSize={36} treatment="flat" />
+        </span>
+      }
+      controls={
+        <Button
+          ref={exitButtonRef}
+          type="button"
+          variant="ghost"
+          onClick={handleExit}
+        >
+          {t("actions.exit")}
+        </Button>
+      }
+    >
+      <PageLayout aria-labelledby="onboarding-title">
+        <PrototypeScenarioController
+          scenarioId={scenarioId}
+          onScenarioChange={changeScenario}
+        />
 
-      <header className={prototypeStyles.header}>
-        <div className={prototypeStyles.headerInner}>
-          <BrandLockup className={prototypeStyles.brand} markSize={36} />
-          <Button
-            ref={exitButtonRef}
-            type="button"
-            variant="ghost"
-            size="lg"
-            onClick={handleExit}
-          >
-            {t("actions.exit")}
-          </Button>
-        </div>
-      </header>
+        <p className="sr-only" role="status" aria-live="polite">
+          {scenarioAnnouncement}
+        </p>
 
-      <PrototypeScenarioController
-        scenarioId={scenarioId}
-        onScenarioChange={changeScenario}
-      />
-
-      <p className="sr-only" role="status" aria-live="polite">
-        {scenarioAnnouncement}
-      </p>
-
-      <main id="onboarding-content" className={prototypeStyles.main}>
-        <div>
-          <p className={prototypeStyles.eyebrow}>{t("page.eyebrow")}</p>
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className={`${prototypeStyles.title} ${prototypeStyles.pageHeading}`}
-          >
-            {t("page.title")}
-          </h1>
-          <p className={prototypeStyles.description}>{t("page.description")}</p>
-          <p className={prototypeStyles.requiredNote}>
-            {t("page.requiredNote")}
-          </p>
-        </div>
+        <PageHeader
+          title={
+            <PageTitle ref={headingRef} id="onboarding-title">
+              {t("page.title")}
+            </PageTitle>
+          }
+          description={`${t("page.description")} ${t("page.requiredNote")}`}
+        />
 
         {scenarioId === "initialLoading" ? <OnboardingLoadingState /> : null}
 
         {scenarioId === "profileReadFailure" ? (
-          <Card className={prototypeStyles.outcome}>
-            <CardContent>
-              <PageState
-                headingLevel={2}
-                Icon={CircleAlert}
-                title={t("states.profileReadFailureTitle")}
-                description={t("states.profileReadFailure")}
-                primaryAction={
-                  <Button
-                    type="button"
-                    onClick={() => changeScenario("defaultEmpty")}
-                  >
-                    {t("actions.retry")}
-                  </Button>
-                }
-              />
-            </CardContent>
-          </Card>
+          <LoadError
+            title={t("states.profileReadFailureTitle")}
+            description={t("states.profileReadFailure")}
+            actions={
+              <Button
+                type="button"
+                onClick={() => changeScenario("defaultEmpty")}
+              >
+                {t("actions.retry")}
+              </Button>
+            }
+          />
         ) : null}
 
         {scenarioId === "expiredSession" ? (
@@ -450,301 +433,267 @@ function PlayerProfileOnboardingPrototype() {
         {!isStandaloneOutcome &&
         scenarioId !== "initialLoading" &&
         scenarioId !== "profileReadFailure" ? (
-          <Card className={prototypeStyles.panel}>
-            <CardHeader className="sr-only">{t("form.title")}</CardHeader>
-            <CardContent className={prototypeStyles.panelContent}>
-              <form
-                noValidate
-                aria-busy={isSaving || undefined}
-                onSubmit={handleSubmit}
-              >
-                <div className="space-y-8">
-                  <section
-                    className={prototypeStyles.section}
-                    aria-labelledby="about-you-heading"
+          <form
+            noValidate
+            aria-busy={isSaving || undefined}
+            aria-label={t("form.title")}
+            className={prototypeStyles.form}
+            onSubmit={handleSubmit}
+          >
+            {feedback ? (
+              <FeedbackAlert
+                alertRef={alertRef}
+                feedback={feedback}
+                interactive={Boolean(interactiveFeedback)}
+                onClear={showInformationalFeedback}
+                onReload={loadConflictScenarioProfile}
+                onVerify={simulateSuccessfulProfileVerification}
+              />
+            ) : null}
+
+            {routeOutcome && !staticOutcome ? (
+              <RouteOutcomePanel outcome={routeOutcome} />
+            ) : null}
+
+            <section
+              className={prototypeStyles.section}
+              aria-labelledby="about-you-heading"
+            >
+              <SectionHeader
+                id="about-you-heading"
+                title={t("identification.title")}
+              />
+              <Field data-invalid={Boolean(errors.displayName)}>
+                <FieldLabel htmlFor="onboarding-display-name">
+                  {t("identification.displayNameLabel")}
+                </FieldLabel>
+                <Input
+                  {...form.register("displayName")}
+                  id="onboarding-display-name"
+                  required
+                  disabled={isSaving}
+                  aria-invalid={Boolean(errors.displayName)}
+                  aria-describedby={
+                    errors.displayName
+                      ? `${displayNameDescriptionId} ${displayNameErrorId}`
+                      : displayNameDescriptionId
+                  }
+                  autoComplete="name"
+                  placeholder={t("identification.displayNamePlaceholder")}
+                />
+                <FieldDescription id={displayNameDescriptionId}>
+                  {t("identification.displayNameHelp")}
+                </FieldDescription>
+                <FieldError
+                  id={displayNameErrorId}
+                  errors={[errors.displayName]}
+                />
+              </Field>
+            </section>
+
+            <section
+              className={prototypeStyles.section}
+              aria-labelledby="sport-profile-heading"
+            >
+              <SectionHeader
+                id="sport-profile-heading"
+                title={t("selectors.title")}
+                description={t("selectors.description")}
+              />
+
+              <Controller
+                name="mainSportId"
+                control={form.control}
+                render={({ field }) => (
+                  <FieldSet
+                    disabled={isSaving}
+                    aria-describedby={
+                      errors.mainSportId
+                        ? `${sportDescriptionId} ${sportErrorId}`
+                        : sportDescriptionId
+                    }
                   >
-                    <h2
-                      id="about-you-heading"
-                      className={prototypeStyles.sectionHeading}
-                    >
-                      {t("identification.title")}
-                    </h2>
-                    <Field data-invalid={Boolean(errors.displayName)}>
-                      <FieldLabel htmlFor="onboarding-display-name">
-                        {t("identification.displayNameLabel")}
-                      </FieldLabel>
-                      <Input
-                        {...form.register("displayName")}
-                        id="onboarding-display-name"
-                        className="h-11"
-                        required
+                    <FieldLegend>{t("selectors.sportLegend")}</FieldLegend>
+                    <FieldDescription id={sportDescriptionId}>
+                      {t("selectors.sportHelp")}
+                    </FieldDescription>
+
+                    {scenarioId === "sportsReadFailure" ? (
+                      <Alert variant="destructive">
+                        <CircleAlert aria-hidden="true" />
+                        <AlertTitle>
+                          {t("states.sportsReadFailureTitle")}
+                        </AlertTitle>
+                        <AlertDescription>
+                          {t("states.sportsReadFailure")}
+                        </AlertDescription>
+                        <AlertAction>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => changeScenario("defaultEmpty")}
+                          >
+                            {t("actions.retry")}
+                          </Button>
+                        </AlertAction>
+                      </Alert>
+                    ) : sports.length === 0 ? (
+                      <div className={prototypeStyles.note}>
+                        {t("states.emptySportCatalog")}
+                      </div>
+                    ) : sports.length >= 7 ? (
+                      <SportCatalogSearch
+                        key={scenarioId}
+                        {...field}
+                        triggerRef={field.ref}
+                        scenarioId={scenarioId}
+                        sports={sports}
+                        value={field.value}
+                        ariaDescribedBy={
+                          errors.mainSportId
+                            ? `${sportDescriptionId} ${sportErrorId}`
+                            : sportDescriptionId
+                        }
+                        ariaLabel={t("selectors.sportLegend")}
+                        ariaInvalid={Boolean(errors.mainSportId)}
+                        onValueChange={changeMainSportAndResetLevel}
+                      />
+                    ) : (
+                      <SelectionCardRadioGroup
+                        value={field.value}
+                        options={sports.map((sport) => ({
+                          id: sport.id,
+                          title: sport.name,
+                        }))}
+                        gridClassName={prototypeStyles.radioGrid}
+                        ariaDescribedBy={
+                          errors.mainSportId
+                            ? `${sportDescriptionId} ${sportErrorId}`
+                            : sportDescriptionId
+                        }
+                        ariaLabel={t("selectors.sportLegend")}
+                        ariaInvalid={Boolean(errors.mainSportId)}
                         disabled={isSaving}
-                        aria-invalid={Boolean(errors.displayName)}
-                        aria-describedby={
-                          errors.displayName
-                            ? `${displayNameDescriptionId} ${displayNameErrorId}`
-                            : displayNameDescriptionId
-                        }
-                        autoComplete="name"
-                        placeholder={t("identification.displayNamePlaceholder")}
+                        firstItemRef={field.ref}
+                        onBlur={field.onBlur}
+                        onValueChange={changeMainSportAndResetLevel}
                       />
-                      <FieldDescription id={displayNameDescriptionId}>
-                        {t("identification.displayNameHelp")}
-                      </FieldDescription>
-                      {errors.displayName?.message ? (
-                        <p
-                          id={displayNameErrorId}
-                          className={prototypeStyles.fieldError}
-                        >
-                          {errors.displayName.message}
-                        </p>
-                      ) : null}
-                    </Field>
-                  </section>
+                    )}
+                    <FieldError
+                      id={sportErrorId}
+                      errors={[errors.mainSportId]}
+                    />
+                  </FieldSet>
+                )}
+              />
 
-                  <section
-                    className={prototypeStyles.section}
-                    aria-labelledby="sport-profile-heading"
+              <Controller
+                name="mainSportLevelId"
+                control={form.control}
+                render={({ field }) => (
+                  <FieldSet
+                    disabled={!selectedSport || isSaving}
+                    aria-describedby={
+                      errors.mainSportLevelId
+                        ? `${levelDescriptionId} ${levelErrorId}`
+                        : levelDescriptionId
+                    }
                   >
-                    <div>
-                      <p className={prototypeStyles.eyebrow}>
-                        {t("selectors.eyebrow")}
-                      </p>
-                      <h2
-                        id="sport-profile-heading"
-                        className={`${prototypeStyles.sectionHeading} mt-1`}
-                      >
-                        {t("selectors.title")}
-                      </h2>
-                      <p className={prototypeStyles.sectionDescription}>
-                        {t("selectors.description")}
-                      </p>
-                    </div>
+                    <FieldLegend>
+                      {selectedSport
+                        ? t("selectors.levelLegend", {
+                            sport: selectedSport.name,
+                          })
+                        : t("selectors.levelLegendFallback")}
+                    </FieldLegend>
+                    <FieldDescription id={levelDescriptionId}>
+                      {selectedSport
+                        ? t("selectors.levelHelp")
+                        : t("selectors.levelDisabledHelp")}
+                    </FieldDescription>
 
-                    <Controller
-                      name="mainSportId"
-                      control={form.control}
-                      render={({ field }) => (
-                        <FieldSet
-                          disabled={isSaving}
-                          aria-describedby={
-                            errors.mainSportId
-                              ? `${sportDescriptionId} ${sportErrorId}`
-                              : sportDescriptionId
-                          }
-                        >
-                          <FieldLegend>
-                            {t("selectors.sportLegend")}
-                          </FieldLegend>
-                          <FieldDescription id={sportDescriptionId}>
-                            {t("selectors.sportHelp")}
-                          </FieldDescription>
-
-                          {scenarioId === "sportsReadFailure" ? (
-                            <Alert variant="destructive">
-                              <CircleAlert aria-hidden="true" />
-                              <AlertTitle>
-                                {t("states.sportsReadFailureTitle")}
-                              </AlertTitle>
-                              <AlertDescription>
-                                <p>{t("states.sportsReadFailure")}</p>
-                                <div className={prototypeStyles.alertActions}>
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="outline"
-                                    className="min-h-11"
-                                    onClick={() =>
-                                      changeScenario("defaultEmpty")
-                                    }
-                                  >
-                                    {t("actions.retry")}
-                                  </Button>
-                                </div>
-                              </AlertDescription>
-                            </Alert>
-                          ) : sports.length === 0 ? (
-                            <div className={prototypeStyles.inlineState}>
-                              {t("states.emptySportCatalog")}
-                            </div>
-                          ) : sports.length >= 7 ? (
-                            <SportCatalogSearch
-                              key={scenarioId}
-                              {...field}
-                              triggerRef={field.ref}
-                              scenarioId={scenarioId}
-                              sports={sports}
-                              value={field.value}
-                              ariaDescribedBy={
-                                errors.mainSportId
-                                  ? `${sportDescriptionId} ${sportErrorId}`
-                                  : sportDescriptionId
-                              }
-                              ariaLabel={t("selectors.sportLegend")}
-                              ariaInvalid={Boolean(errors.mainSportId)}
-                              onValueChange={changeMainSportAndResetLevel}
-                            />
-                          ) : (
-                            <SelectionCardRadioGroup
-                              value={field.value}
-                              options={sports.map((sport) => ({
-                                id: sport.id,
-                                title: sport.name,
-                              }))}
-                              gridClassName={prototypeStyles.radioGrid}
-                              ariaDescribedBy={
-                                errors.mainSportId
-                                  ? `${sportDescriptionId} ${sportErrorId}`
-                                  : sportDescriptionId
-                              }
-                              ariaLabel={t("selectors.sportLegend")}
-                              ariaInvalid={Boolean(errors.mainSportId)}
-                              disabled={isSaving}
-                              firstItemRef={field.ref}
-                              onBlur={field.onBlur}
-                              onValueChange={changeMainSportAndResetLevel}
-                            />
-                          )}
-                          {errors.mainSportId?.message ? (
-                            <p
-                              id={sportErrorId}
-                              className={prototypeStyles.fieldError}
-                            >
-                              {errors.mainSportId.message}
-                            </p>
-                          ) : null}
-                        </FieldSet>
-                      )}
-                    />
-
-                    <Controller
-                      name="mainSportLevelId"
-                      control={form.control}
-                      render={({ field }) => (
-                        <FieldSet
-                          disabled={!selectedSport || isSaving}
-                          aria-describedby={
-                            errors.mainSportLevelId
-                              ? `${levelDescriptionId} ${levelErrorId}`
-                              : levelDescriptionId
-                          }
-                        >
-                          <FieldLegend>
-                            {selectedSport
-                              ? t("selectors.levelLegend", {
-                                  sport: selectedSport.name,
-                                })
-                              : t("selectors.levelLegendFallback")}
-                          </FieldLegend>
-                          <FieldDescription id={levelDescriptionId}>
-                            {selectedSport
-                              ? t("selectors.levelHelp")
-                              : t("selectors.levelDisabledHelp")}
-                          </FieldDescription>
-
-                          {!selectedSport ? (
-                            <div className={prototypeStyles.disabledGroup}>
-                              {t("selectors.levelDisabledHelp")}
-                            </div>
-                          ) : levels.length === 0 ? (
-                            <div className={prototypeStyles.inlineState}>
-                              {t("states.emptyLevelScale")}
-                            </div>
-                          ) : (
-                            <SelectionCardRadioGroup
-                              value={field.value}
-                              options={levels.map((level) => ({
-                                id: level.id,
-                                title: level.name,
-                                friendlyName: level.friendlyName,
-                                description: level.description,
-                                accessibleLabel: `${level.name}. ${level.friendlyName}. ${level.description}`,
-                              }))}
-                              gridClassName={prototypeStyles.levelGrid}
-                              ariaDescribedBy={
-                                errors.mainSportLevelId
-                                  ? `${levelDescriptionId} ${levelErrorId}`
-                                  : levelDescriptionId
-                              }
-                              ariaLabel={t("selectors.levelLegend", {
-                                sport: selectedSport.name,
-                              })}
-                              ariaInvalid={Boolean(errors.mainSportLevelId)}
-                              disabled={isSaving}
-                              firstItemRef={field.ref}
-                              onBlur={field.onBlur}
-                              onValueChange={field.onChange}
-                            />
-                          )}
-                          {errors.mainSportLevelId?.message ? (
-                            <p
-                              id={levelErrorId}
-                              className={prototypeStyles.fieldError}
-                            >
-                              {errors.mainSportLevelId.message}
-                            </p>
-                          ) : null}
-                        </FieldSet>
-                      )}
-                    />
-                  </section>
-
-                  <div className={prototypeStyles.actionArea}>
-                    {feedback ? (
-                      <FeedbackAlert
-                        alertRef={alertRef}
-                        feedback={feedback}
-                        interactive={Boolean(interactiveFeedback)}
-                        onClear={showInformationalFeedback}
-                        onReload={loadConflictScenarioProfile}
-                        onVerify={simulateSuccessfulProfileVerification}
-                      />
-                    ) : null}
-
-                    {routeOutcome && !staticOutcome ? (
-                      <RouteOutcomePanel outcome={routeOutcome} />
-                    ) : null}
-
-                    <p
-                      className={prototypeStyles.groupErrorSummary}
-                      role="alert"
-                      aria-live="assertive"
-                    >
-                      {Object.keys(errors).length
-                        ? t("validation.summary")
-                        : ""}
-                    </p>
-
-                    <div className={prototypeStyles.actions}>
-                      <PendingButton
-                        type="submit"
-                        size="lg"
-                        className={prototypeStyles.primaryAction}
-                        pending={isSaving}
-                        pendingLabel={t("actions.saving")}
-                        disabled={
-                          sportsUnavailable ||
-                          (selectedSport ? levels.length === 0 : false)
+                    {!selectedSport ? (
+                      <div className={prototypeStyles.note}>
+                        {t("selectors.levelDisabledHelp")}
+                      </div>
+                    ) : levels.length === 0 ? (
+                      <div className={prototypeStyles.note}>
+                        {t("states.emptyLevelScale")}
+                      </div>
+                    ) : (
+                      <SelectionCardRadioGroup
+                        value={field.value}
+                        options={levels.map((level) => ({
+                          id: level.id,
+                          title: level.name,
+                          friendlyName: level.friendlyName,
+                          description: level.description,
+                          accessibleLabel: `${level.name}. ${level.friendlyName}. ${level.description}`,
+                        }))}
+                        gridClassName={prototypeStyles.levelGrid}
+                        ariaDescribedBy={
+                          errors.mainSportLevelId
+                            ? `${levelDescriptionId} ${levelErrorId}`
+                            : levelDescriptionId
                         }
-                      >
-                        {t("actions.continue")}
-                      </PendingButton>
-                    </div>
-                  </div>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-        ) : null}
-      </main>
+                        ariaLabel={t("selectors.levelLegend", {
+                          sport: selectedSport.name,
+                        })}
+                        ariaInvalid={Boolean(errors.mainSportLevelId)}
+                        disabled={isSaving}
+                        firstItemRef={field.ref}
+                        onBlur={field.onBlur}
+                        onValueChange={field.onChange}
+                      />
+                    )}
+                    <FieldError
+                      id={levelErrorId}
+                      errors={[errors.mainSportLevelId]}
+                    />
+                  </FieldSet>
+                )}
+              />
+            </section>
 
-      <ExitConfirmationDialog
-        open={exitDialogOpen}
-        returnFocusRef={exitButtonRef}
-        onOpenChange={setExitDialogOpen}
-        onConfirm={confirmExit}
-      />
-    </div>
+            <p
+              className={prototypeStyles.groupErrorSummary}
+              role="alert"
+              aria-live="assertive"
+            >
+              {Object.keys(errors).length ? t("validation.summary") : ""}
+            </p>
+
+            <div className={prototypeStyles.actions}>
+              <PendingButton
+                type="submit"
+                tone="start"
+                pending={isSaving}
+                pendingLabel={t("actions.saving")}
+                disabled={
+                  sportsUnavailable ||
+                  (selectedSport ? levels.length === 0 : false)
+                }
+              >
+                {t("actions.continue")}
+              </PendingButton>
+            </div>
+          </form>
+        ) : null}
+      </PageLayout>
+
+      {exitDialogOpen ? (
+        <ConfirmDialog
+          title={t("exitConfirmation.title")}
+          description={t("exitConfirmation.description")}
+          cancelLabel={t("exitConfirmation.safeAction")}
+          confirmLabel={t("exitConfirmation.discardAction")}
+          tone="danger"
+          restoreFocusRef={exitButtonRef}
+          onClose={() => setExitDialogOpen(false)}
+          onConfirm={confirmExit}
+        />
+      ) : null}
+    </AppShellFrame>
   );
 }
 

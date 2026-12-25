@@ -85,7 +85,7 @@ describe("PlayerProfileOnboardingPrototype", () => {
     await user.click(exitButton);
 
     expect(
-      screen.getByRole("alertdialog", {
+      screen.getByRole("dialog", {
         name: "Sair sem concluir o perfil?",
       }),
     ).toBeVisible();

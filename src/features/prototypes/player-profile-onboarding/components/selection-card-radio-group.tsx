@@ -2,7 +2,6 @@
 
 import { CircleCheck, Circle } from "lucide-react";
 import { RadioGroup } from "@fradelli/ui/radio-group";
-import { cn } from "@fradelli/ui/cn";
 import { prototypeStyles } from "../player-profile-onboarding-prototype.styles";
 
 type SelectionCardOption = Readonly<{
@@ -57,16 +56,16 @@ function SelectionCardRadioGroup({
           ref={index === 0 ? firstItemRef : undefined}
           value={option.id}
           aria-label={option.accessibleLabel}
-          className={cn(prototypeStyles.radioCard, "group/choice")}
+          className={prototypeStyles.radioCard}
         >
           <span className={prototypeStyles.radioIndicator}>
             <Circle
-              className="size-5 group-data-[state=checked]/choice:hidden"
+              className="group-data-[state=checked]/choice:hidden"
               aria-hidden="true"
             />
             <RadioGroup.Indicator>
               <CircleCheck
-                className="hidden size-5 group-data-[state=checked]/choice:block"
+                className="hidden group-data-[state=checked]/choice:block"
                 aria-hidden="true"
               />
             </RadioGroup.Indicator>
@@ -75,7 +74,7 @@ function SelectionCardRadioGroup({
             <span className={prototypeStyles.radioTitleRow}>
               <span className={prototypeStyles.radioTitle}>{option.title}</span>
               {option.friendlyName ? (
-                <span className={prototypeStyles.radioFriendly}>
+                <span className={prototypeStyles.secondaryText}>
                   {option.friendlyName}
                 </span>
               ) : null}

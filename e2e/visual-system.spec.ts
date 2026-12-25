@@ -144,11 +144,14 @@ test("preserves Card geometry and transparency opt-out on real screens", async (
     expect(card.padding).toBe(card.size === "sm" ? "16px" : "24px");
     expect(card.radius).toBe("12px");
   }
+  await page.goto("/sign-in");
+  const glassCard = page.locator('[data-slot="card"]').first();
+  await expect(glassCard).toBeVisible();
   await page.evaluate(() =>
     document.documentElement.setAttribute("data-fd-transparency", "reduce"),
   );
-  await expect(cards.first()).toHaveCSS("backdrop-filter", "none");
-  await expect(cards.first()).toHaveCSS("background-color", "rgb(20, 20, 22)");
+  await expect(glassCard).toHaveCSS("backdrop-filter", "none");
+  await expect(glassCard).toHaveCSS("background-color", "rgb(20, 20, 22)");
 });
 
 const MIGRATED_ROUTES = [
@@ -220,9 +223,11 @@ test("reflows long content and preserves the safe action and focus in native con
     .getByRole("textbox", { name: "Nome de exibição" })
     .fill("Nome de exibição longo para validar o formulário");
   await page.getByRole("button", { name: "Sair", exact: true }).click();
-  const confirmation = page.getByRole("alertdialog");
+  const confirmation = page.getByRole("dialog");
   await expect(confirmation).toBeVisible();
-  const cancel = confirmation.locator("[data-alert-dialog-cancel]");
+  const cancel = confirmation.getByRole("button", {
+    name: "Continuar preenchendo",
+  });
   await expect(cancel).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(confirmation).toBeHidden();

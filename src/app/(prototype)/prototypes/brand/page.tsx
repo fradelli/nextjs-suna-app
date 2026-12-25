@@ -7,6 +7,11 @@ import {
   type BrandVariantId,
 } from "@/config/brand";
 import { BrandLockup, BrandMark, BrandName } from "@/components/shared/brand";
+import {
+  PageHeader,
+  PageTitle,
+} from "@/components/shared/page-header/page-header";
+import { PageLayout } from "@/components/shared/page-layout/page-layout";
 
 export const metadata: Metadata = {
   title: "Galeria da marca Suna",
@@ -27,18 +32,14 @@ function VariantSection({
   const isActive = variantId === activeBrandVariantId;
 
   return (
-    <Card
-      className=""
-      data-brand-gallery-variant={variantId}
-      data-brand-variant={variantId}
-    >
+    <Card data-brand-gallery-variant={variantId} data-brand-variant={variantId}>
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
         <div>
-          <p className="text-sm font-medium tracking-[0.12em] text-sandicts-brand uppercase">
+          <p className="fd-text-interface text-muted-foreground">
             {isActive ? "Variante ativa" : "Fixture de validação"}
           </p>
-          <h2 className="fd-text-section mt-2">{variant.id}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className="fd-text-card">{variant.id}</h2>
+          <p className="fd-text-interface mt-1 text-muted-foreground">
             Arte: {variant.artworkId} · Tratamento padrão:{" "}
             {variant.defaultTreatment}
           </p>
@@ -50,7 +51,7 @@ function VariantSection({
         />
       </header>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+      <div className="mt-6 grid gap-6">
         <article
           className="rounded-xl border border-border bg-background p-5 text-foreground"
           data-brand-gallery-surface="flat-dark"
@@ -157,26 +158,20 @@ export default function BrandGalleryPage() {
   const variantIds = Object.keys(brandVariants) as BrandVariantId[];
 
   return (
-    <main className="min-h-dvh px-4 py-8 text-foreground sm:px-6 sm:py-12">
-      <div className="mx-auto max-w-7xl">
-        <header className="max-w-3xl">
-          <p className="text-sm font-medium tracking-[0.12em] text-sandicts-brand uppercase">
-            KAN-145 · Brand system
-          </p>
-          <h1 className="fd-text-display mt-3">Galeria da marca Suna</h1>
-          <p className="mt-4 leading-7 text-muted-foreground">
-            A geometria abaixo é compartilhada por runtime, favicon, imagens
-            sociais e protótipos. A variante de celebração existe somente para
-            provar a propagação da configuração.
-          </p>
-        </header>
-
-        <div className="mt-10 grid gap-8">
-          {variantIds.map((variantId) => (
-            <VariantSection key={variantId} variantId={variantId} />
-          ))}
-        </div>
-      </div>
+    <main className="min-h-dvh p-4 text-foreground md:p-6">
+      <PageLayout aria-labelledby="brand-gallery-title">
+        <PageHeader
+          title={
+            <PageTitle id="brand-gallery-title">
+              Galeria da marca Suna
+            </PageTitle>
+          }
+          description="A geometria abaixo é compartilhada por runtime, favicon, imagens sociais e protótipos. A variante de celebração existe somente para provar a propagação da configuração."
+        />
+        {variantIds.map((variantId) => (
+          <VariantSection key={variantId} variantId={variantId} />
+        ))}
+      </PageLayout>
     </main>
   );
 }

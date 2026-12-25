@@ -241,7 +241,6 @@
     },
     "page": {
       "description": "Conte como você quer ser chamado e qual é o seu momento no esporte.",
-      "eyebrow": "Primeiros passos",
       "requiredNote": "Todos os campos são obrigatórios.",
       "title": "Complete seu perfil"
     },
@@ -391,7 +390,6 @@
     },
     "selectors": {
       "description": "Escolha seu esporte principal e conte como está seu jogo hoje.",
-      "eyebrow": "Seu perfil esportivo",
       "levelDisabledHelp": "Escolha primeiro seu esporte para ver os níveis.",
       "levelHelp": "É uma autoavaliação — escolha o momento que mais combina com você.",
       "levelLegend": "Em que nível está seu jogo no {sport}?",
@@ -441,9 +439,7 @@
         "label": "Operar a agenda"
       }
     },
-    "badge": "Esportes de areia em um só lugar",
     "cardDescription": "Navegação responsiva e componentes acessíveis para cada contexto.",
-    "cardEyebrow": "Fundação do aplicativo",
     "cardStatus": "Experiência consistente",
     "cardTitle": "Pronta para evoluir",
     "description": "Descubra espaços, organize sua próxima partida e acompanhe suas reservas sem perder o ritmo.",
@@ -473,7 +469,6 @@
       "session": "Sua sessão permanece protegida e pode ser retomada com segurança."
     },
     "description": "Use sua conta para acessar seu perfil e os contextos disponíveis na Suna.",
-    "eyebrow": "Sua conta Suna",
     "methods": {
       "divider": "ou continue por e-mail",
       "googleFailure": {
@@ -607,7 +602,6 @@
     },
     "surface": {
       "description": "Escolha uma forma segura de acessar sua conta.",
-      "eyebrow": "Acesso seguro",
       "title": "Entre na sua conta"
     },
     "title": "Entre para continuar"

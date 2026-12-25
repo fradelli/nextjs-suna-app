@@ -84,17 +84,13 @@ function SignInSessionSurface({ reason, returnTo }: SignInSessionSurfaceProps) {
       data-testid="sign-in-session-surface"
     >
       {showExpiredNotice && (
-        <Alert className={signInScreenStyles.sessionAlert} variant="warning">
+        <Alert variant="warning">
           <AlertTitle>{t("states.expired.title")}</AlertTitle>
           <AlertDescription>{t("states.expired.description")}</AlertDescription>
         </Alert>
       )}
       {showForbiddenNotice && (
-        <Alert
-          aria-live="polite"
-          className={signInScreenStyles.sessionAlert}
-          variant="destructive"
-        >
+        <Alert aria-live="polite" variant="destructive">
           <AlertTitle>{t("states.forbidden.title")}</AlertTitle>
           <AlertDescription>
             {t("states.forbidden.description")}

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { pageHeaderStyles } from "./page-header.styles";
 
 type PageHeaderProps = Readonly<{
@@ -13,7 +13,12 @@ type PageHeaderProps = Readonly<{
   actions?: ReactNode;
 }>;
 
-type PageTitleProps = Readonly<{ id: string; children: ReactNode }>;
+type PageTitleProps = Readonly<{
+  id: string;
+  children: ReactNode;
+  /** Lets the page move the focus to its title. */
+  ref?: Ref<HTMLHeadingElement>;
+}>;
 
 /** The top of a content page: way back, title, description, and page actions. */
 function PageHeader({
@@ -45,9 +50,14 @@ function PageHeader({
 }
 
 /** The page title, in the page title size; its `id` names the page region. */
-function PageTitle({ id, children }: PageTitleProps) {
+function PageTitle({ id, children, ref }: PageTitleProps) {
   return (
-    <h1 id={id} className={pageHeaderStyles.title}>
+    <h1
+      ref={ref}
+      id={id}
+      tabIndex={ref ? -1 : undefined}
+      className={pageHeaderStyles.title}
+    >
       {children}
     </h1>
   );
