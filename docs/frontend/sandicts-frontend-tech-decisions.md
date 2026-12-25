@@ -138,6 +138,8 @@ Reason:
 
 - this keeps the frontend aligned with the existing backend npm workflow while
   preserving independent frontend dependency ownership
+- npm is sufficient for the single-repository MVP frontend and avoids early
+  package-manager complexity
 
 ### Dependency Versions
 
@@ -161,8 +163,6 @@ These packages stay behind their newest release, so `npm outdated` lists them:
 | `eslint` | 9 | the `import`, `jsx-a11y`, and `react` plugins declare support only up to ESLint 9 |
 | `@types/node` | 24 | it follows the Node.js major of the runtime |
 | `@fontsource/roboto` | 5 | version 6.0.0 has no `.woff` file, and the image generator of the social preview does not read `.woff2` |
-- npm is sufficient for the single-repository MVP frontend and avoids early
-  package-manager complexity
 
 ### Framework
 
