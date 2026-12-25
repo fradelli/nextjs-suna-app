@@ -1,4 +1,4 @@
-import { ShieldCheckIcon } from "@phosphor-icons/react/ssr";
+import { ShieldCheck } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@fradelli/ui/alert";
 import { Card, CardContent, CardHeader } from "@fradelli/ui/card";
 import { publicHomeScreenStyles } from "../public-home-screen.styles";
@@ -22,14 +22,14 @@ function PublicHomeStatusCard({
             </p>
             <h2 className={publicHomeScreenStyles.statusCard.title}>{title}</h2>
           </div>
-          <ShieldCheckIcon
+          <ShieldCheck
             className={publicHomeScreenStyles.statusCard.icon}
             aria-hidden="true"
           />
         </CardHeader>
         <CardContent className={publicHomeScreenStyles.statusCard.content}>
           <Alert variant="success">
-            <ShieldCheckIcon aria-hidden="true" />
+            <ShieldCheck aria-hidden="true" />
             <AlertTitle>{status}</AlertTitle>
             <AlertDescription>{description}</AlertDescription>
           </Alert>

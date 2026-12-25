@@ -1,6 +1,6 @@
 "use client";
 
-import { UserCircleIcon } from "@phosphor-icons/react";
+import { CircleUserRound } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "@fradelli/ui/status-badge";
@@ -24,7 +24,7 @@ function PublicAuthAction() {
     return (
       <StatusBadge
         className={publicShellStyles.sessionBadge}
-        Icon={UserCircleIcon}
+        Icon={CircleUserRound}
         label={account.displayName ?? account.email}
         tone="success"
       />

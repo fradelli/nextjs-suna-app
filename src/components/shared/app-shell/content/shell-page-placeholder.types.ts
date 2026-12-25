@@ -1,10 +1,10 @@
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import type { LucideIcon } from "lucide-react";
 
 type ShellPagePlaceholderProps = Readonly<{
   eyebrow: string;
   title: string;
   description: string;
-  Icon: PhosphorIcon;
+  Icon: LucideIcon;
 }>;
 
 export type { ShellPagePlaceholderProps };

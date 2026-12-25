@@ -155,7 +155,7 @@ but those combinations do not create new product requirements.
 
 Non-loading state composition uses:
 
-1. optional Phosphor icon generated from the shared prototype manifest
+1. optional Lucide icon generated from the shared prototype manifest
 2. short state category label
 3. direct title
 4. one useful explanatory sentence
@@ -478,7 +478,7 @@ Recommended order:
 - Keep forbidden distinct from unauthenticated.
 - Treat privacy-safe not found as neutral.
 - Keep action loading inside the initiating control.
-- Generate local SVG symbols from the shared Phosphor prototype manifest.
+- Generate local SVG symbols from the shared Lucide prototype manifest.
 - Keep the prototype dependency-free and directly openable.
 - Split JavaScript into catalog, rendering, and orchestration boundaries instead
   of growing one prototype script.

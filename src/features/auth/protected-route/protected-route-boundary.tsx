@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  ArrowClockwiseIcon,
-  HouseIcon,
-  ShieldWarningIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+import { RotateCw, House, ShieldAlert, CircleAlert } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -138,11 +133,11 @@ function ProtectedRouteRecoverableState({
           ? t("rateLimited.description")
           : t("verificationFailed.description")
       }
-      Icon={WarningCircleIcon}
+      Icon={CircleAlert}
       tone="warning"
       primaryAction={
         <Button type="button" onClick={onRetry}>
-          <ArrowClockwiseIcon aria-hidden="true" />
+          <RotateCw aria-hidden="true" />
           {t("verificationFailed.action")}
         </Button>
       }
@@ -167,12 +162,12 @@ function ProtectedRouteUnavailableState({
           ? t("disabled.description")
           : t("unavailable.description")
       }
-      Icon={ShieldWarningIcon}
+      Icon={ShieldAlert}
       tone="destructive"
       primaryAction={
         lifecycle.reason === "disabled" ? undefined : (
           <Button type="button" onClick={onRetry}>
-            <ArrowClockwiseIcon aria-hidden="true" />
+            <RotateCw aria-hidden="true" />
             {t("unavailable.action")}
           </Button>
         )
@@ -188,7 +183,7 @@ function ProtectedRouteAccountForbiddenState() {
     <ProtectedRouteMinimalState
       title={t("forbidden.title")}
       description={t("forbidden.description")}
-      Icon={ShieldWarningIcon}
+      Icon={ShieldAlert}
       tone="destructive"
     />
   );
@@ -203,7 +198,7 @@ function ProtectedRouteResourceForbiddenState() {
       className={protectedRouteBoundaryStyles.shellPageState}
       description={protectedRouteT("forbidden.description")}
       headingLevel={1}
-      Icon={ShieldWarningIcon}
+      Icon={ShieldAlert}
       primaryAction={<PublicHomeAction label={signInT("publicAction")} />}
       title={protectedRouteT("forbidden.title")}
       tone="warning"
@@ -247,7 +242,7 @@ function PublicHomeAction({
   return (
     <Button asChild variant={outline ? "outline" : "default"}>
       <Link href={APP_ROUTES.public.home}>
-        <HouseIcon aria-hidden="true" />
+        <House aria-hidden="true" />
         {label}
       </Link>
     </Button>

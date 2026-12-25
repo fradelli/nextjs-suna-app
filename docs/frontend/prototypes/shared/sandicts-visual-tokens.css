@@ -1,6 +1,6 @@
 /* Generated from @fradelli/ui by scripts/sync-visual-system.mjs. Do not edit. */
 /*! tailwindcss v4.3.0 | MIT License | https://tailwindcss.com */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto:wght@500&display=swap");
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -1264,6 +1264,8 @@
   --destructive-foreground: var(--fd-color-status-destructive-foreground);
   --destructive-subtle: var(--fd-color-status-destructive-subtle);
   --destructive-border: var(--fd-color-status-destructive-border);
+  --font-ibm-plex-sans: "IBM Plex Sans";
+  --font-figtree: "Figtree";
   --font-sans-stack: var(--fd-font-family-sans);
   --font-heading-stack: var(--fd-font-family-sans);
   --font-brand-stack: "Roboto", var(--fd-font-family-sans);

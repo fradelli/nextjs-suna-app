@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Card } from "@fradelli/ui/card";
 import { publicHomeScreenStyles } from "../public-home-screen.styles";
@@ -21,7 +21,7 @@ function PublicHomeActionCard({
         </div>
         <div className={publicHomeScreenStyles.actionCard.headingRow}>
           <h2 className={publicHomeScreenStyles.actionCard.heading}>{label}</h2>
-          <ArrowRightIcon
+          <ArrowRight
             className={publicHomeScreenStyles.actionCard.arrow}
             aria-hidden="true"
           />

@@ -321,7 +321,7 @@ The production app-shell task must:
 - render compact, medium, and expanded navigation from the same semantic
   destination definitions
 - use Next.js links without breaking native browser behavior
-- use the canonical semantic visual tokens and Phosphor icons
+- use the canonical semantic visual tokens and Lucide icons
 - keep context switching separate from primary navigation
 - preserve public, Player, Organization, Academy, and Admin App boundaries
 - add focused component tests and Playwright coverage

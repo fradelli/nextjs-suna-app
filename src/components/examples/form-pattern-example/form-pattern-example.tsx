@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PendingButton } from "@fradelli/ui/pending-button";
 import { Alert, AlertDescription, AlertTitle } from "@fradelli/ui/alert";
@@ -78,7 +78,7 @@ function FormPatternExample({ onSubmit }: FormPatternExampleProps) {
 
         {errors.root?.server?.message && (
           <Alert role="alert" variant="destructive">
-            <WarningCircleIcon aria-hidden="true" />
+            <CircleAlert aria-hidden="true" />
             <AlertTitle>{t("submitErrorTitle")}</AlertTitle>
             <AlertDescription>{errors.root.server.message}</AlertDescription>
           </Alert>

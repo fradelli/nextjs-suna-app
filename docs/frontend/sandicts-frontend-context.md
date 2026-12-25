@@ -71,7 +71,7 @@ than importing or redrawing the mark.
 Decided stack:
 
 - Next.js App Router with TypeScript
-- shadcn/ui Radix Nova with Tailwind CSS and Phosphor Icons
+- shadcn/ui Radix Nova with Tailwind CSS and Lucide icons
 - TanStack Query for server state
 - Zod with React Hook Form for forms
 - OpenAPI client generated from the Nest Swagger contract

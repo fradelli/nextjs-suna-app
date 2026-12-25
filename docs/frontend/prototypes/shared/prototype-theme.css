@@ -40,6 +40,8 @@
   --destructive-foreground: var(--fd-color-status-destructive-foreground);
   --destructive-subtle: var(--fd-color-status-destructive-subtle);
   --destructive-border: var(--fd-color-status-destructive-border);
+  --font-ibm-plex-sans: "IBM Plex Sans";
+  --font-figtree: "Figtree";
   --font-sans-stack: var(--fd-font-family-sans);
   --font-heading-stack: var(--fd-font-family-sans);
   --font-brand-stack: "Roboto", var(--fd-font-family-sans);

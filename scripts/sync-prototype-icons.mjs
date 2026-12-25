@@ -28,7 +28,6 @@ function renderSymbol(iconId) {
   const markup = renderToStaticMarkup(
     createElement(Icon, {
       "aria-hidden": true,
-      weight: "regular",
     }),
   );
   const match = markup.match(
@@ -47,7 +46,7 @@ function renderSymbol(iconId) {
     .join("\n");
 
   return [
-    `      <symbol id="${iconId}" viewBox="${viewBox}">`,
+    `      <symbol id="${iconId}" viewBox="${viewBox}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">`,
     formattedContents,
     "      </symbol>",
   ].join("\n");
@@ -128,9 +127,9 @@ for (const consumer of prototypeIconConsumers) {
 
 if (checkOnly && outOfSync.length > 0) {
   console.error(
-    `Prototype Phosphor sprites are out of sync: ${outOfSync.join(", ")}. Run npm run visual-system:sync.`,
+    `Prototype Lucide sprites are out of sync: ${outOfSync.join(", ")}. Run npm run visual-system:sync.`,
   );
   process.exitCode = 1;
 } else if (checkOnly) {
-  console.log("Prototype Phosphor sprites are in sync.");
+  console.log("Prototype Lucide sprites are in sync.");
 }

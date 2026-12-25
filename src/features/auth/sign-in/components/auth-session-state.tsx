@@ -1,12 +1,12 @@
 "use client";
 
 import {
-  ArrowClockwiseIcon,
-  HouseIcon,
-  ShieldWarningIcon,
-  UserCircleCheckIcon,
-  WarningCircleIcon,
-} from "@phosphor-icons/react";
+  RotateCw,
+  House,
+  ShieldAlert,
+  UserRoundCheck,
+  CircleAlert,
+} from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { PageState } from "@/components/shared/page-state/page-state";
@@ -31,14 +31,14 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
       <PageState
         className={signInScreenStyles.pageState}
         headingLevel={2}
-        Icon={UserCircleCheckIcon}
+        Icon={UserRoundCheck}
         title={t("authenticated.title")}
         description={t("authenticated.description")}
         tone="success"
         primaryAction={
           <Button asChild>
             <Link href={APP_ROUTES.public.home}>
-              <HouseIcon aria-hidden="true" />
+              <House aria-hidden="true" />
               {t("authenticated.action")}
             </Link>
           </Button>
@@ -53,7 +53,7 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
         announcement="polite"
         className={signInScreenStyles.pageState}
         headingLevel={2}
-        Icon={WarningCircleIcon}
+        Icon={CircleAlert}
         title={t("verificationFailed.title")}
         description={
           lifecycle.reason === "rate-limited"
@@ -64,7 +64,7 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
         primaryAction={
           lifecycle.reason === "rate-limited" ? undefined : (
             <Button onClick={onRetry}>
-              <ArrowClockwiseIcon aria-hidden="true" />
+              <RotateCw aria-hidden="true" />
               {t("verificationFailed.action")}
             </Button>
           )
@@ -72,7 +72,7 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
         secondaryAction={
           <Button asChild variant="outline">
             <Link href={APP_ROUTES.public.home}>
-              <HouseIcon aria-hidden="true" />
+              <House aria-hidden="true" />
               {t("publicAction")}
             </Link>
           </Button>
@@ -86,7 +86,7 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
       announcement="polite"
       className={signInScreenStyles.pageState}
       headingLevel={2}
-      Icon={ShieldWarningIcon}
+      Icon={ShieldAlert}
       title={t("unavailable.title")}
       description={
         lifecycle.reason === "disabled"
@@ -97,7 +97,7 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
       primaryAction={
         lifecycle.reason === "disabled" ? undefined : (
           <Button onClick={onRetry}>
-            <ArrowClockwiseIcon aria-hidden="true" />
+            <RotateCw aria-hidden="true" />
             {t("unavailable.action")}
           </Button>
         )
@@ -105,7 +105,7 @@ function AuthSessionState({ lifecycle, onRetry }: AuthSessionStateProps) {
       secondaryAction={
         <Button asChild variant="outline">
           <Link href={APP_ROUTES.public.home}>
-            <HouseIcon aria-hidden="true" />
+            <House aria-hidden="true" />
             {t("publicAction")}
           </Link>
         </Button>

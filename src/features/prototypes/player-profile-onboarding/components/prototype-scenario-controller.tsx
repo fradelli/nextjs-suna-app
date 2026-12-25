@@ -1,6 +1,6 @@
 "use client";
 
-import { FlaskIcon } from "@phosphor-icons/react";
+import { FlaskConical } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PROTOTYPE_SCENARIOS } from "../player-profile-onboarding-prototype.constants";
 import { prototypeStyles } from "../player-profile-onboarding-prototype.styles";
@@ -43,7 +43,7 @@ function PrototypeScenarioController({
             id="prototype-controller-title"
             className={prototypeStyles.scenarioHeading}
           >
-            <FlaskIcon aria-hidden="true" />
+            <FlaskConical className="size-4" aria-hidden="true" />
             {t("controllerTitle")}
           </h2>
           <p className={prototypeStyles.scenarioDescription}>

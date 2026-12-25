@@ -11,7 +11,7 @@ scope: frontend, tokens, components, accessibility
 ## Source of truth
 
 The interface uses `@fradelli/ui@0.10.0`, with the same foundation as the
-portfolio: dark theme, Inter, light neutral primary and focus ring, semantic
+portfolio: dark theme, IBM Plex Sans and Figtree, light neutral primary and focus ring, semantic
 colors, and glass/solid surfaces. The adoption was authorized on 2026-10-19, and
 the update to 0.10.0 on 2026-12-24. The code and this document describe the
 current contract.
@@ -28,7 +28,8 @@ current contract.
 
 ## Typography, materials, and geometry
 
-The root loads Inter and defines `--font-inter`. Public roles:
+`src/app/fonts.ts` loads IBM Plex Sans for the interface and Figtree for the
+titles of cards, dialogs, and empty states, as Kaizen does. Public roles:
 `fd-text-display`, `fd-text-section`, `fd-text-card`, `fd-text-body`,
 `fd-text-interface`, and `fd-text-label`. Roboto is exclusive to the Suna wordmark.
 
@@ -107,7 +108,7 @@ mutations.
 
 ## Icon Direction
 
-Use `@phosphor-icons/react` as the interface icon set.
+Use `lucide-react` as the interface icon set, as Kaizen does.
 
 Rules:
 
@@ -116,13 +117,13 @@ Rules:
 - use `1.25rem` icons for default controls and navigation
 - use `1.5rem` icons for prominent landmarks
 - use approximately `2.5rem` to `3rem` icons in empty states
-- use canonical `*Icon` exports and the shared `Icon` / `IconProps` types
-- use regular weight by default; fill or bold may reinforce an already visible
-  selected state
+- import each icon by its canonical name and use the `LucideIcon` / `LucideProps` types
+- keep the default stroke; the selected state comes from the navigation tone of the
+  package
 - mark decorative icons with `aria-hidden="true"`
 - give icon-only controls an accessible name
 - pair status icons with text
-- do not use a Phosphor icon as the Suna logo
+- do not use a Lucide icon as the Suna logo
 - do not mix a second general-purpose icon set into MVP product UI
 
 ## Accessibility Baseline

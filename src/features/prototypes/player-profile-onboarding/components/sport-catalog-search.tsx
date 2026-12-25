@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  CaretDownIcon,
-  CheckIcon,
-  MagnifyingGlassIcon,
-} from "@phosphor-icons/react";
+import { ChevronDown, Check, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Popover } from "@fradelli/ui/popover";
 import {
@@ -114,10 +110,7 @@ function SearchPanel({
   return (
     <>
       <div className={prototypeStyles.searchField}>
-        <MagnifyingGlassIcon
-          className={prototypeStyles.searchIcon}
-          aria-hidden="true"
-        />
+        <Search className={prototypeStyles.searchIcon} aria-hidden="true" />
         <Input
           ref={inputRef}
           role="combobox"
@@ -157,7 +150,7 @@ function SearchPanel({
             >
               <span>{sport.name}</span>
               {sport.id === selectedSportId ? (
-                <CheckIcon weight="bold" aria-hidden="true" />
+                <Check className="size-4" aria-hidden="true" />
               ) : null}
             </button>
           ))}
@@ -238,7 +231,7 @@ function SportCatalogSearch({
       onBlur={onBlur}
     >
       <span>{selectedSport?.name ?? t("triggerPlaceholder")}</span>
-      <CaretDownIcon aria-hidden="true" />
+      <ChevronDown aria-hidden="true" />
     </Button>
   );
 

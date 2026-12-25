@@ -27,13 +27,13 @@ describe("visual-system residue rules", () => {
     ).toEqual([]);
   });
 
-  it("rejects active Lucide guidance", () => {
+  it("rejects active Phosphor guidance", () => {
     expect(
       inspectVisualSystemResidues(
         "docs/frontend/guide.md",
-        "Use local SVGs following Lucide direction in the prototype.",
+        "Build the prototype with Phosphor icons.",
       ),
-    ).toEqual([expect.objectContaining({ rule: "active-lucide-guidance" })]);
+    ).toEqual([expect.objectContaining({ rule: "active-phosphor-guidance" })]);
   });
 
   it("rejects legacy focus terminology", () => {
@@ -54,13 +54,13 @@ describe("visual-system residue rules", () => {
     ).toEqual([expect.objectContaining({ rule: "unicode-interface-icon" })]);
   });
 
-  it("rejects Lucide runtime dependencies", () => {
+  it("rejects Phosphor runtime dependencies", () => {
     expect(
       inspectVisualSystemResidues(
         "package.json",
-        '{"dependencies":{"lucide-react":"latest"}}',
+        '{"dependencies":{"@phosphor-icons/react":"latest"}}',
       ),
-    ).toEqual([expect.objectContaining({ rule: "runtime-lucide" })]);
+    ).toEqual([expect.objectContaining({ rule: "runtime-phosphor" })]);
   });
 
   it("allows raw values only in canonical generated brand files", () => {

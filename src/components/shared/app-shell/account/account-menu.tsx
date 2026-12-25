@@ -1,6 +1,6 @@
 "use client";
 
-import { SignOutIcon, UserCircleIcon } from "@phosphor-icons/react";
+import { LogOut, CircleUserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Popover } from "@fradelli/ui/popover";
 import { Button } from "@fradelli/ui/button";
@@ -40,7 +40,7 @@ function AuthenticatedAccountMenu({
           className={accountMenuStyles.trigger}
           aria-label={t("triggerLabel", { account: accountLabel })}
         >
-          <UserCircleIcon
+          <CircleUserRound
             className={accountMenuStyles.triggerIcon}
             aria-hidden="true"
           />
@@ -82,7 +82,7 @@ function AuthenticatedAccountMenu({
             pendingLabel={t("signingOut")}
             onClick={() => signOut.mutate()}
           >
-            <SignOutIcon data-icon="inline-start" aria-hidden="true" />
+            <LogOut data-icon="inline-start" aria-hidden="true" />
             {t("signOut")}
           </PendingButton>
         </Popover.Content>
