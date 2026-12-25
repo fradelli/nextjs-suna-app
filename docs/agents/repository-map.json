@@ -3,7 +3,7 @@
   "project": "suna",
   "prefix": "SU",
   "kind": "app",
-  "baseBranch": "developer",
+  "baseBranch": "develop",
   "install": "npm ci",
   "gates": [
     {
@@ -517,7 +517,7 @@
         ".github/workflows/cd-vercel-preview.yml",
         ".github/workflows/cd-vercel-production.yml"
       ],
-      "reason": "A push to staging or master deploys with these workflows to the public preview or production site."
+      "reason": "A push to develop or main deploys with these workflows to the public preview or production site."
     },
     {
       "paths": [

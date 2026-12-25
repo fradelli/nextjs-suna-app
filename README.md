@@ -271,10 +271,10 @@ from screens.
 
 ## CI
 
-Pull requests targeting `developer`, `staging`, or `master` run the GitHub
-Actions `CI PR` workflow. The same workflow is reusable by the deployment
-workflows so the exact post-merge SHA is validated before deployment without
-copying test commands into CD.
+Pull requests targeting `develop` or `main` run the GitHub Actions `CI PR`
+workflow. The same workflow is reusable by the deployment workflows so the exact
+post-merge SHA is validated before deployment without copying test commands into
+CD.
 
 The workflow uses Node.js from `.nvmrc`, npm cache keyed by `package-lock.json`,
 and validates:
@@ -317,17 +317,17 @@ Environment promotions use
 `.github/PULL_REQUEST_TEMPLATE/release-promotion.md`; dependency-security
 remediations use
 `.github/PULL_REQUEST_TEMPLATE/vulnerability-remediation.md`. Governance
-enforces `developer -> staging -> master`, the exact promotion title, the
-source commit, rollback evidence, and Preview evidence before Production.
+enforces `develop -> main`, the exact promotion title, the source commit,
+rollback evidence, and Preview evidence before Production.
 
 ## Deployment
 
 Vercel is the selected MVP frontend provider.
 
-- feature, fix, and `developer` pushes do not create deployments
-- a successful reusable CI run for a `staging` push creates a Vercel Preview
+- pushes to task branches do not create deployments
+- a successful reusable CI run for a `develop` push creates a Vercel Preview
   deployment and assigns `preview.sandicts.com.br`
-- a successful reusable CI run for a `master` push creates a Vercel Production
+- a successful reusable CI run for a `main` push creates a Vercel Production
   deployment for `sandicts.com.br`
 - GitHub Actions is the only CI/CD orchestrator; the Vercel Git integration and
   automatic Git deployments remain disabled
@@ -341,10 +341,11 @@ The deployment workflows are:
 .github/workflows/cd-vercel-production.yml
 ```
 
-Normal releases, security corrections, and recovery changes all enter through
-`developer` and follow the same protected-branch promotion order. A merge to
-`staging` deploys Preview; Production is promoted only after that exact release
-is validated and merged from `staging` to `master`.
+Normal releases, security corrections, and recovery changes enter through
+`develop`. A merge to `develop` deploys Preview; Production is promoted only
+after that exact release is validated and merged from `develop` to `main`. A
+hotfix branch may target `main` when `develop` holds changes that are not ready
+to release.
 
 Create GitHub Environments named `preview` and `production`. Store
 `VERCEL_TOKEN` as an environment secret, and configure `VERCEL_ORG_ID` and

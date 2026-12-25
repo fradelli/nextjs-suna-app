@@ -32,7 +32,7 @@ The environment model has three deployed runtime tiers:
 2. stable preview integration
 3. production
 
-Feature, fix, and `developer` pushes do not deploy. Stable preview and
+Pushes to task branches do not deploy. Stable preview and
 production are deployed only by GitHub Actions after the repository CI validates
 the exact post-merge SHA. Vercel's Git integration and automatic Git
 deployments are not used.
@@ -45,12 +45,12 @@ Google Identity Services.
 
 | Branch or source | Vercel environment | Purpose |
 | --- | --- | --- |
-| feature, fix, or `developer` | none | Code review, integration, and local execution only |
-| `staging` | Preview with a fixed custom domain | Stable full-stack integration |
-| `master` | Production | Public production release |
+| task branch | none | Code review and local execution only |
+| `develop` | Preview with a fixed custom domain | Integration and stable full-stack validation |
+| `main` | Production | Public production release |
 
-GitHub Actions remains the code quality and contract gate. `staging` and
-`master` deployment workflows call the existing CI as a reusable workflow, then
+GitHub Actions remains the code quality and contract gate. The `develop` and
+`main` deployment workflows call the existing CI as a reusable workflow, then
 check out and deploy the same `github.sha` only when all CI jobs succeed.
 
 CD uses pinned Vercel CLI `58.4.4` with `vercel pull`, `vercel build`, and
@@ -63,12 +63,12 @@ project's configured production domains.
 Deployment is automatic after the CD workflow files exist on the receiving
 branch:
 
-- a merge or direct push to `staging` starts `CD Vercel Preview`
-- a merge or direct push to `master` starts `CD Vercel Production`
+- a merge or direct push to `develop` starts `CD Vercel Preview`
+- a merge or direct push to `main` starts `CD Vercel Production`
 - the deployment job runs only after every reusable CI job succeeds
 - a failed or cancelled CI run creates no deployment
-- GitHub Environment branch policies allow `preview` only from `staging` and
-  `production` only from `master`
+- GitHub Environment branch policies allow `preview` only from `develop` and
+  `production` only from `main`
 - there is no `workflow_dispatch` trigger and no routine manual deploy step
 
 The workflows execute on GitHub-hosted runners. A developer does not need a
@@ -81,14 +81,13 @@ that branch.
 Protected branches accept only this forward path:
 
 ```text
-temporary task branch -> developer -> staging -> master
+temporary task branch -> develop -> main
 ```
 
 - feature, fix, security, and recovery code enters through a task-scoped
-  temporary branch targeting `developer`
-- `staging` accepts only a PR whose source is `developer`
-- `master` accepts only a PR whose source is `staging`
-- task branches are squashed into `developer`; protected-branch promotions use
+  temporary branch targeting `develop`
+- `main` accepts only a PR whose source is `develop` or a hotfix branch
+- task branches are squashed into `develop`; protected-branch promotions use
   merge commits so later releases keep the previous source commit as their
   merge base and do not repeat already promoted changes
 - promotion PRs use
@@ -101,12 +100,11 @@ temporary task branch -> developer -> staging -> master
 
 Use release type `standard` for normal batches and `security` when the release
 contains an isolated vulnerability remediation. A failed release is corrected
-on a task branch targeting `developer` and promoted forward again; never patch
-`staging` or `master` directly.
+on a task branch targeting `develop` and promoted forward again.
 
 For an active production incident, restore service by promoting the last
 healthy Vercel Production deployment. Then create the task-tracked revert or
-fix against `developer` and run the normal Preview and Production promotion
+fix against `develop` and run the normal Preview and Production promotion
 path so repository history and deployed state converge. DNS is rolled back only
 when the failed change modified the provider or custom-domain target.
 
@@ -212,6 +210,18 @@ Runtime validation enforces:
 - One Tap requires browser auth and a Google client ID
 - production Next.js builds cannot enable indexing for a non-production tier
 
+### Hotfix
+
+Use a hotfix only when production needs a fix and `develop` holds changes that
+are not ready to release.
+
+1. Cut `(claude|codex)/<task ID>-hotfix-<description>` from `main`, and open its
+   pull request against `main`.
+2. After the merge deploys production, open a pull request from `main` to
+   `develop`, so the next promotion keeps the fix.
+3. The ruleset of `develop` accepts only squash merges. The owner allows a merge
+   commit for this pull request and then restores the rule.
+
 ## Vercel Configuration Checklist
 
 - create or link the project manually with Vercel CLI
@@ -220,7 +230,7 @@ Runtime validation enforces:
 - set project root to `.` and Node.js to `24.x`
 - configure Preview and Production environment variables in Vercel
 - keep `preview.sandicts.com.br` assigned to the Preview environment for
-  `staging`, while the workflow moves its alias to the approved deployment
+  `develop`, while the workflow moves its alias to the approved deployment
 - keep all production and redirect domains on the Production project
 - create GitHub Environments `preview` and `production`
 - store `VERCEL_TOKEN` as an environment secret
@@ -228,8 +238,8 @@ Runtime validation enforces:
 - expose no production secrets to Preview
 - enable deployment protection where preview data or unfinished screens require it
 - keep automatic Vercel rollback available
-- restrict the GitHub `preview` environment to `staging`
-- restrict the GitHub `production` environment to `master`
+- restrict the GitHub `preview` environment to `develop`
+- restrict the GitHub `production` environment to `main`
 - add required reviewers only when a team access and production approval model
   is intentionally introduced
 
@@ -239,7 +249,7 @@ reviewed requirement cannot be expressed through the Vercel project settings or
 
 ## Validation
 
-Every `staging` deployment must:
+Every `develop` deployment must:
 
 - run only after all reusable CI jobs pass
 - check out and serve the exact post-merge SHA
@@ -247,7 +257,7 @@ Every `staging` deployment must:
 - emit `noindex`
 - avoid production data and secrets
 - assign `preview.sandicts.com.br` to the created deployment
-- leave feature, fix, and `developer` pushes without deployments
+- leave pushes to task branches without deployments
 
 Stable preview must validate:
 
@@ -276,6 +286,6 @@ observability, and rollback to the previous healthy deployment.
 
 - KAN-29 owns creation and configuration of the Vercel project
 - KAN-30 owns the API deployment target and real API origins
-- KAN-27 and KAN-28 own staging and production operational configuration
+- KAN-27 and KAN-28 own preview and production operational configuration
 - KAN-125 consumes the real production origin for SEO
 - Auth and E2E tasks own provider UI and end-to-end flow implementation

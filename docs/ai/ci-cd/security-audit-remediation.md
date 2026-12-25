@@ -39,12 +39,12 @@ exists on its base branch:
    `package-lock.json`.
 2. Create or reuse a dedicated security task in the playbook.
 3. Create a `claude/<task ID>-...` or `codex/<task ID>-...` branch from
-   `developer`.
+   `develop`.
 4. Remediate dependencies in a separate `chore(security)` commit and pull
    request.
 5. Keep the audit job and its `moderate` threshold blocking.
 6. Merge the security pull request before updating the blocked pull request
-   from `developer`.
+   from `develop`.
 7. Confirm the blocked pull request has no dependency remediation in its own
    diff.
 
