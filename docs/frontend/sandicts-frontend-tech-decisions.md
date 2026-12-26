@@ -845,13 +845,13 @@ Rules:
 - pull requests targeting `develop` or `main` run validation automatically
 - task branches use `(claude|codex)/SU-E00-T00-short-description`
 - install dependencies with `pnpm install --frozen-lockfile`
-- fail the workflow on lint, typecheck, tests, generated-contract drift, build,
-  or dependency audit failures
+- fail the workflow on lint, typecheck, formatting, tests, generated-contract
+  drift, build, or dependency audit failures
 
 Current jobs:
 
 - `Governance`: branch naming and pull request target validation
-- `Quality`: `pnpm lint` and `pnpm typecheck`
+- `Quality`: `pnpm lint`, `pnpm typecheck`, and `pnpm format:check`
 - `Test`: `pnpm test:ci`
 - `Contract`: `pnpm api:check`
 - `Build`: `pnpm build`

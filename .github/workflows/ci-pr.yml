@@ -279,6 +279,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Check formatting
+        run: pnpm format:check
+
   test:
     name: Test
     runs-on: ubuntu-latest

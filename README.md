@@ -155,6 +155,20 @@ Use `pnpm lint:fix` for safe ESLint fixes and `pnpm format` for mechanical
 formatting. Generated Orval output is excluded from linting and formatting
 because `pnpm api:generate` owns those files.
 
+### Pre-commit Hook
+
+Run `pnpm install --frozen-lockfile` in each Git worktree to activate the hook.
+On every commit it runs:
+
+1. ESLint with `--fix` and zero warnings, then Prettier, on the staged files
+   that `.lintstagedrc.json` selects.
+2. `pnpm typecheck` on the whole working tree, so an unstaged type error also
+   rejects the commit.
+
+Without installed dependencies the hook does not run, and CI remains the
+required gate. The [Git rules](CLAUDE.md#git-and-validation) apply when the hook
+rejects a commit.
+
 Use the `@/*` alias for stable imports from `src/*` when crossing folders. Keep
 sibling implementation and type imports relative.
 
@@ -282,6 +296,7 @@ validates:
 - branch name and pull request target branch
 - lint
 - TypeScript typecheck
+- Prettier formatting
 - Vitest unit, contract, component, and hook tests
 - generated API contract drift
 - production build
@@ -291,6 +306,7 @@ validates:
 pnpm install --frozen-lockfile
 pnpm lint
 pnpm typecheck
+pnpm format:check
 pnpm test:ci
 pnpm api:check
 pnpm build
