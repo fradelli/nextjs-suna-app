@@ -28,8 +28,4 @@ breaking a domain, session, cache, automation, or integration.
 
 ## Asset source
 
-The file `public/brand/suna-logo-source.png` is the official transparent logo,
-without lettering, received on October 22, 2026. The runtime and the social
-images use its pixels directly; `src/lib/brand/brand-artwork.ts` records only
-the transparent framing, without redrawing the geometry. The favicon is a
-synchronized copy of the same source through `pnpm brand:sync`.
+The public symbol, browser icons, and social images come from the [approved Suna brand guide](https://github.com/fradelli/playbook/blob/main/brands/suna/README.md). The [frontend brand system](./sandicts-brand-system.md) maps them to their runtime paths.

@@ -22,7 +22,7 @@ function BrandLink() {
       aria-label={t("brandHomeLabel")}
       data-brand-link=""
     >
-      <BrandLockup aria-hidden="true" markSize={36} treatment="flat" />
+      <BrandLockup aria-hidden="true" markSize={36} />
     </Link>
   );
 }

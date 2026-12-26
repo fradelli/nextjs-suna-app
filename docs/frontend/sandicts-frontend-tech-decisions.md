@@ -163,7 +163,6 @@ These packages stay behind their newest release, so `pnpm outdated` lists them:
 | `typescript` | 6 | `typescript-eslint` 8.77.0 accepts only versions below 6.1.0 |
 | `eslint` | 9 | the `import`, `jsx-a11y`, and `react` plugins declare support only up to ESLint 9 |
 | `@types/node` | 24 | it follows the Node.js major of the runtime |
-| `@fontsource/roboto` | 5 | version 6.0.0 has no `.woff` file, and the image generator of the social preview does not read `.woff2` |
 
 ### Framework
 

@@ -343,7 +343,7 @@ Needed decisions:
 Current direction from `sandicts-frontend-context.md`:
 
 - stylized `S` mark through the shared brand system
-- `SANDICTS` text in Roboto
+- `suna` text in Figtree
 - dark background
 - Stone/Amber semantic tokens with variant-driven brand aliases
 - energetic contrast

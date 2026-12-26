@@ -71,7 +71,7 @@ token.
 | KAN-81 expired-session decision | Session-expiry classification, copy, safe `returnTo`, and history behavior |
 | KAN-82 post-login routing decision | Provider-independent destination resolution after successful consumption |
 | KAN-144 visual foundation | shadcn preset, Stone/Amber tokens, IBM Plex Sans, Montserrat, Phosphor, radius, and shared static token artifact |
-| KAN-145 brand system | Canonical stylized `S`, Roboto brand name, variant registry, and generated shared asset |
+| KAN-145 brand system | Approved four-grain symbol, Figtree brand name, variant registry, and generated shared asset |
 | Backend OpenAPI | Request and consume HTTP status and error-code contract |
 | Generated Orval client | Typed frontend transport functions and error unions |
 
@@ -417,7 +417,7 @@ landscape, long Portuguese copy, and reflow equivalent to `200%` zoom.
 - Magic-link CSS uses semantic status tokens instead of retaining the old
   teal/amber hexadecimal or RGB values.
 - KAN-104 references the generated `public/sandicts-mark.svg` and renders
-  `SANDICTS` as text in Roboto without a local artwork copy.
+  `suna` as text in Figtree without a local artwork copy.
 
 ## Accessibility And Focus
 

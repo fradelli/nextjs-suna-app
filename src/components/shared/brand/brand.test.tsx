@@ -26,18 +26,20 @@ describe("brand primitives", () => {
     );
   });
 
-  it("renders the brand name as Roboto-backed text", () => {
+  it("renders the brand name as Figtree ExtraBold text", () => {
     render(<BrandName />);
 
-    expect(screen.getByText("suna")).toHaveClass("font-brand");
+    expect(screen.getByText("suna")).toHaveClass(
+      "font-brand",
+      "font-extrabold",
+    );
   });
 
-  it("supports stacked expressive fixture lockups without changing geometry", () => {
+  it("supports stacked fixture lockups without changing geometry", () => {
     render(
       <BrandLockup
         data-testid="fixture-lockup"
         orientation="stacked"
-        treatment="expressive"
         variantId="celebration-fixture"
       />,
     );
@@ -45,6 +47,5 @@ describe("brand primitives", () => {
 
     expect(lockup).toHaveAttribute("data-brand-variant", "celebration-fixture");
     expect(lockup).toHaveAttribute("data-brand-orientation", "stacked");
-    expect(lockup).toHaveAttribute("data-brand-treatment", "expressive");
   });
 });

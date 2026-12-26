@@ -22,7 +22,7 @@ function BrandName({
     <span
       {...props}
       className={cn(
-        "font-brand text-[0.92em] leading-none font-medium tracking-[0.04em] text-foreground",
+        "font-brand text-[0.92em] leading-none font-extrabold text-foreground",
         className,
       )}
       data-brand-name=""
