@@ -9,10 +9,10 @@ type BrandArtwork = Readonly<{
 const brandArtworks = {
   "suna-grains": {
     id: "suna-grains",
-    source: "/brand/suna-logo-source.png",
-    sourceHeight: 1254,
-    sourceWidth: 1254,
-    viewBox: "154 177 915 1001",
+    source: "/brand/suna-symbol.png",
+    sourceHeight: 512,
+    sourceWidth: 512,
+    viewBox: "93 99 326 313",
   },
 } as const satisfies Record<string, BrandArtwork>;
 

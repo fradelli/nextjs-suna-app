@@ -1,9 +1,5 @@
 import type { ComponentProps } from "react";
-import {
-  activeBrandVariantId,
-  getBrandVariant,
-  type BrandVariantId,
-} from "@/config/brand";
+import { activeBrandVariantId, type BrandVariantId } from "@/config/brand";
 import { cn } from "@fradelli/ui/cn";
 import { BrandMark } from "./brand-mark";
 import { BrandName } from "./brand-name";
@@ -12,7 +8,6 @@ type BrandLockupProps = ComponentProps<"span"> &
   Readonly<{
     markSize?: number;
     orientation?: "horizontal" | "stacked";
-    treatment?: "flat" | "expressive";
     variantId?: BrandVariantId;
   }>;
 
@@ -20,37 +15,24 @@ function BrandLockup({
   className,
   markSize = 36,
   orientation = "horizontal",
-  treatment,
+  style,
   variantId = activeBrandVariantId,
   ...props
 }: BrandLockupProps) {
-  const variant = getBrandVariant(variantId);
-  const resolvedTreatment = treatment ?? variant.defaultTreatment;
-
   return (
     <span
       {...props}
       className={cn(
-        "inline-flex text-sandicts-brand",
-        orientation === "horizontal"
-          ? "items-center gap-2.5"
-          : "flex-col items-center gap-3",
+        "inline-flex items-center text-sandicts-brand",
+        orientation === "stacked" && "flex-col",
         className,
       )}
       data-brand-lockup=""
       data-brand-orientation={orientation}
-      data-brand-treatment={resolvedTreatment}
+      style={{ gap: markSize / 4, ...style }}
       data-brand-variant={variantId}
     >
-      <BrandMark
-        className={
-          resolvedTreatment === "expressive"
-            ? "brand-mark-expressive"
-            : undefined
-        }
-        size={markSize}
-        variantId={variantId}
-      />
+      <BrandMark size={markSize} variantId={variantId} />
       <BrandName
         aria-hidden={props["aria-label"] ? true : undefined}
         variantId={variantId}

@@ -5,20 +5,11 @@
 @source "../../node_modules/@fradelli/ui/dist";
 @custom-variant dark (&:is(.dark *));
 
-/* Roboto belongs only to the Suna wordmark. Interface text uses the fonts of src/app/fonts.ts. */
-@font-face {
-  font-family: "Roboto";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url("/fonts/roboto-latin-500-normal.woff") format("woff");
-}
-
 @theme inline {
   --color-sandicts-brand: var(--sandicts-brand);
   --color-sandicts-brand-foreground: var(--sandicts-brand-foreground);
   --color-sandicts-brand-surface: var(--sandicts-brand-surface);
-  --font-brand: "Roboto", var(--fd-font-family-sans);
+  --font-brand: var(--font-figtree), var(--fd-font-family-sans);
 }
 
 /* The height of the bottom navigation on phones, the same as in Kaizen. */
@@ -59,10 +50,4 @@ html.suna-static-motion dialog::backdrop {
   animation: none !important;
   scroll-behavior: auto !important;
   transition: none !important;
-}
-
-@layer components {
-  .brand-mark-expressive {
-    filter: drop-shadow(0 0 0.9rem var(--sandicts-brand-glow));
-  }
 }

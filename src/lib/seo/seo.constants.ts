@@ -6,8 +6,8 @@ const SOCIAL_IMAGE_SIZE = {
   height: 630,
 } as const;
 const SOCIAL_IMAGE_CONTENT_TYPE = "image/png";
-const OPEN_GRAPH_IMAGE_PATH = "/opengraph-image";
-const TWITTER_IMAGE_PATH = "/twitter-image";
+const OPEN_GRAPH_IMAGE_PATH = "/opengraph-image.png";
+const TWITTER_IMAGE_PATH = "/twitter-image.png";
 
 const PUBLIC_SITEMAP_PATHS = [
   APP_ROUTES.public.home,

@@ -56,7 +56,7 @@ Core idea:
 Visual direction:
 
 - four-grain mark with transparent, scalable vector geometry
-- `suna` rendered as lowercase text in Roboto
+- `suna` rendered as lowercase text in Figtree
 - dark background
 - Stone neutral surfaces with yellow, pale green, coral and lilac brand accents
 - energetic contrast

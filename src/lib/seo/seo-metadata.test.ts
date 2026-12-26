@@ -62,7 +62,7 @@ describe("createPublicPageMetadata", () => {
             alt: "Suna — encontre quadras, partidas e pessoas para jogar",
             height: 630,
             type: "image/png",
-            url: "https://sandicts.com.br/opengraph-image",
+            url: "https://sandicts.com.br/opengraph-image.png",
             width: 1200,
           },
         ],
@@ -84,7 +84,7 @@ describe("createPublicPageMetadata", () => {
           {
             alt: "Suna — encontre quadras, partidas e pessoas para jogar",
             height: 630,
-            url: "https://sandicts.com.br/twitter-image",
+            url: "https://sandicts.com.br/twitter-image.png",
             width: 1200,
           },
         ],

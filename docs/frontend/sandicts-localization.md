@@ -129,7 +129,7 @@ Metadata copy comes from the same locale catalog as visible copy.
 - Locale selection and messages remain owned by `src/i18n/`.
 - Metadata builders receive localized values instead of importing hardcoded
   Portuguese strings.
-- Social image alt text and visible social-image copy use the locale catalog.
+- Social image alt metadata uses the locale catalog. The static Suna artwork has a matching alt text file.
 - Canonical paths, robots behavior, and sitemap paths remain language-neutral
   until additional public variants exist.
 

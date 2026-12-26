@@ -546,7 +546,12 @@
     },
     {
       "paths": [
-        "public/brand/suna-logo-source.png"
+        "public/brand/suna-symbol.png",
+        "src/app/icon.png",
+        "src/app/apple-icon.png",
+        "src/app/favicon.ico",
+        "src/app/opengraph-image.png",
+        "src/app/twitter-image.png"
       ],
       "reason": "Canonical brand artwork that the application must not redraw, recolor, or simplify."
     },
@@ -568,8 +573,6 @@
     {
       "paths": [
         "src/app/brand-variants.generated.css",
-        "src/app/icon.png",
-        "public/fonts/roboto-latin-500-normal.woff",
         "docs/frontend/prototypes/shared/sandicts-brand-tokens.css"
       ],
       "command": "pnpm brand:sync"

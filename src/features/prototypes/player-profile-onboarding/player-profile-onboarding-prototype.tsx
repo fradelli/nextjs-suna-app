@@ -364,7 +364,7 @@ function PlayerProfileOnboardingPrototype() {
     <AppShellFrame
       brand={
         <span className={brandHeaderClassName}>
-          <BrandLockup markSize={36} treatment="flat" />
+          <BrandLockup markSize={36} />
         </span>
       }
       controls={

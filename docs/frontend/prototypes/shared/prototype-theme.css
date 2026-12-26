@@ -44,7 +44,7 @@
   --font-figtree: "Figtree";
   --font-sans-stack: var(--fd-font-family-sans);
   --font-heading-stack: var(--fd-font-family-sans);
-  --font-brand-stack: "Roboto", var(--fd-font-family-sans);
+  --font-brand-stack: var(--font-figtree), var(--fd-font-family-sans);
   --radius: var(--fd-radius-lg);
   --shadow: var(--fd-surface-glass-shadow);
 }

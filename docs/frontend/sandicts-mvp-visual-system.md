@@ -36,7 +36,7 @@ current contract.
 `src/app/fonts.ts` loads IBM Plex Sans for the interface and Figtree for the
 titles of cards, dialogs, and empty states, as Kaizen does. Public roles:
 `fd-text-display`, `fd-text-section`, `fd-text-card`, `fd-text-body`,
-`fd-text-interface`, and `fd-text-label`. Roboto is exclusive to the Suna wordmark.
+`fd-text-interface`, and `fd-text-label`. The Suna wordmark uses Figtree.
 
 Use glass `Card` by default; use `surface="solid"` for dense panels or inner
 cards. Card defines padding at the root (24px default, 16px sm), slots without

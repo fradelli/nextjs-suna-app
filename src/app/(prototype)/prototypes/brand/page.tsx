@@ -1,5 +1,4 @@
 import { Card } from "@fradelli/ui/card";
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import {
   activeBrandVariantId,
@@ -40,8 +39,7 @@ function VariantSection({
           </p>
           <h2 className="fd-text-card">{variant.id}</h2>
           <p className="fd-text-interface mt-1 text-muted-foreground">
-            Arte: {variant.artworkId} · Tratamento padrão:{" "}
-            {variant.defaultTreatment}
+            Arte: {variant.artworkId}
           </p>
         </div>
         <BrandLockup
@@ -59,14 +57,14 @@ function VariantSection({
           data-brand-variant={variantId}
         >
           <h3 className="text-sm font-semibold">
-            Flat sobre superfície escura
+            Marca sobre superfície escura
           </h3>
           <div className="mt-8 flex min-h-40 flex-wrap items-center justify-center gap-8">
-            <BrandLockup markSize={48} treatment="flat" variantId={variantId} />
+            <BrandLockup markSize={48} variantId={variantId} />
             <BrandLockup
               markSize={64}
               orientation="stacked"
-              treatment="flat"
+
               variantId={variantId}
             />
           </div>
@@ -79,43 +77,19 @@ function VariantSection({
           data-brand-variant={variantId}
         >
           <h3 className="text-sm font-semibold">
-            Flat sobre superfície clara/inversa
+            Marca sobre superfície clara/inversa
           </h3>
           <div className="mt-8 flex min-h-40 flex-wrap items-center justify-center gap-8">
-            <BrandLockup markSize={48} treatment="flat" variantId={variantId} />
+            <BrandLockup markSize={48} variantId={variantId} />
             <BrandLockup
               markSize={64}
               orientation="stacked"
-              treatment="flat"
+
               variantId={variantId}
             />
           </div>
         </article>
       </div>
-
-      <article
-        className="mt-6 overflow-hidden rounded-xl border border-sandicts-brand/30 bg-background p-5 text-foreground"
-        data-brand-scheme="dark"
-        data-brand-variant={variantId}
-      >
-        <h3 className="text-sm font-semibold">Expressive</h3>
-        <div
-          className="mt-5 flex min-h-52 items-center justify-center rounded-lg"
-          style={
-            {
-              background:
-                "radial-gradient(circle, var(--sandicts-brand-glow), transparent 68%)",
-            } as CSSProperties
-          }
-        >
-          <BrandLockup
-            markSize={96}
-            orientation="stacked"
-            treatment="expressive"
-            variantId={variantId}
-          />
-        </div>
-      </article>
 
       <article className="mt-6 rounded-xl border border-border p-5">
         <h3 className="text-sm font-semibold">Escala mínima</h3>
@@ -166,7 +140,7 @@ export default function BrandGalleryPage() {
               Galeria da marca Suna
             </PageTitle>
           }
-          description="A geometria abaixo é compartilhada por runtime, favicon, imagens sociais e protótipos. A variante de celebração existe somente para provar a propagação da configuração."
+          description="As composições usam o símbolo aprovado do Suna. A variante de celebração existe somente para provar a propagação da configuração."
         />
         {variantIds.map((variantId) => (
           <VariantSection key={variantId} variantId={variantId} />

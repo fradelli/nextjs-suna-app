@@ -5,7 +5,6 @@
 [data-brand-variant="default"] {
   --sandicts-brand: oklch(0.555 0.163 48.998);
   --sandicts-brand-foreground: oklch(0.987 0.022 95.277);
-  --sandicts-brand-glow: oklch(0.705 0.213 47.604 / 32%);
   --sandicts-brand-surface: oklch(0.987 0.022 95.277);
 }
 
@@ -13,7 +12,6 @@
 .dark [data-brand-variant="default"] {
   --sandicts-brand: oklch(0.769 0.188 70.08);
   --sandicts-brand-foreground: oklch(0.279 0.077 45.635);
-  --sandicts-brand-glow: oklch(0.769 0.188 70.08 / 46%);
   --sandicts-brand-surface: oklch(0.279 0.077 45.635);
 }
 
@@ -22,7 +20,6 @@
   [data-brand-variant="default"] {
   --sandicts-brand: oklch(0.555 0.163 48.998);
   --sandicts-brand-foreground: oklch(0.987 0.022 95.277);
-  --sandicts-brand-glow: oklch(0.705 0.213 47.604 / 32%);
   --sandicts-brand-surface: oklch(0.987 0.022 95.277);
 }
 
@@ -31,14 +28,12 @@
   [data-brand-variant="default"] {
   --sandicts-brand: oklch(0.769 0.188 70.08);
   --sandicts-brand-foreground: oklch(0.279 0.077 45.635);
-  --sandicts-brand-glow: oklch(0.769 0.188 70.08 / 46%);
   --sandicts-brand-surface: oklch(0.279 0.077 45.635);
 }
 
 [data-brand-variant="celebration-fixture"] {
   --sandicts-brand: oklch(0.546 0.245 262.881);
   --sandicts-brand-foreground: oklch(0.97 0.014 254.604);
-  --sandicts-brand-glow: oklch(0.623 0.214 259.815 / 32%);
   --sandicts-brand-surface: oklch(0.932 0.032 255.585);
 }
 
@@ -46,7 +41,6 @@
 .dark [data-brand-variant="celebration-fixture"] {
   --sandicts-brand: oklch(0.707 0.165 254.624);
   --sandicts-brand-foreground: oklch(0.282 0.091 267.935);
-  --sandicts-brand-glow: oklch(0.707 0.165 254.624 / 46%);
   --sandicts-brand-surface: oklch(0.282 0.091 267.935);
 }
 
@@ -55,7 +49,6 @@
   [data-brand-variant="celebration-fixture"] {
   --sandicts-brand: oklch(0.546 0.245 262.881);
   --sandicts-brand-foreground: oklch(0.97 0.014 254.604);
-  --sandicts-brand-glow: oklch(0.623 0.214 259.815 / 32%);
   --sandicts-brand-surface: oklch(0.932 0.032 255.585);
 }
 
@@ -64,6 +57,5 @@
   [data-brand-variant="celebration-fixture"] {
   --sandicts-brand: oklch(0.707 0.165 254.624);
   --sandicts-brand-foreground: oklch(0.282 0.091 267.935);
-  --sandicts-brand-glow: oklch(0.707 0.165 254.624 / 46%);
   --sandicts-brand-surface: oklch(0.282 0.091 267.935);
 }

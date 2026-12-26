@@ -1,5 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brandVariants } from "../src/config/brand.ts";
@@ -8,19 +7,6 @@ import { brandArtworks } from "../src/lib/brand/brand-artwork.ts";
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(scriptDirectory, "..");
 const checkOnly = process.argv.includes("--check");
-const require = createRequire(import.meta.url);
-const brandFontSourcePath =
-  require.resolve("@fontsource/roboto/files/roboto-latin-500-normal.woff");
-const brandFontTargetPath = resolve(
-  projectRoot,
-  "public/fonts/roboto-latin-500-normal.woff",
-);
-const brandIconSourcePath = resolve(
-  projectRoot,
-  "public/brand/suna-logo-source.png",
-);
-const brandIconTargetPath = resolve(projectRoot, "src/app/icon.png");
-
 const generatedTargets = [
   {
     contents: renderVariantCss(),
@@ -46,7 +32,6 @@ function toCustomPropertyName(tokenName) {
 
 function renderTokenBlock(tokens) {
   return Object.entries(tokens)
-    .filter(([tokenName]) => tokenName !== "static")
     .map(
       ([tokenName, value]) =>
         `  --sandicts-${toCustomPropertyName(tokenName)}: ${value};`,
@@ -111,53 +96,6 @@ async function syncTarget(target) {
   return { ...target, changed: true };
 }
 
-async function syncBrandFont() {
-  const expected = await readFile(brandFontSourcePath);
-  let current = Buffer.alloc(0);
-
-  try {
-    current = await readFile(brandFontTargetPath);
-  } catch (error) {
-    if (error?.code !== "ENOENT") {
-      throw error;
-    }
-  }
-
-  if (current.equals(expected)) {
-    return false;
-  }
-
-  if (!checkOnly) {
-    await mkdir(dirname(brandFontTargetPath), { recursive: true });
-    await writeFile(brandFontTargetPath, expected);
-  }
-
-  return true;
-}
-
-async function syncBrandIcon() {
-  const expected = await readFile(brandIconSourcePath);
-  let current = Buffer.alloc(0);
-
-  try {
-    current = await readFile(brandIconTargetPath);
-  } catch (error) {
-    if (error?.code !== "ENOENT") {
-      throw error;
-    }
-  }
-
-  if (current.equals(expected)) {
-    return false;
-  }
-
-  if (!checkOnly) {
-    await writeFile(brandIconTargetPath, expected);
-  }
-
-  return true;
-}
-
 for (const variant of Object.values(brandVariants)) {
   if (!(variant.artworkId in brandArtworks)) {
     throw new Error(
@@ -166,28 +104,8 @@ for (const variant of Object.values(brandVariants)) {
   }
 }
 
-const [results, fontChanged, iconChanged] = await Promise.all([
-  Promise.all(generatedTargets.map(syncTarget)),
-  syncBrandFont(),
-  syncBrandIcon(),
-]);
+const results = await Promise.all(generatedTargets.map(syncTarget));
 const changed = results.filter((result) => result.changed);
-
-if (fontChanged) {
-  changed.push({
-    changed: true,
-    label: "Roboto brand font",
-    path: brandFontTargetPath,
-  });
-}
-
-if (iconChanged) {
-  changed.push({
-    changed: true,
-    label: "application icon",
-    path: brandIconTargetPath,
-  });
-}
 
 if (checkOnly && changed.length > 0) {
   console.error(

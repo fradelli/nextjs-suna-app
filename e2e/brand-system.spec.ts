@@ -27,6 +27,37 @@ test("publishes the active variant and accessible shared brand link", async ({
   );
 });
 
+for (const viewport of representativeViewports) {
+  test(`renders the approved header mark without effects at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+
+    const link = page.getByRole("link", { name: "Suna — início" });
+    const mark = link.locator("[data-brand-mark]");
+    await expect(mark.locator("image")).toHaveAttribute(
+      "href",
+      "/brand/suna-symbol.png",
+    );
+    await expect(mark).toHaveCSS("filter", "none");
+    await expect(mark).toHaveCSS("box-shadow", "none");
+    await expect(link.locator("[data-brand-name]")).toHaveCSS(
+      "font-weight",
+      "800",
+    );
+    if (viewport.width === 1440) {
+      await link.hover();
+      await expect(mark).toHaveCSS("filter", "none");
+      await link.focus();
+      await expect(mark).toHaveCSS("filter", "none");
+    }
+    expect(
+      await page.locator("html").evaluate((element) => element.scrollWidth),
+    ).toBeLessThanOrEqual(viewport.width);
+  });
+}
+
 test("renders the gallery and propagates fixture theme tokens", async ({
   page,
 }) => {
@@ -78,7 +109,7 @@ test("renders the gallery and propagates fixture theme tokens", async ({
 
   expect(darkSurfaceColor).not.toBe(lightSurfaceColor);
   await expect(
-    page.locator('[data-brand-mark] image[href="/brand/suna-logo-source.png"]'),
+    page.locator('[data-brand-mark] image[href="/brand/suna-symbol.png"]'),
   ).not.toHaveCount(0);
 });
 
@@ -98,16 +129,14 @@ for (const viewport of representativeViewports) {
       layoutMetrics.clientWidth,
     );
     await expect(
-      page.locator(
-        '[data-brand-mark] image[href="/brand/suna-logo-source.png"]',
-      ),
+      page.locator('[data-brand-mark] image[href="/brand/suna-symbol.png"]'),
     ).not.toHaveCount(0);
   });
 }
 
 test("serves the canonical Suna mark and icon assets", async ({ request }) => {
   const [markResponse, iconResponse] = await Promise.all([
-    request.get("/brand/suna-logo-source.png"),
+    request.get("/brand/suna-symbol.png"),
     request.get("/icon.png"),
   ]);
 
