@@ -59,6 +59,31 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    name: "sandicts/type-imports-and-icons",
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/consistent-type-imports": "error",
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "@phosphor-icons/*",
+                "@phosphor-icons/**",
+                "@radix-ui/react-icons",
+                "react-icons",
+                "react-icons/**",
+              ],
+              message:
+                "Use lucide-react, the icon library of the design system.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     name: "sandicts/testing-library",
     files: ["src/**/*.test.{ts,tsx}", "test/**/*.{ts,tsx}"],
     plugins: {

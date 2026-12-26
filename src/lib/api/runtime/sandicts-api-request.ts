@@ -5,7 +5,8 @@ import {
   isSandictsAuthUrl,
   refreshSandictsAuthSession,
 } from "./sandicts-api-auth";
-import { SandictsApiError, parseSandictsApiError } from "./sandicts-api-error";
+import type { SandictsApiError } from "./sandicts-api-error";
+import { parseSandictsApiError } from "./sandicts-api-error";
 
 const unauthorizedStatusCode = 401;
 const emptyResponseStatusCodes = new Set([204, 205, 304]);

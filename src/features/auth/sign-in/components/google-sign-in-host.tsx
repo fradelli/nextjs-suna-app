@@ -176,11 +176,9 @@ function GoogleSignInHost() {
         <Alert role="alert" variant="destructive">
           <AlertTitle>{t("googleFailure.title")}</AlertTitle>
           <AlertDescription>
-            {resolveGoogleFailureDescription({
-              credentialFailure,
-              error,
-              translate: t,
-            })}
+            {t(
+              `googleFailure.${resolveGoogleFailureReason({ credentialFailure, error })}`,
+            )}
           </AlertDescription>
         </Alert>
       )}
@@ -210,45 +208,39 @@ function GoogleProviderAlert({
   );
 }
 
-type GoogleFailureTranslationKey =
-  | "googleFailure.forbidden"
-  | "googleFailure.generic"
-  | "googleFailure.invalidCredential"
-  | "googleFailure.rateLimited"
-  | "googleFailure.rejected";
+type GoogleFailureReason =
+  "forbidden" | "generic" | "invalidCredential" | "rateLimited" | "rejected";
 
-type GoogleFailureDescriptionInput = Readonly<{
+type GoogleFailureInput = Readonly<{
   credentialFailure: boolean;
   error: unknown;
-  translate: (key: GoogleFailureTranslationKey) => string;
 }>;
 
-function resolveGoogleFailureDescription({
+function resolveGoogleFailureReason({
   credentialFailure,
   error,
-  translate,
-}: GoogleFailureDescriptionInput) {
+}: GoogleFailureInput): GoogleFailureReason {
   if (credentialFailure) {
-    return translate("googleFailure.invalidCredential");
+    return "invalidCredential";
   }
 
   if (!isSandictsApiError(error)) {
-    return translate("googleFailure.generic");
+    return "generic";
   }
 
   if (error.statusCode === 429) {
-    return translate("googleFailure.rateLimited");
+    return "rateLimited";
   }
 
   if (error.statusCode === 400 || error.statusCode === 401) {
-    return translate("googleFailure.rejected");
+    return "rejected";
   }
 
   if (error.statusCode === 403) {
-    return translate("googleFailure.forbidden");
+    return "forbidden";
   }
 
-  return translate("googleFailure.generic");
+  return "generic";
 }
 
 function resolveGoogleButtonWidth(buttonHost: HTMLElement) {

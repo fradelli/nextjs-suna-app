@@ -157,11 +157,8 @@
       }
     },
     "signIn": {
-      "description": "Google Sign-In, One Tap e magic link serão conectados aqui pelas tarefas de autenticação.",
-      "eyebrow": "Área pública",
       "metadataDescription": "Entre na sua conta Suna.",
-      "metadataTitle": "Entrar",
-      "title": "Entre na sua conta."
+      "metadataTitle": "Entrar"
     }
   },
   "PlayerShell": {
@@ -190,9 +187,6 @@
       "searchLabel": "Buscar esporte",
       "title": "Escolha seu esporte principal",
       "triggerPlaceholder": "Selecione um esporte"
-    },
-    "common": {
-      "skipToContent": "Pular para o conteúdo"
     },
     "exitConfirmation": {
       "description": "As informações preenchidas não serão salvas. Você poderá continuar depois.",
@@ -505,8 +499,7 @@
         "newLink": "Solicitar novo link",
         "otherEmail": "Usar outro e-mail",
         "publicHome": "Voltar ao início",
-        "retry": "Tentar novamente",
-        "signIn": "Voltar para entrar"
+        "retry": "Tentar novamente"
       },
       "forbidden": {
         "description": "Use outra conta ou volte para uma área pública da Suna.",
