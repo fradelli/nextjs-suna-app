@@ -443,6 +443,8 @@
         ".gitignore",
         ".prettierignore",
         ".prettierrc",
+        ".lintstagedrc.json",
+        ".husky/**",
         ".nvmrc",
         ".editorconfig",
         ".gitattributes",
