@@ -253,6 +253,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -272,6 +274,22 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Check frontend structure, layers, and icons
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" ]]; then
+            args+=(--base-ref "$BASE_SHA")
+          fi
+          pnpm structure:check "${args[@]}"
+
+      - name: Check message catalog
+        run: pnpm i18n:check
+
+      - name: Check visual system
+        run: pnpm visual-system:check
 
       - name: Lint
         run: pnpm lint
@@ -313,6 +331,14 @@ jobs:
 
       - name: Run tests
         run: pnpm test:ci
+
+      - name: Install Playwright Chromium
+        if: github.event_name == 'pull_request'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run end-to-end tests
+        if: github.event_name == 'pull_request'
+        run: pnpm test:e2e
 
   contract:
     name: Contract

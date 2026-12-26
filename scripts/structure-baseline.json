@@ -1,0 +1,246 @@
+{
+  "src/components/examples/form-pattern-example/use-form-pattern-example.ts": [
+    "the folder of the component \"form-pattern-example\" holds only files named \"form-pattern-example.*\"."
+  ],
+  "src/components/shared/app-shell/account/account-menu.tsx": [
+    "components cannot import src/features/auth/hooks/use-sign-out.ts.",
+    "the component belongs in a folder named \"account-menu\"."
+  ],
+  "src/components/shared/app-shell/chrome/skip-link.tsx": [
+    "the component belongs in a folder named \"skip-link\"."
+  ],
+  "src/components/shared/app-shell/content/shell-page-placeholder.tsx": [
+    "the component belongs in a folder named \"shell-page-placeholder\"."
+  ],
+  "src/components/shared/app-shell/context/context-switcher.tsx": [
+    "the component belongs in a folder named \"context-switcher\"."
+  ],
+  "src/components/shared/app-shell/frame/app-shell-frame.tsx": [
+    "the component belongs in a folder named \"app-shell-frame\"."
+  ],
+  "src/components/shared/app-shell/frame/authenticated-shell.tsx": [
+    "the component belongs in a folder named \"authenticated-shell\"."
+  ],
+  "src/components/shared/app-shell/navigation/app-shell-navigation.tsx": [
+    "the component belongs in a folder named \"app-shell-navigation\"."
+  ],
+  "src/components/shared/app-shell/organization/organization-shell.tsx": [
+    "the component belongs in a folder named \"organization-shell\"."
+  ],
+  "src/components/shared/app-shell/player/player-shell.tsx": [
+    "the component belongs in a folder named \"player-shell\"."
+  ],
+  "src/components/shared/app-shell/public/public-auth-action.tsx": [
+    "the component belongs in a folder named \"public-auth-action\"."
+  ],
+  "src/components/shared/app-shell/public/public-navigation.tsx": [
+    "the component belongs in a folder named \"public-navigation\"."
+  ],
+  "src/components/shared/app-shell/public/public-shell.tsx": [
+    "the component belongs in a folder named \"public-shell\"."
+  ],
+  "src/components/shared/brand/brand-link.tsx": [
+    "the component belongs in a folder named \"brand-link\"."
+  ],
+  "src/components/shared/brand/brand-lockup.tsx": [
+    "the component belongs in a folder named \"brand-lockup\"."
+  ],
+  "src/components/shared/brand/brand-mark.tsx": [
+    "the component belongs in a folder named \"brand-mark\"."
+  ],
+  "src/components/shared/brand/brand-name.tsx": [
+    "the component belongs in a folder named \"brand-name\"."
+  ],
+  "src/features/auth/google-one-tap/google-one-tap-host.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/google-one-tap/google-one-tap-host.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"google-one-tap-host\"."
+  ],
+  "src/features/auth/google-one-tap/google-one-tap-platform.test.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/google-one-tap/google-one-tap-platform.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/google-one-tap/google-one-tap-storage.test.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/google-one-tap/google-one-tap-storage.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/hooks/apply-auth-session-snapshot.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/hooks/auth-hooks.test-utils.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/hooks/use-google-sign-in.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/hooks/use-google-sign-in.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "only data may import the generated client (src/lib/api/generated/sandicts-api/auth/auth.ts)."
+  ],
+  "src/features/auth/hooks/use-refresh-auth-session.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/hooks/use-refresh-auth-session.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/hooks/use-sign-out.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/hooks/use-sign-out.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "only data may import the generated client (src/lib/api/generated/sandicts-api/auth/auth.ts)."
+  ],
+  "src/features/auth/protected-route/organization-protected-layout.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"organization-protected-layout\"."
+  ],
+  "src/features/auth/protected-route/player-protected-layout.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"player-protected-layout\"."
+  ],
+  "src/features/auth/protected-route/protected-layouts.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/protected-route/protected-route-boundary.styles.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/protected-route/protected-route-boundary.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/protected-route/protected-route-boundary.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"protected-route-boundary\"."
+  ],
+  "src/features/auth/protected-route/protected-route-boundary.types.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/components/auth-method-stack.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/components/auth-method-stack.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"auth-method-stack\"."
+  ],
+  "src/features/auth/sign-in/components/auth-session-state.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"auth-session-state\"."
+  ],
+  "src/features/auth/sign-in/components/google-sign-in-host.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/components/google-sign-in-host.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"google-sign-in-host\"."
+  ],
+  "src/features/auth/sign-in/components/magic-link-callback-screen.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/components/magic-link-callback-screen.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "only data may import the generated client (src/lib/api/generated/sandicts-api/auth/auth.ts).",
+    "the component belongs in a folder named \"magic-link-callback-screen\"."
+  ],
+  "src/features/auth/sign-in/components/magic-link-sign-in.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/components/magic-link-sign-in.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "only data may import the generated client (src/lib/api/generated/sandicts-api/auth/auth.ts).",
+    "the component belongs in a folder named \"magic-link-sign-in\"."
+  ],
+  "src/features/auth/sign-in/components/sign-in-session-surface.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"sign-in-session-surface\"."
+  ],
+  "src/features/auth/sign-in/magic-link-request.schemas.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/sign-in-screen.styles.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/sign-in-screen.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/sign-in-screen.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"sign-in-screen\"."
+  ],
+  "src/features/auth/sign-in/sign-in-screen.types.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/sign-in-search-params.schemas.test.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/auth/sign-in/sign-in-search-params.schemas.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/not-found/not-found-screen.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"not-found-screen\"."
+  ],
+  "src/features/prototypes/player-profile-onboarding/components/prototype-scenario-controller.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"prototype-scenario-controller\"."
+  ],
+  "src/features/prototypes/player-profile-onboarding/components/selection-card-radio-group.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"selection-card-radio-group\"."
+  ],
+  "src/features/prototypes/player-profile-onboarding/components/sport-catalog-search.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"sport-catalog-search\"."
+  ],
+  "src/features/prototypes/player-profile-onboarding/hooks/use-media-query.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/hooks/use-player-profile-onboarding-prototype.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.constants.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.schemas.test.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.schemas.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.styles.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.test.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"player-profile-onboarding-prototype\"."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.types.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.utils.test.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/prototypes/player-profile-onboarding/player-profile-onboarding-prototype.utils.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/public-home/public-home-screen.styles.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/features/public-home/public-home-screen.tsx": [
+    "a feature file belongs in domain, application, data, or ui of its feature.",
+    "the component belongs in a folder named \"public-home-screen\"."
+  ],
+  "src/features/public-home/public-home.constants.ts": [
+    "a feature file belongs in domain, application, data, or ui of its feature."
+  ],
+  "src/lib/auth/use-current-auth-session-query.ts": [
+    "only data may import the generated client (src/lib/api/generated/sandicts-api/auth/auth.ts)."
+  ]
+}
