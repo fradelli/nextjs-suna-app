@@ -507,7 +507,7 @@ this catalog.
 
 The artifact remains build-free and directly openable. It imports
 `../shared/sandicts-visual-tokens.css`, generated from runtime tokens with
-`npm run visual-system:sync`; the check command prevents drift. Google Fonts
+`pnpm visual-system:sync`; the check command prevents drift. Google Fonts
 fall back safely when the prototype is opened offline. Production components
 must use the actual design tokens, shadcn/ui primitives, next-intl, and provider
 SDK rather than copying this JavaScript architecture.

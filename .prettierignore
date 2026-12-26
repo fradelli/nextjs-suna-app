@@ -12,7 +12,7 @@ test-results/
 playwright/.cache/
 
 # Tool-owned files
-package-lock.json
+pnpm-lock.yaml
 src/lib/api/generated/
 
 # Keep canonical prose and repository automation out of broad formatting.

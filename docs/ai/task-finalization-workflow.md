@@ -39,8 +39,8 @@ only what is specific to the frontend.
 | Change | Commands |
 | --- | --- |
 | Documentation only | `git diff --check` |
-| Application, configuration, or setup | `npm run lint`, `npm run typecheck`, `npm run test:ci`, `npm run build`, and `npm audit --audit-level=moderate` |
-| API client | The row above, and `npm run api:check` |
+| Application, configuration, or setup | `pnpm lint`, `pnpm typecheck`, `pnpm test:ci`, `pnpm build`, and `pnpm audit --audit-level=moderate` |
+| API client | The row above, and `pnpm api:check` |
 
 When an unrelated task reveals an audit failure that already exists on
 `develop`, keep that task's diff unchanged. Follow

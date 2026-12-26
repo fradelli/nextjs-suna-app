@@ -48,6 +48,11 @@ jobs:
             exit 1
           fi
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -66,7 +71,7 @@ jobs:
 
       - name: Install pinned Vercel CLI
         run: |
-          npm install --global "vercel@$VERCEL_CLI_VERSION"
+          pnpm add --global "vercel@$VERCEL_CLI_VERSION"
           vercel --version
 
       - name: Pull Production environment

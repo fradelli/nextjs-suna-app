@@ -63,8 +63,8 @@ presentations.
 
 The prototype imports `../shared/sandicts-visual-tokens.css`, generated from
 the runtime token block in `src/app/globals.css`. Change runtime tokens first,
-then run `npm run visual-system:sync`; validation uses
-`npm run visual-system:check` to prevent drift. Google Fonts fall back safely
+then run `pnpm visual-system:sync`; validation uses
+`pnpm visual-system:check` to prevent drift. Google Fonts fall back safely
 when the prototype is opened offline.
 
 ## Status And Authority

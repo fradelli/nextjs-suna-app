@@ -32,4 +32,4 @@ The file `public/brand/suna-logo-source.png` is the official transparent logo,
 without lettering, received on October 22, 2026. The runtime and the social
 images use its pixels directly; `src/lib/brand/brand-artwork.ts` records only
 the transparent framing, without redrawing the geometry. The favicon is a
-synchronized copy of the same source through `npm run brand:sync`.
+synchronized copy of the same source through `pnpm brand:sync`.

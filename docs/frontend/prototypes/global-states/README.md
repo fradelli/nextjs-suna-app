@@ -88,8 +88,8 @@ global-states/
 ```
 
 The imported `../shared/sandicts-visual-tokens.css` file must not be edited
-directly. Run `npm run visual-system:sync` after changing runtime tokens and
-`npm run visual-system:check` in validation.
+directly. Run `pnpm visual-system:sync` after changing runtime tokens and
+`pnpm visual-system:check` in validation.
 
 Classic deferred scripts intentionally share one `SandictsGlobalStates`
 namespace. ES modules were not introduced because this artifact must continue

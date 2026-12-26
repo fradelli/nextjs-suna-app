@@ -4,11 +4,11 @@
   "prefix": "SU",
   "kind": "app",
   "baseBranch": "develop",
-  "install": "npm ci",
+  "install": "pnpm install --frozen-lockfile",
   "gates": [
     {
       "name": "lint",
-      "command": "npm run lint",
+      "command": "pnpm lint",
       "classes": [
         "feature",
         "fix",
@@ -16,13 +16,13 @@
         "tooling"
       ],
       "requires": [
-        "Node.js 24 and npm 11",
-        "Dependencies installed with npm ci"
+        "Node.js 24 and pnpm 11",
+        "Dependencies installed with pnpm install --frozen-lockfile"
       ]
     },
     {
       "name": "typecheck",
-      "command": "npm run typecheck",
+      "command": "pnpm typecheck",
       "classes": [
         "feature",
         "fix",
@@ -30,12 +30,12 @@
         "tooling"
       ],
       "requires": [
-        "Dependencies installed with npm ci"
+        "Dependencies installed with pnpm install --frozen-lockfile"
       ]
     },
     {
       "name": "test",
-      "command": "npm run test:ci",
+      "command": "pnpm test:ci",
       "classes": [
         "feature",
         "fix",
@@ -43,12 +43,12 @@
         "tooling"
       ],
       "requires": [
-        "Dependencies installed with npm ci"
+        "Dependencies installed with pnpm install --frozen-lockfile"
       ]
     },
     {
       "name": "build",
-      "command": "npm run build",
+      "command": "pnpm build",
       "classes": [
         "feature",
         "fix",
@@ -56,13 +56,13 @@
         "tooling"
       ],
       "requires": [
-        "Dependencies installed with npm ci",
+        "Dependencies installed with pnpm install --frozen-lockfile",
         "No api:check or api:generate running in the same checkout"
       ]
     },
     {
       "name": "api-contract",
-      "command": "npm run api:check",
+      "command": "pnpm api:check",
       "classes": [
         "feature",
         "fix",
@@ -70,14 +70,14 @@
         "tooling"
       ],
       "requires": [
-        "Dependencies installed with npm ci",
+        "Dependencies installed with pnpm install --frozen-lockfile",
         "OpenAPI schema from the sibling nestjs-suna-api checkout, OPENAPI_SCHEMA_URL, or raw.githubusercontent.com",
         "Exclusive use of the checkout: it deletes and rewrites src/lib/api/generated/sandicts-api, so no build or other gate may run at the same time"
       ]
     },
     {
       "name": "dependency-audit",
-      "command": "npm audit --audit-level=moderate",
+      "command": "pnpm audit --audit-level=moderate",
       "classes": [
         "feature",
         "fix",
@@ -90,7 +90,7 @@
     },
     {
       "name": "visual-system",
-      "command": "npm run visual-system:check",
+      "command": "pnpm visual-system:check",
       "classes": [
         "feature",
         "fix",
@@ -98,12 +98,12 @@
         "tooling"
       ],
       "requires": [
-        "Dependencies installed with npm ci"
+        "Dependencies installed with pnpm install --frozen-lockfile"
       ]
     },
     {
       "name": "format",
-      "command": "npm run format:check",
+      "command": "pnpm format:check",
       "classes": [
         "feature",
         "fix",
@@ -111,20 +111,20 @@
         "tooling"
       ],
       "requires": [
-        "Dependencies installed with npm ci"
+        "Dependencies installed with pnpm install --frozen-lockfile"
       ]
     },
     {
       "name": "e2e",
-      "command": "npm run test:e2e",
+      "command": "pnpm test:e2e",
       "classes": [
         "feature",
         "fix",
         "refactor"
       ],
       "requires": [
-        "Dependencies installed with npm ci",
-        "Chromium installed with npx playwright install chromium, or PLAYWRIGHT_BROWSER_CHANNEL=chrome",
+        "Dependencies installed with pnpm install --frozen-lockfile",
+        "Chromium installed with pnpm exec playwright install chromium, or PLAYWRIGHT_BROWSER_CHANNEL=chrome",
         "Port 3001 free, or already serving this checkout"
       ]
     },
@@ -414,7 +414,8 @@
       "name": "dependencies",
       "paths": [
         "package.json",
-        "package-lock.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
         ".npmrc"
       ],
       "rules": [
@@ -536,7 +537,8 @@
     {
       "paths": [
         "package.json",
-        "package-lock.json"
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
       ],
       "reason": "Dependency and override changes follow the isolated security remediation, and a forced audit fix needs explicit approval."
     },
@@ -559,7 +561,7 @@
       "paths": [
         "src/lib/api/generated/sandicts-api/**"
       ],
-      "command": "npm run api:generate"
+      "command": "pnpm api:generate"
     },
     {
       "paths": [
@@ -568,13 +570,13 @@
         "public/fonts/roboto-latin-500-normal.woff",
         "docs/frontend/prototypes/shared/sandicts-brand-tokens.css"
       ],
-      "command": "npm run brand:sync"
+      "command": "pnpm brand:sync"
     },
     {
       "paths": [
         "docs/frontend/prototypes/shared/sandicts-visual-tokens.css"
       ],
-      "command": "npm run visual-system:tokens:sync"
+      "command": "pnpm visual-system:tokens:sync"
     }
   ],
   "neverRead": [

@@ -254,32 +254,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: package-lock.json
 
       - name: Verify runtime
         run: |
           node --version
-          npm --version
+          pnpm --version
           node -e "const major = Number(process.versions.node.split('.')[0]); if (major !== 24) { throw new Error('Expected Node.js 24, received ' + process.version); }"
-          npm_major="$(npm --version | cut -d. -f1)"
-          if [ "$npm_major" != "11" ]; then
-            echo "Expected npm 11.x, received $(npm --version)"
-            exit 1
-          fi
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
-        run: npm run lint
+        run: pnpm lint
 
       - name: Typecheck
-        run: npm run typecheck
+        run: pnpm typecheck
 
   test:
     name: Test
@@ -291,29 +289,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: package-lock.json
 
       - name: Verify runtime
         run: |
           node --version
-          npm --version
+          pnpm --version
           node -e "const major = Number(process.versions.node.split('.')[0]); if (major !== 24) { throw new Error('Expected Node.js 24, received ' + process.version); }"
-          npm_major="$(npm --version | cut -d. -f1)"
-          if [ "$npm_major" != "11" ]; then
-            echo "Expected npm 11.x, received $(npm --version)"
-            exit 1
-          fi
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Run tests
-        run: npm run test:ci
+        run: pnpm test:ci
 
   contract:
     name: Contract
@@ -327,29 +323,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: package-lock.json
 
       - name: Verify runtime
         run: |
           node --version
-          npm --version
+          pnpm --version
           node -e "const major = Number(process.versions.node.split('.')[0]); if (major !== 24) { throw new Error('Expected Node.js 24, received ' + process.version); }"
-          npm_major="$(npm --version | cut -d. -f1)"
-          if [ "$npm_major" != "11" ]; then
-            echo "Expected npm 11.x, received $(npm --version)"
-            exit 1
-          fi
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Verify generated API client
-        run: npm run api:check
+        run: pnpm api:check
 
   build:
     name: Build
@@ -361,29 +355,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: package-lock.json
 
       - name: Verify runtime
         run: |
           node --version
-          npm --version
+          pnpm --version
           node -e "const major = Number(process.versions.node.split('.')[0]); if (major !== 24) { throw new Error('Expected Node.js 24, received ' + process.version); }"
-          npm_major="$(npm --version | cut -d. -f1)"
-          if [ "$npm_major" != "11" ]; then
-            echo "Expected npm 11.x, received $(npm --version)"
-            exit 1
-          fi
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: npm run build
+        run: pnpm build
 
   security:
     name: Dependency audit
@@ -395,26 +387,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: package-lock.json
 
       - name: Verify runtime
         run: |
           node --version
-          npm --version
+          pnpm --version
           node -e "const major = Number(process.versions.node.split('.')[0]); if (major !== 24) { throw new Error('Expected Node.js 24, received ' + process.version); }"
-          npm_major="$(npm --version | cut -d. -f1)"
-          if [ "$npm_major" != "11" ]; then
-            echo "Expected npm 11.x, received $(npm --version)"
-            exit 1
-          fi
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Audit dependencies
-        run: npm audit --audit-level=moderate
+        run: pnpm audit --audit-level=moderate

@@ -37,8 +37,8 @@ architecture, API contracts, validation, errors, and implementation details.
 - Repository: `fradelli/nextjs-suna-app`
 - App: Sandicts Web
 - Framework: Next.js App Router with TypeScript
-- Runtime: Node.js 24 LTS and npm 11
-- Package manager: npm
+- Runtime: Node.js 24 LTS
+- Package manager: pnpm 11
 - Local frontend port: `3001`
 - Local API port: `3000`
 
@@ -77,20 +77,20 @@ fradelli/playbook:docs/product/sandicts-mvp-scope.md
 Use these checks for frontend changes:
 
 ```bash
-npm run lint
-npm run typecheck
-npm run format:check
-npm run quality
-npm test
-npm run test:e2e
-npm run build
-npm audit --audit-level=moderate
+pnpm lint
+pnpm typecheck
+pnpm format:check
+pnpm quality
+pnpm test
+pnpm test:e2e
+pnpm build
+pnpm audit --audit-level=moderate
 ```
 
-`npm run quality` is the aggregate local gate for lint, TypeScript, and
-formatting. Use `npm run format` to apply mechanical formatting.
+`pnpm quality` is the aggregate local gate for lint, TypeScript, and
+formatting. Use `pnpm format` to apply mechanical formatting.
 
-Use `npm run dev` for local development. The app runs on:
+Use `pnpm dev` for local development. The app runs on:
 
 ```text
 http://localhost:3001

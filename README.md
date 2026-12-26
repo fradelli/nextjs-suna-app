@@ -11,7 +11,7 @@ the Nest API.
 - Tailwind CSS
 - `@fradelli/ui@0.10.0`
 - Lucide icons
-- npm
+- pnpm
 
 ## Business Rules
 
@@ -42,18 +42,18 @@ primitives.
 
 ## Runtime
 
-Use npm as the package manager, with Node.js 24 LTS and npm 11.
+Use pnpm 11 as the package manager, with Node.js 24 LTS. Corepack provides the
+version that `package.json` pins: run `corepack enable` once.
 
 ```bash
 node -v
-npm -v
+pnpm -v
 ```
 
 The expected local baseline is:
 
 - Node.js `24.20.0` or higher within 24.x
-- npm `11.x`
-- package manager `npm`
+- pnpm `11.25.0`
 
 ## Suna Development Workstation
 
@@ -79,7 +79,7 @@ This README owns only the frontend-specific setup below.
 Start the application after installing dependencies and creating `.env.local`:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 The web app runs on:
@@ -124,22 +124,22 @@ runs against local or the stable preview environment.
 ## Scripts
 
 ```bash
-npm run dev
-npm run lint
-npm run lint:fix
-npm run typecheck
-npm run format
-npm run format:check
-npm run quality
-npm test
-npm run test:ci
-npm run test:watch
-npm run test:e2e
-npm run test:e2e:ui
-npm run build
-npm run api:generate
-npm run api:check
-npm run start
+pnpm dev
+pnpm lint
+pnpm lint:fix
+pnpm typecheck
+pnpm format
+pnpm format:check
+pnpm quality
+pnpm test
+pnpm test:ci
+pnpm test:watch
+pnpm test:e2e
+pnpm test:e2e:ui
+pnpm build
+pnpm api:generate
+pnpm api:check
+pnpm start
 ```
 
 ## Code Quality
@@ -148,12 +148,12 @@ TypeScript runs in strict mode. ESLint owns correctness rules, while Prettier
 owns code formatting. Run the complete local quality gate with:
 
 ```bash
-npm run quality
+pnpm quality
 ```
 
-Use `npm run lint:fix` for safe ESLint fixes and `npm run format` for mechanical
+Use `pnpm lint:fix` for safe ESLint fixes and `pnpm format` for mechanical
 formatting. Generated Orval output is excluded from linting and formatting
-because `npm run api:generate` owns those files.
+because `pnpm api:generate` owns those files.
 
 Use the `@/*` alias for stable imports from `src/*` when crossing folders. Keep
 sibling implementation and type imports relative.
@@ -163,7 +163,7 @@ sibling implementation and type imports relative.
 Install the local Chromium binary once before the first E2E run:
 
 ```bash
-npx playwright install chromium
+pnpm exec playwright install chromium
 ```
 
 If Windows Application Control blocks Playwright-managed executables, use the
@@ -171,27 +171,27 @@ installed Chrome channel without hardcoding a machine path:
 
 ```powershell
 $env:PLAYWRIGHT_BROWSER_CHANNEL = "chrome"
-npm run test:e2e
+pnpm test:e2e
 ```
 
 Use Vitest for fast unit, contract, component, and hook behavior:
 
 ```bash
-npm test
-npm run test:watch
+pnpm test
+pnpm test:watch
 ```
 
 Use Playwright for user-visible flows across real routes:
 
 ```bash
-npm run test:e2e
-npm run test:e2e:ui
+pnpm test:e2e
+pnpm test:e2e:ui
 ```
 
 Run the deterministic auth happy path by itself with:
 
 ```bash
-npm run test:e2e -- e2e/auth-happy-path.spec.ts
+pnpm test:e2e e2e/auth-happy-path.spec.ts
 ```
 
 The auth E2E fixture in `e2e/fixtures/auth.fixture.ts` replaces Google Identity
@@ -205,8 +205,8 @@ For a CI-like run, install the managed browser and enable Playwright's CI
 retries and single-worker behavior before running the same spec:
 
 ```bash
-npx playwright install --with-deps chromium
-CI=1 npm run test:e2e -- e2e/auth-happy-path.spec.ts
+pnpm exec playwright install --with-deps chromium
+CI=1 pnpm test:e2e e2e/auth-happy-path.spec.ts
 ```
 
 On Windows, if Application Control blocks the managed browser, use the
@@ -215,7 +215,7 @@ installed Chrome fallback shown above. The fake public client ID configured by
 intercepted provider UI initialize; it is not a credential or a deployable
 OAuth client ID.
 
-`npm run test:e2e` starts or reuses the Next.js app at
+`pnpm test:e2e` starts or reuses the Next.js app at
 `http://localhost:3001` and runs the local Chromium project. Unit, component,
 and hook files stay beside their source as `*.test.ts` or `*.test.tsx`. E2E
 specs live in `e2e` as `*.spec.ts`. Keep one-off setup inside its spec and add
@@ -244,19 +244,19 @@ https://raw.githubusercontent.com/fradelli/nestjs-suna-api/developer/openapi/sun
 Generate the client with:
 
 ```bash
-npm run api:generate
+pnpm api:generate
 ```
 
 Use `OPENAPI_SCHEMA_URL` to override the schema source:
 
 ```bash
-OPENAPI_SCHEMA_URL=http://localhost:3000/docs-json npm run api:generate
+OPENAPI_SCHEMA_URL=http://localhost:3000/docs-json pnpm api:generate
 ```
 
 Verify that committed generated output is current with:
 
 ```bash
-npm run api:check
+pnpm api:check
 ```
 
 Generated files live under:
@@ -276,8 +276,8 @@ workflow. The same workflow is reusable by the deployment workflows so the exact
 post-merge SHA is validated before deployment without copying test commands into
 CD.
 
-The workflow uses Node.js from `.nvmrc`, npm cache keyed by `package-lock.json`,
-and validates:
+The workflow uses Node.js from `.nvmrc` and pnpm from `package.json`, and
+validates:
 
 - branch name and pull request target branch
 - lint
@@ -288,13 +288,13 @@ and validates:
 - dependency audit for moderate or higher vulnerabilities
 
 ```bash
-npm ci
-npm run lint
-npm run typecheck
-npm run test:ci
-npm run api:check
-npm run build
-npm audit --audit-level=moderate
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+pnpm test:ci
+pnpm api:check
+pnpm build
+pnpm audit --audit-level=moderate
 ```
 
 Task branches start with the agent that creates them and carry the playbook

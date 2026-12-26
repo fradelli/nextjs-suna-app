@@ -2,8 +2,8 @@
 
 `sandicts-visual-tokens.css` is compiled from `@fradelli/ui/styles.css` of the
 installed version. It includes package utilities, materials, and their
-fallbacks. Do not edit the output: run `npm run visual-system:sync` and
-`npm run visual-system:check`.
+fallbacks. Do not edit the output: run `pnpm visual-system:sync` and
+`pnpm visual-system:check`.
 
 `prototype-theme.css` keeps vocabulary aliases only for static HTML; its values
 reference public tokens. It is not imported by the Next runtime. The brand is

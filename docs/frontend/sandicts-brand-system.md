@@ -28,7 +28,7 @@ Do not edit these generated files directly:
 - `public/fonts/roboto-latin-500-normal.woff`
 - `docs/frontend/prototypes/shared/sandicts-brand-tokens.css`
 
-Run `npm run brand:sync` after changing brand configuration or artwork.
+Run `pnpm brand:sync` after changing brand configuration or artwork.
 
 ## Components
 
@@ -60,7 +60,7 @@ for large reference, hero, splash, or social-image surfaces.
    `src/lib/brand/brand-artwork.ts`.
 4. Define light, dark, and static theme values.
 5. Inspect the new variant at `/prototypes/brand`.
-6. Run `npm run visual-system:sync`.
+6. Run `pnpm visual-system:sync`.
 7. Change `activeBrandVariantId` only after product approval.
 
 Feature screens must not be edited to activate the variant.
