@@ -22,8 +22,8 @@ test("publishes the active variant and accessible shared brand link", async ({
   await expect(page.locator("[data-brand-link] [data-brand-mark]")).toHaveCount(
     1,
   );
-  await expect(page.locator("[data-brand-link] [data-brand-name]")).toHaveText(
-    "suna",
+  await expect(page.locator("[data-brand-link] [data-brand-name]")).toHaveCount(
+    0,
   );
 });
 
@@ -36,10 +36,10 @@ for (const viewport of representativeViewports) {
 
     const link = page.getByRole("link", { name: "Suna — início" });
     const mark = link.locator("[data-brand-mark]");
-    await expect(mark.locator("image")).toHaveAttribute(
-      "href",
-      "/brand/suna-symbol.png",
-    );
+    const solid = mark.locator('image[href="/brand/suna-symbol.png"]');
+    const vivid = mark.locator('image[href="/brand/suna-symbol-vivid.png"]');
+    await expect(solid).toHaveCSS("opacity", "1");
+    await expect(vivid).toHaveCSS("opacity", "0");
     await expect(mark).toHaveCSS("filter", "none");
     await expect(mark).toHaveCSS("box-shadow", "none");
     await expect(link.locator("[data-brand-name]")).toHaveCSS(
@@ -47,10 +47,21 @@ for (const viewport of representativeViewports) {
       "800",
     );
     if (viewport.width === 1440) {
-      await link.hover();
+      await link.hover({ position: { x: 5, y: 1 } });
+      await expect(vivid).toHaveCSS("opacity", "0");
+      await mark.hover();
+      await expect(solid).toHaveCSS("opacity", "0");
+      await expect(vivid).toHaveCSS("opacity", "1");
       await expect(mark).toHaveCSS("filter", "none");
+      await page.mouse.move(0, viewport.height - 1);
       await link.focus();
-      await expect(mark).toHaveCSS("filter", "none");
+      await expect(solid).toHaveCSS("opacity", "1");
+      await expect(vivid).toHaveCSS("opacity", "0");
+
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await mark.hover();
+      await expect(vivid).toHaveCSS("opacity", "1");
+      await expect(vivid).toHaveCSS("transition-duration", "0s");
     }
     expect(
       await page.locator("html").evaluate((element) => element.scrollWidth),

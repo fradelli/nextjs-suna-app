@@ -11,7 +11,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller } from "react-hook-form";
 import { AppShellFrame } from "@/components/shared/app-shell/frame/app-shell-frame";
-import { BrandLockup, brandHeaderClassName } from "@/components/shared/brand";
+import { BrandMark, brandHeaderClassName } from "@/components/shared/brand";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog/confirm-dialog";
 import {
   PageHeader,
@@ -364,7 +364,7 @@ function PlayerProfileOnboardingPrototype() {
     <AppShellFrame
       brand={
         <span className={brandHeaderClassName}>
-          <BrandLockup markSize={36} />
+          <BrandMark label="Suna" vividOnHover />
         </span>
       }
       controls={
