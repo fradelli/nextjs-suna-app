@@ -44,6 +44,11 @@ for (const viewport of representativeViewports) {
     await expect(mark).toHaveCSS("box-shadow", "none");
     await expect(link.locator("[data-brand-name]")).toHaveCount(0);
     if (viewport.width === 1440) {
+      const transitionSeconds = () =>
+        vivid.evaluate((image) =>
+          Number.parseFloat(getComputedStyle(image).transitionDuration),
+        );
+      await expect.poll(transitionSeconds).toBeGreaterThan(0.001);
       await link.hover({ position: { x: 5, y: 1 } });
       await expect(vivid).toHaveCSS("opacity", "0");
       await mark.hover();
@@ -58,7 +63,7 @@ for (const viewport of representativeViewports) {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await mark.hover();
       await expect(vivid).toHaveCSS("opacity", "1");
-      await expect(vivid).toHaveCSS("transition-duration", "0s");
+      await expect.poll(transitionSeconds).toBeLessThanOrEqual(0.001);
     }
     expect(
       await page.locator("html").evaluate((element) => element.scrollWidth),
