@@ -34,20 +34,3 @@
     min-height: 100dvh;
   }
 }
-
-/*
- * Dialogs, the pulse of a running activity, and the header symbol keep their
- * own motion rules, including prefers-reduced-motion.
- */
-html.suna-static-motion,
-html.suna-static-motion
-  *:not([data-slot="status-indicator"][data-pulse="true"]):not(
-    [data-slot="dialog-content"]
-  ):not([data-slot="alert-dialog-content"]):not([data-brand-hover-layer]),
-html.suna-static-motion *::before,
-html.suna-static-motion *::after,
-html.suna-static-motion dialog::backdrop {
-  animation: none !important;
-  scroll-behavior: auto !important;
-  transition: none !important;
-}
