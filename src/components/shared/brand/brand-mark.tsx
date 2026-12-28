@@ -48,7 +48,7 @@ function BrandMark({
       <image
         className={
           vividOnHover
-            ? "group-hover/brand-symbol:opacity-0 motion-safe:transition-opacity"
+            ? "group-hover/brand-symbol:opacity-0 motion-safe:transition-opacity motion-safe:duration-300 motion-safe:ease-in-out"
             : undefined
         }
         height={artwork.sourceHeight}
@@ -59,7 +59,7 @@ function BrandMark({
       />
       {vividOnHover && (
         <image
-          className="opacity-0 mix-blend-plus-lighter group-hover/brand-symbol:opacity-100 motion-safe:transition-opacity"
+          className="opacity-0 mix-blend-plus-lighter group-hover/brand-symbol:opacity-100 motion-safe:transition-opacity motion-safe:duration-300 motion-safe:ease-in-out"
           height={artwork.sourceHeight}
           href={artwork.vividSource}
           width={artwork.sourceWidth}

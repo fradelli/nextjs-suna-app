@@ -17,7 +17,7 @@ function BrandLink() {
       href={APP_ROUTES.public.home}
       className={cn(
         brandHeaderClassName,
-        "focus-visible:outline-ring rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px",
+        "focus-visible:outline-ring rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px motion-safe:transition-transform",
       )}
       aria-label={t("brandHomeLabel")}
       data-brand-link=""
