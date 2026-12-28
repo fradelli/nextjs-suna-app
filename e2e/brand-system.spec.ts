@@ -32,6 +32,7 @@ for (const viewport of representativeViewports) {
     page,
   }) => {
     await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
 
     const link = page.getByRole("link", { name: "Suna — início" });
