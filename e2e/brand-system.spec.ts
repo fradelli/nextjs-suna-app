@@ -42,10 +42,7 @@ for (const viewport of representativeViewports) {
     await expect(vivid).toHaveCSS("opacity", "0");
     await expect(mark).toHaveCSS("filter", "none");
     await expect(mark).toHaveCSS("box-shadow", "none");
-    await expect(link.locator("[data-brand-name]")).toHaveCSS(
-      "font-weight",
-      "800",
-    );
+    await expect(link.locator("[data-brand-name]")).toHaveCount(0);
     if (viewport.width === 1440) {
       await link.hover({ position: { x: 5, y: 1 } });
       await expect(vivid).toHaveCSS("opacity", "0");
