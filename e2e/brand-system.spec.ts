@@ -22,8 +22,8 @@ test("publishes the active variant and accessible shared brand link", async ({
   await expect(page.locator("[data-brand-link] [data-brand-mark]")).toHaveCount(
     1,
   );
-  await expect(page.locator("[data-brand-link] [data-brand-name]")).toHaveText(
-    "suna",
+  await expect(page.locator("[data-brand-link] [data-brand-name]")).toHaveCount(
+    0,
   );
 });
 
@@ -32,25 +32,39 @@ for (const viewport of representativeViewports) {
     page,
   }) => {
     await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
 
     const link = page.getByRole("link", { name: "Suna — início" });
     const mark = link.locator("[data-brand-mark]");
-    await expect(mark.locator("image")).toHaveAttribute(
-      "href",
-      "/brand/suna-symbol.png",
-    );
+    const solid = mark.locator('image[href="/brand/suna-symbol.png"]');
+    const vivid = mark.locator('image[href="/brand/suna-symbol-vivid.png"]');
+    await expect(solid).toHaveCSS("opacity", "1");
+    await expect(vivid).toHaveCSS("opacity", "0");
     await expect(mark).toHaveCSS("filter", "none");
     await expect(mark).toHaveCSS("box-shadow", "none");
-    await expect(link.locator("[data-brand-name]")).toHaveCSS(
-      "font-weight",
-      "800",
-    );
+    await expect(link.locator("[data-brand-name]")).toHaveCount(0);
     if (viewport.width === 1440) {
-      await link.hover();
+      const transitionSeconds = () =>
+        vivid.evaluate((image) =>
+          Number.parseFloat(getComputedStyle(image).transitionDuration),
+        );
+      await expect.poll(transitionSeconds).toBeGreaterThan(0.001);
+      await link.hover({ position: { x: 5, y: 1 } });
+      await expect(vivid).toHaveCSS("opacity", "0");
+      await mark.hover();
+      await expect(solid).toHaveCSS("opacity", "0");
+      await expect(vivid).toHaveCSS("opacity", "1");
       await expect(mark).toHaveCSS("filter", "none");
+      await page.mouse.move(0, viewport.height - 1);
       await link.focus();
-      await expect(mark).toHaveCSS("filter", "none");
+      await expect(solid).toHaveCSS("opacity", "1");
+      await expect(vivid).toHaveCSS("opacity", "0");
+
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await mark.hover();
+      await expect(vivid).toHaveCSS("opacity", "1");
+      await expect.poll(transitionSeconds).toBeLessThanOrEqual(0.001);
     }
     expect(
       await page.locator("html").evaluate((element) => element.scrollWidth),

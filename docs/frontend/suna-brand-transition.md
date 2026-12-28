@@ -28,4 +28,4 @@ breaking a domain, session, cache, automation, or integration.
 
 ## Asset source
 
-The public symbol, browser icons, and social images come from the [approved Suna brand guide](https://github.com/fradelli/playbook/blob/main/brands/suna/README.md). The [frontend brand system](./sandicts-brand-system.md) maps them to their runtime paths.
+The public symbol, browser icons, and social images come from the [Suna Solid brand guide](https://github.com/fradelli/playbook/blob/main/brands/suna/variants/suna-brand-kit-solid/README.md). The [frontend brand system](./sandicts-brand-system.md) maps them to their runtime paths.

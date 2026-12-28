@@ -2,11 +2,11 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { cn } from "@fradelli/ui/cn";
 import { APP_ROUTES } from "@/lib/routes/app-routes";
-import { BrandLockup } from "./brand-lockup";
+import { BrandMark } from "./brand-mark";
 
 /** The size of the logo in the header. Its height sets the height of the header on every page. */
 const brandHeaderClassName =
-  "inline-flex min-h-14 shrink-0 items-center text-[26px] md:min-h-16 md:text-[28px]";
+  "inline-flex min-h-14 shrink-0 items-center md:min-h-16";
 
 /** The logo of the header, as a link to the home page. */
 function BrandLink() {
@@ -22,7 +22,7 @@ function BrandLink() {
       aria-label={t("brandHomeLabel")}
       data-brand-link=""
     >
-      <BrandLockup aria-hidden="true" markSize={36} />
+      <BrandMark vividOnHover />
     </Link>
   );
 }

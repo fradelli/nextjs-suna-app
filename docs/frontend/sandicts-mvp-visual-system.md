@@ -91,8 +91,7 @@ placeholders exist. Interactive components cannot contain nested links/buttons.
 ## Motion and accessibility
 
 The background uses the package's public dark color, without stars, parallax, or
-meteors, following explicit user guidance. `suna-static-motion` on `<html>` stops
-every transition and animation, as in Kaizen, except dialogs.
+meteors. Components use their own transitions and respect the system motion preference.
 
 Validate composite contrast, keyboard, zoom/reflow, long text, mobile/tablet/
 desktop, safe area, and all existing states. The package controls the focus of

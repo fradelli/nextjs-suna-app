@@ -547,6 +547,7 @@
     {
       "paths": [
         "public/brand/suna-symbol.png",
+        "public/brand/suna-symbol-vivid.png",
         "src/app/icon.png",
         "src/app/apple-icon.png",
         "src/app/favicon.ico",

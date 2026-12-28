@@ -1,13 +1,13 @@
 # Suna Brand System
 
-The [Suna brand guide](https://github.com/fradelli/playbook/blob/main/brands/suna/README.md) defines the approved identity and supplies the source assets.
+The [Suna Solid brand guide](https://github.com/fradelli/playbook/blob/main/brands/suna/variants/suna-brand-kit-solid/README.md) defines the approved identity and supplies the source assets.
 
 ## Ownership
 
 | Concern | Authoritative source |
 | --- | --- |
 | Active variant, display name, themes | `src/config/brand.ts` |
-| Interface symbol | `public/brand/suna-symbol.png` |
+| Interface symbol and header hover artwork | `public/brand/suna-symbol.png` (Solid), `public/brand/suna-symbol-vivid.png` (Vivid) |
 | Transparent framing | `src/lib/brand/brand-artwork.ts` |
 | Runtime mark, name, lockups, link | `src/components/shared/brand/**` |
 | Browser icons and social images | `src/app/icon.png`, `apple-icon.png`, `favicon.ico`, `opengraph-image.png`, and `twitter-image.png` |
@@ -21,7 +21,7 @@ Run `pnpm brand:sync` after changing brand configuration. Copy logo assets direc
 - `BrandMark` renders the symbol. Pass `label` when it is the only accessible representation of the brand.
 - `BrandName` renders the lowercase wordmark as text.
 - `BrandLockup` composes horizontal or stacked lockups.
-- `BrandLink` is the accessible home link used by product shells.
+- `BrandLink` is the accessible home link used by product shells. It shows the Solid symbol and crossfades to Vivid while the pointer is over the symbol. With reduced motion enabled, the symbol switches without a transition.
 
 When text already names the brand, keep the mark decorative. The components render the symbol without shadows or glow.
 
