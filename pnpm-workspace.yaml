@@ -5,6 +5,9 @@ strictPeerDependencies: true
 
 # Minutes. Without an explicit value, pnpm install adds its own exceptions for newer packages.
 minimumReleaseAge: 1440
+# SU-E02-T09 reviewed DS release. Remove after the 24-hour window.
+minimumReleaseAgeExclude:
+  - "@fradelli/ui@0.15.0"
 
 # These packages ship prebuilt binaries, so their install scripts stay blocked.
 allowBuilds:
