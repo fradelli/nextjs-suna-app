@@ -24,9 +24,6 @@
   html {
     min-height: 100%;
   }
-  html:has(dialog[open]) {
-    overflow: hidden;
-  }
   a[href] {
     cursor: default;
   }

@@ -10,7 +10,7 @@ scope: frontend, tokens, components, accessibility
 
 ## Source of truth
 
-The interface uses `@fradelli/ui@0.10.0`, with the same foundation as the
+The interface uses `@fradelli/ui@0.15.0`, with the same foundation as the
 portfolio: dark theme, IBM Plex Sans and Figtree, light neutral primary and focus ring, semantic
 colors, and glass/solid surfaces. The adoption was authorized on 2026-10-19, and
 the update to 0.10.0 on 2026-12-24. The code and this document describe the

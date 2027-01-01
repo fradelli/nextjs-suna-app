@@ -9,7 +9,7 @@ the Nest API.
 - React
 - TypeScript
 - Tailwind CSS
-- `@fradelli/ui@0.10.0`
+- `@fradelli/ui@0.15.0`
 - Lucide icons
 - pnpm
 
@@ -28,7 +28,7 @@ in the playbook.
 ## UI Foundation
 
 The interface consumes the Fradelli Design System through the public exports of
-`@fradelli/ui@0.10.0`, with IBM Plex Sans and Figtree, a dark theme, and the same foundation as the
+`@fradelli/ui@0.15.0`, with IBM Plex Sans and Figtree, a dark theme, and the same foundation as the
 portfolio. Import primitives from `@fradelli/ui/<component>`; keep product
 compositions in `src/components/shared` and screens/forms in `src/features`.
 

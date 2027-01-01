@@ -38,7 +38,7 @@
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@fradelli/ui": "0.10.0",
+    "@fradelli/ui": "0.15.0",
     "@hookform/resolvers": "7.0.29",
     "@tanstack/react-query": "5.108.9",
     "lucide-react": "1.96.0",
