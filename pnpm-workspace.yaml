@@ -9,6 +9,10 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - "@fradelli/ui@0.15.0"
 
+# GHSA-2xrw-5p2q-h55j. Remove when Orval updates its exact pin.
+overrides:
+  "orval>js-yaml@4.3.2": "4.3.3"
+
 # These packages ship prebuilt binaries, so their install scripts stay blocked.
 allowBuilds:
   "@parcel/watcher": false
