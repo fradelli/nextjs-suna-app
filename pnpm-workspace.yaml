@@ -11,6 +11,8 @@ minimumReleaseAgeExclude:
 
 # GHSA-2xrw-5p2q-h55j. Remove when Orval updates its exact pin.
 overrides:
+  # GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g
+  "minimatch@11.0.22": "11.0.25"
   "orval>js-yaml@4.3.2": "4.3.3"
 
 # These packages ship prebuilt binaries, so their install scripts stay blocked.
